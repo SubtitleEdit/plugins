@@ -45,8 +45,8 @@ plugin windows is handled by each plugin using the request's `uiLanguage`.
 
 ### Localize a plugin's own text
 
-Each SE5 plugin ships JSON resources for all Subtitle Edit languages in its
-`Localization` directory. The filenames match the Subtitle Edit language names
+Plugins with a `Localization` directory ship JSON resources for all Subtitle Edit
+languages. The filenames match the Subtitle Edit language names
 (for example, `Japanese.json`). Keep the keys from `English.json` unchanged
 when translating the values. Preserve placeholders such as `{0}` and `{1:N0}`, which can be
 reordered to fit the target language. Missing or blank translations use English.
