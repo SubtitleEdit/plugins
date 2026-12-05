@@ -1,0 +1,14 @@
+{
+  "TypewriterEffect": "Daktilo",
+  "Cancel": "İptal",
+  "OK": "Tamam",
+  "BatchConvertSettings": "Toplu dönüştürme ayarları",
+  "SetTheEndDelayAndClickOK": "Bitiş gecikmesini ayarlayın ve Tamam'a tıklayın. Toplu dönüştürme daha sonra daktilo efektini bu pencereyi göstermeden her dosyadaki her satıra uygular.",
+  "EndDelaySeconds": "Bitiş gecikmesi (saniye)",
+  "AfterTheLastCharacterAppearsTheFull": "Son karakter göründükten sonra, orijinal bitiş zamanından bu kadar önce tüm satır ekranda kalır.",
+  "EachOfTheSelectedLineSWill": "Seçilen {0} satır(lar)ın her biri, metni aşamalı olarak ortaya çıkaran birkaç kısa satıra bölünecektir.",
+  "EveryLineWillBeSplitIntoSeveral": "Her satır, metni aşamalı olarak ortaya çıkaran birkaç kısa satıra bölünecektir.",
+  "NoLinesChanged": "Hiçbir satır değişmedi.",
+  "TypewriterAppliedToLineS": "{0} satır(lar)ına daktilo uygulandı.",
+  "TypewriterEffectNoLinesChanged": "Daktilo efekti: hiçbir satır değişmedi."
+}

@@ -1,0 +1,22 @@
+{
+  "SplitDialogs": "会話を話者ごとに分割",
+  "Cancel": "キャンセル",
+  "Apply": "適用",
+  "OnlySplitWhereTheLineBeforeThe": "ダッシュの前の行が文を終了する場所のみを分割します",
+  "GapBetweenLinesMs": "行間のギャップ (ミリ秒)",
+  "SelectAll": "すべて選択",
+  "SelectNone": "選択なし",
+  "BatchConvertSettings": "一括変換設定",
+  "SetTheOptionsAboveAndClickOK": "上記のオプションを設定し、「OK」をクリックします。バッチ変換は、このウィンドウを表示せずに各ファイルのすべてのダイアログ行を分割します。これは、すべての行をチェックしてここで「適用」をクリックするのと同じです。",
+  "Before": "前",
+  "After": "後",
+  "SplitDialogsNoDialogLinesFound": "分割ダイアログ: ダイアログ行が見つかりません。",
+  "SplitDialogLineSIntoLines": "{0} ダイアログ行を {1} 行に分割します。",
+  "TheSelectedLineS": "{0} 選択された行",
+  "AllLines": "全ての行",
+  "DialogLinesFoundInEachCheckedLine": "{0} にダイアログ行が見つかりました。チェックされた各行は、ダッシュなしで話者ごとに 1 つの字幕となり、その時間はテキストの長さによって共有されます。",
+  "SettingsForBatchConvert": "一括変換設定。",
+  "UsedForEveryFileInBatchConvert": "一括変換のすべてのファイルに適用します",
+  "NoDialogLinesFoundIn": "{0} にはダイアログ行が見つかりません。",
+  "OfDialogLineSSelectedSubtitleLine": "{1} ダイアログ行の{0} を選択 - {2} 字幕行が追加されます。"
+}

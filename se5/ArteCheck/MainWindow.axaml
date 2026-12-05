@@ -1,14 +1,15 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="using:SubtitleEdit.Plugins.Shared"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:i="https://github.com/projektanker/icons.avalonia"
+        xmlns:i="using:Optris.Icons.Avalonia"
         xmlns:sys="using:System"
         xmlns:local="using:SubtitleEdit.Plugins.ArteCheck"
         x:Class="SubtitleEdit.Plugins.ArteCheck.MainWindow"
         x:DataType="local:MainViewModel"
         mc:Ignorable="d"
-        Title="ARTE check"
+        Title="{loc:PluginString ARTECheck}"
         Width="1220" Height="800"
         MinWidth="900" MinHeight="560"
         WindowStartupLocation="CenterScreen">
@@ -102,7 +103,7 @@
                     <i:Icon Value="mdi-television-classic" FontSize="26" Foreground="White" />
                 </Border>
                 <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center" Spacing="2">
-                    <TextBlock Text="ARTE check" FontSize="20" FontWeight="SemiBold" />
+                    <TextBlock Text="{loc:PluginString ARTECheck}" FontSize="20" FontWeight="SemiBold" />
                     <TextBlock Text="{Binding SubtitleInfo}" Classes="muted" />
                 </StackPanel>
                 <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center" IsVisible="{Binding IsNotConfigure}">
@@ -110,7 +111,7 @@
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <i:Icon Value="mdi-wrench-outline" Foreground="{StaticResource FixBrush}" FontSize="15" />
                             <TextBlock FontWeight="SemiBold" Foreground="{StaticResource FixBrush}">
-                                <Run Text="{Binding FixCount}" /><Run Text=" corrections" />
+                                <Run Text="{Binding FixCount}" /><Run Text="{loc:PluginString Corrections2}" />
                             </TextBlock>
                         </StackPanel>
                     </Border>
@@ -118,7 +119,7 @@
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <i:Icon Value="mdi-alert-octagon-outline" Foreground="{StaticResource AlarmBrush}" FontSize="15" />
                             <TextBlock FontWeight="SemiBold" Foreground="{StaticResource AlarmBrush}">
-                                <Run Text="{Binding AlarmCount}" /><Run Text=" alarms" />
+                                <Run Text="{Binding AlarmCount}" /><Run Text="{loc:PluginString Alarms2}" />
                             </TextBlock>
                         </StackPanel>
                     </Border>
@@ -133,29 +134,29 @@
                     <i:Icon Value="mdi-information-outline" FontSize="16" Opacity="0.6" />
                     <TextBlock Text="{Binding StatusText}" Classes="muted" VerticalAlignment="Center" />
                     <Border Classes="badge" IsVisible="{Binding HasApplied}" VerticalAlignment="Center">
-                        <TextBlock FontSize="11"><Run Text="{Binding AppliedCount}" /><Run Text=" applied so far" /></TextBlock>
+                        <TextBlock FontSize="11"><Run Text="{Binding AppliedCount}" /><Run Text="{loc:PluginString AppliedSoFar}" /></TextBlock>
                     </Border>
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
-                    <Button Command="{Binding UndoCommand}" IsEnabled="{Binding CanUndo}" IsVisible="{Binding IsNotConfigure}" ToolTip.Tip="Undo the last applied pass">
+                    <Button Command="{Binding UndoCommand}" IsEnabled="{Binding CanUndo}" IsVisible="{Binding IsNotConfigure}" ToolTip.Tip="{loc:PluginString UndoTheLastAppliedPass}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <i:Icon Value="mdi-undo" FontSize="16" />
-                            <TextBlock Text="Undo" />
+                            <TextBlock Text="{loc:PluginString Undo}" />
                         </StackPanel>
                     </Button>
-                    <Button Command="{Binding ApplySelectedCommand}" IsVisible="{Binding IsNotConfigure}" ToolTip.Tip="Apply the selected corrections and check again">
+                    <Button Command="{Binding ApplySelectedCommand}" IsVisible="{Binding IsNotConfigure}" ToolTip.Tip="{loc:PluginString ApplyTheSelectedCorrectionsAndCheckAgain}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <i:Icon Value="mdi-auto-fix" FontSize="16" />
-                            <TextBlock Text="Apply and re-check" />
+                            <TextBlock Text="{loc:PluginString ApplyAndReCheck}" />
                         </StackPanel>
                     </Button>
                     <Button Click="OnCancel" MinWidth="96">
-                        <TextBlock Text="Cancel" HorizontalAlignment="Center" />
+                        <TextBlock Text="{loc:PluginString Cancel}" HorizontalAlignment="Center" />
                     </Button>
                     <Button Click="OnOk" Classes="accent" MinWidth="110" IsDefault="True">
                         <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
                             <i:Icon Value="mdi-check" FontSize="16" />
-                            <TextBlock Text="OK" />
+                            <TextBlock Text="{loc:PluginString OK}" />
                         </StackPanel>
                     </Button>
                 </StackPanel>
@@ -170,10 +171,10 @@
                     <StackPanel Spacing="10">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <i:Icon Value="mdi-truck-delivery-outline" FontSize="16" Opacity="0.7" />
-                            <TextBlock Text="DELIVERY" Classes="section" />
+                            <TextBlock Text="{loc:PluginString DELIVERY}" Classes="section" />
                         </StackPanel>
                         <StackPanel>
-                            <TextBlock Text="Profile" Classes="label" />
+                            <TextBlock Text="{loc:PluginString Profile}" Classes="label" />
                             <ComboBox ItemsSource="{Binding Profiles}" SelectedItem="{Binding SelectedProfile}" HorizontalAlignment="Stretch">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate x:DataType="local:ArteProfile">
@@ -186,7 +187,7 @@
                             </ComboBox>
                         </StackPanel>
                         <StackPanel>
-                            <TextBlock Text="Timed for (converted to 25 fps)" Classes="label" />
+                            <TextBlock Text="{loc:PluginString TimedForConvertedToFps}" Classes="label" />
                             <ComboBox ItemsSource="{Binding FrameRates}" SelectedItem="{Binding SelectedFrameRate}" HorizontalAlignment="Stretch">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate x:DataType="sys:Double">
@@ -196,10 +197,10 @@
                             </ComboBox>
                         </StackPanel>
                         <StackPanel Spacing="6">
-                            <CheckBox IsChecked="{Binding ShiftToStartTimeCode}" Content="Move programme start to" />
+                            <CheckBox IsChecked="{Binding ShiftToStartTimeCode}" Content="{loc:PluginString MoveProgrammeStartTo}" />
                             <TextBox Text="{Binding TargetStartTimeCode}" FontFamily="{StaticResource MonoFont}"
-                                     IsEnabled="{Binding ShiftToStartTimeCode}" Watermark="HH:MM:SS:FF" />
-                            <TextBlock Text="Use HH:MM:SS:FF (25 fps)" FontSize="11" Foreground="{StaticResource AlarmBrush}"
+                                     IsEnabled="{Binding ShiftToStartTimeCode}" PlaceholderText="{loc:PluginString HHMMSSFF}" />
+                            <TextBlock Text="{loc:PluginString UseHHMMSSFFFps}" FontSize="11" Foreground="{StaticResource AlarmBrush}"
                                        IsVisible="{Binding !IsTargetStartTimeCodeValid}" />
                         </StackPanel>
                     </StackPanel>
@@ -208,7 +209,7 @@
                         <Grid ColumnDefinitions="*,Auto">
                             <StackPanel Orientation="Horizontal" Spacing="8">
                                 <i:Icon Value="mdi-tune-variant" FontSize="16" Opacity="0.7" />
-                                <TextBlock Text="LIMITS" Classes="section" />
+                                <TextBlock Text="{loc:PluginString LIMITS}" Classes="section" />
                             </StackPanel>
                             <Border Grid.Column="1" Classes="badge">
                                 <TextBlock Text="{Binding PresetLabel}" FontSize="11" />
@@ -216,37 +217,37 @@
                         </Grid>
                         <Grid ColumnDefinitions="*,10,*" RowDefinitions="Auto,10,Auto">
                             <StackPanel>
-                                <TextBlock Text="Characters / row" Classes="label" />
+                                <TextBlock Text="{loc:PluginString CharactersRow}" Classes="label" />
                                 <NumericUpDown Value="{Binding TeletextMaxCells}" Minimum="10" Maximum="40" Increment="1" FormatString="0" />
                             </StackPanel>
                             <StackPanel Grid.Column="2">
-                                <TextBlock Text="Min. gap (frames)" Classes="label" />
+                                <TextBlock Text="{loc:PluginString MinGapFrames}" Classes="label" />
                                 <NumericUpDown Value="{Binding MinimumGapFrames}" Minimum="0" Maximum="50" Increment="1" FormatString="0" />
                             </StackPanel>
                             <StackPanel Grid.Row="2">
-                                <TextBlock Text="Reading tolerance %" Classes="label" />
+                                <TextBlock Text="{loc:PluginString ReadingTolerance}" Classes="label" />
                                 <NumericUpDown Value="{Binding ReadingTolerancePercent}" Minimum="0" Maximum="100" Increment="1" FormatString="0.#" />
                             </StackPanel>
                             <StackPanel Grid.Row="2" Grid.Column="2" IsEnabled="{Binding AcceptShortDurations}">
-                                <TextBlock Text="Short min. (frames)" Classes="label" />
+                                <TextBlock Text="{loc:PluginString ShortMinFrames}" Classes="label" />
                                 <NumericUpDown Value="{Binding ShortMinimumFrames}" Minimum="1" Maximum="250" Increment="1" FormatString="0" />
                             </StackPanel>
                         </Grid>
-                        <ToggleSwitch IsChecked="{Binding AcceptShortDurations}" OnContent="Accept short durations" OffContent="Accept short durations" />
+                        <ToggleSwitch IsChecked="{Binding AcceptShortDurations}" OnContent="{loc:PluginString AcceptShortDurations}" OffContent="{loc:PluginString AcceptShortDurations}" />
                         <Button Command="{Binding ApplyPresetCommand}" HorizontalAlignment="Stretch" IsEnabled="{Binding !IsPreset}">
                             <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
                                 <i:Icon Value="mdi-restore" FontSize="16" />
-                                <TextBlock Text="Reset to ARTE preset" />
+                                <TextBlock Text="{loc:PluginString ResetToARTEPreset}" />
                             </StackPanel>
                         </Button>
                         <TextBlock TextWrapping="Wrap" FontSize="11" Classes="muted"
-                                   Text="37 visible characters (the 40-cell row includes control codes), 5-frame gaps, 15% reading tolerance. Durations and CPS come from Subtitle Edit's settings." />
+                                   Text="{loc:PluginString VisibleCharactersTheCellRowIncludesControl}" />
                     </StackPanel>
 
                     <StackPanel Spacing="6">
                         <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,4">
                             <i:Icon Value="mdi-format-list-checks" FontSize="16" Opacity="0.7" />
-                            <TextBlock Text="CHECKS" Classes="section" />
+                            <TextBlock Text="{loc:PluginString CHECKS}" Classes="section" />
                         </StackPanel>
                         <ItemsControl ItemsSource="{Binding Checks}">
                             <ItemsControl.ItemTemplate>
@@ -278,44 +279,44 @@
             <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,12" IsVisible="{Binding HasFindings}">
                 <StackPanel Orientation="Horizontal" Spacing="6">
                     <ToggleButton Classes="filter" IsChecked="{Binding ShowAll}">
-                        <TextBlock Text="All" />
+                        <TextBlock Text="{loc:PluginString All}" />
                     </ToggleButton>
                     <ToggleButton Classes="filter" IsChecked="{Binding ShowFixes}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <i:Icon Value="mdi-wrench-outline" FontSize="14" Foreground="{StaticResource FixBrush}" />
-                            <TextBlock Text="Corrections" />
+                            <TextBlock Text="{loc:PluginString Corrections}" />
                         </StackPanel>
                     </ToggleButton>
                     <ToggleButton Classes="filter" IsChecked="{Binding ShowAlarms}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <i:Icon Value="mdi-alert-octagon-outline" FontSize="14" Foreground="{StaticResource AlarmBrush}" />
-                            <TextBlock Text="Alarms" />
+                            <TextBlock Text="{loc:PluginString Alarms}" />
                         </StackPanel>
                     </ToggleButton>
                 </StackPanel>
                 <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="2">
-                    <Button Classes="icon" Command="{Binding SelectAllCommand}" ToolTip.Tip="Select every correction">
+                    <Button Classes="icon" Command="{Binding SelectAllCommand}" ToolTip.Tip="{loc:PluginString SelectEveryCorrection}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <i:Icon Value="mdi-checkbox-multiple-marked-outline" FontSize="16" />
-                            <TextBlock Text="Select all" />
+                            <TextBlock Text="{loc:PluginString SelectAll}" />
                         </StackPanel>
                     </Button>
-                    <Button Classes="icon" Command="{Binding SelectNoneCommand}" ToolTip.Tip="Clear the selection">
+                    <Button Classes="icon" Command="{Binding SelectNoneCommand}" ToolTip.Tip="{loc:PluginString ClearTheSelection}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <i:Icon Value="mdi-checkbox-multiple-blank-outline" FontSize="16" />
-                            <TextBlock Text="None" />
+                            <TextBlock Text="{loc:PluginString None}" />
                         </StackPanel>
                     </Button>
-                    <Button Classes="icon" Command="{Binding ExpandAllCommand}" ToolTip.Tip="Expand all groups">
+                    <Button Classes="icon" Command="{Binding ExpandAllCommand}" ToolTip.Tip="{loc:PluginString ExpandAllGroups}">
                         <i:Icon Value="mdi-unfold-more-horizontal" FontSize="16" />
                     </Button>
-                    <Button Classes="icon" Command="{Binding CollapseAllCommand}" ToolTip.Tip="Collapse all groups">
+                    <Button Classes="icon" Command="{Binding CollapseAllCommand}" ToolTip.Tip="{loc:PluginString CollapseAllGroups}">
                         <i:Icon Value="mdi-unfold-less-horizontal" FontSize="16" />
                     </Button>
-                    <Button Classes="icon" Click="OnSaveReport" ToolTip.Tip="Save the findings as a text report">
+                    <Button Classes="icon" Click="OnSaveReport" ToolTip.Tip="{loc:PluginString SaveTheFindingsAsATextReport}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <i:Icon Value="mdi-file-document-outline" FontSize="16" />
-                            <TextBlock Text="Report" />
+                            <TextBlock Text="{loc:PluginString Report}" />
                         </StackPanel>
                     </Button>
                 </StackPanel>
@@ -327,9 +328,9 @@
                 <Border Width="84" Height="84" CornerRadius="42" Background="{StaticResource FixTint}" HorizontalAlignment="Center">
                     <i:Icon Value="mdi-cog-outline" FontSize="46" Foreground="{StaticResource FixBrush}" />
                 </Border>
-                <TextBlock Text="Batch convert settings" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                <TextBlock Text="{loc:PluginString BatchConvertSettings}" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" />
                 <TextBlock Classes="muted" TextWrapping="Wrap" TextAlignment="Center"
-                           Text="Set the options on the left and click OK. Batch convert then applies every correction to each file without showing this window; alarms are counted but need a manual edit." />
+                           Text="{loc:PluginString SetTheOptionsOnTheLeftAnd}" />
             </StackPanel>
 
             <!-- Empty state -->
@@ -338,8 +339,8 @@
                 <Border Width="84" Height="84" CornerRadius="42" Background="{StaticResource FixTint}" HorizontalAlignment="Center">
                     <i:Icon Value="mdi-check-decagram-outline" FontSize="46" Foreground="{StaticResource FixBrush}" />
                 </Border>
-                <TextBlock Text="Ready for ARTE" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" />
-                <TextBlock Text="The subtitle passes every enabled check." Classes="muted" HorizontalAlignment="Center" />
+                <TextBlock Text="{loc:PluginString ReadyForARTE}" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                <TextBlock Text="{loc:PluginString TheSubtitlePassesEveryEnabledCheck}" Classes="muted" HorizontalAlignment="Center" />
             </StackPanel>
 
             <ScrollViewer IsVisible="{Binding HasFindings}" Padding="0,0,8,16">
@@ -357,7 +358,7 @@
                                         <Border Width="30" Height="30" CornerRadius="8" Background="{StaticResource CardBorder}">
                                             <i:Icon Value="{Binding Icon}" FontSize="17" />
                                         </Border>
-                                        <TextBlock Grid.Column="1" Text="{Binding Name}" FontWeight="SemiBold" FontSize="14"
+                                        <TextBlock Grid.Column="1" Text="{Binding DisplayName}" FontWeight="SemiBold" FontSize="14"
                                                    VerticalAlignment="Center" Margin="12,0,0,0" />
                                         <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                                             <Border Classes="chip" Padding="8,2" Background="{StaticResource FixTint}" IsVisible="{Binding HasFixes}">
@@ -378,8 +379,8 @@
 
                                 <StackPanel Spacing="8">
                                     <StackPanel Orientation="Horizontal" Spacing="4" IsVisible="{Binding HasFixes}">
-                                        <Button Classes="icon" FontSize="12" Command="{Binding SelectAllCommand}" Content="Select all in group" />
-                                        <Button Classes="icon" FontSize="12" Command="{Binding SelectNoneCommand}" Content="None" />
+                                        <Button Classes="icon" FontSize="12" Command="{Binding SelectAllCommand}" Content="{loc:PluginString SelectAllInGroup}" />
+                                        <Button Classes="icon" FontSize="12" Command="{Binding SelectNoneCommand}" Content="{loc:PluginString None}" />
                                     </StackPanel>
                                     <ItemsControl ItemsSource="{Binding Items}">
                                         <ItemsControl.ItemsPanel>
@@ -395,10 +396,10 @@
                                                         <Border Background="{StaticResource AlarmBrush}" IsVisible="{Binding IsAlarm}" />
                                                         <Panel Grid.Column="1" Width="44" Margin="6,12,0,0" VerticalAlignment="Top">
                                                             <CheckBox IsChecked="{Binding Apply}" IsVisible="{Binding CanBeFixed}"
-                                                                      HorizontalAlignment="Center" ToolTip.Tip="Apply this correction" />
+                                                                      HorizontalAlignment="Center" ToolTip.Tip="{loc:PluginString ApplyThisCorrection}" />
                                                             <i:Icon Value="mdi-alert-octagon-outline" FontSize="20" Foreground="{StaticResource AlarmBrush}"
                                                                     IsVisible="{Binding IsAlarm}" HorizontalAlignment="Center" Margin="0,4,0,0"
-                                                                    ToolTip.Tip="Needs a manual edit" />
+                                                                    ToolTip.Tip="{loc:PluginString NeedsAManualEdit}" />
                                                         </Panel>
                                                         <StackPanel Grid.Column="2" Margin="4,12,14,12" Spacing="8">
                                                             <StackPanel Orientation="Horizontal" Spacing="8">
@@ -413,7 +414,7 @@
                                                             <!-- Text changes: teletext preview, one 40-cell teletext row wide -->
                                                             <WrapPanel IsVisible="{Binding IsTextChange}" Orientation="Horizontal">
                                                                 <StackPanel Spacing="4" Margin="0,0,0,6">
-                                                                    <TextBlock Text="BEFORE" Classes="section" FontSize="10" />
+                                                                    <TextBlock Text="{loc:PluginString BEFORE}" Classes="section" FontSize="10" />
                                                                     <Border Classes="teletext">
                                                                         <local:TeletextPreview Markup="{Binding Before}" Classes="teletext" />
                                                                     </Border>
@@ -421,7 +422,7 @@
                                                                 <i:Icon Value="mdi-arrow-right" FontSize="18" Opacity="0.5" Margin="12,18,12,0"
                                                                         VerticalAlignment="Center" IsVisible="{Binding HasAfter}" />
                                                                 <StackPanel Spacing="4" Margin="0,0,0,6" IsVisible="{Binding HasAfter}">
-                                                                    <TextBlock Text="AFTER" Classes="section" FontSize="10" />
+                                                                    <TextBlock Text="{loc:PluginString AFTER}" Classes="section" FontSize="10" />
                                                                     <Border Classes="teletext after">
                                                                         <local:TeletextPreview Markup="{Binding After}" Classes="teletext" />
                                                                     </Border>

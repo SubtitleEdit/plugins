@@ -57,8 +57,8 @@ public static class Conversion
         return new PluginResponse
         {
             Status = PluginStatus.Ok,
-            Message = $"Converted {changesByLine.Count} line(s) to American English.",
-            UndoDescription = "British to American",
+            Message = PluginText.Format("ConvertedLineSToAmericanEnglish", "Converted {0} line(s) to American English.", changesByLine.Count),
+            UndoDescription = PluginText.Get("BritishToAmerican", "British to American"),
             Subtitle = new PluginSubtitle
             {
                 Format = "SubRip",
@@ -76,10 +76,10 @@ public static class Conversion
         var blocks = SubRipParser.Parse(request.Subtitle.SubRip);
         var proposals = FindChanges(blocks, new List<int>());
         return Apply(blocks, proposals)
-            ?? new PluginResponse { Status = PluginStatus.Ok, Message = "British to American: nothing to convert." };
+            ?? new PluginResponse { Status = PluginStatus.Ok, Message = PluginText.Get("BritishToAmericanNothingToConvert", "British to American: nothing to convert.") };
     }
 
     /// <summary>A "configure" request: British to American has no settings, so OK returns none.</summary>
     public static PluginResponse BuildConfigureResponse() =>
-        new() { Status = PluginStatus.Ok, Message = "British to American has no settings." };
+        new() { Status = PluginStatus.Ok, Message = PluginText.Get("BritishToAmericanHasNoSettings", "British to American has no settings.") };
 }

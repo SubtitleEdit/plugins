@@ -37,6 +37,26 @@ index [`se5-plugins.json`](se5-plugins.json).
 
 See [`se5-plugins.json`](se5-plugins.json) for current versions and downloads.
 
+To translate a plugin's listing, add a `translations` entry in that file,
+keyed by the Subtitle Edit language name (for example, `Japanese`). Each entry
+can provide a translated `name` and `description`. Keep the original `name`
+because Subtitle Edit uses it to identify the installed plugin. Text inside
+plugin windows is handled by each plugin using the request's `uiLanguage`.
+
+### Localize a plugin's own text
+
+Each SE5 plugin ships JSON resources for all Subtitle Edit languages in its
+`Localization` directory. The filenames match the Subtitle Edit language names
+(for example, `Japanese.json`). Keep the keys from `English.json` unchanged
+when translating the values. Preserve placeholders such as `{0}` and `{1:N0}`, which can be
+reordered to fit the target language. Missing or blank translations use English.
+
+The plugin packages embed these files. The shared launcher selects a language
+from the request's `uiLanguage` before opening a window or running a batch
+operation. In Avalonia views, use `{loc:PluginString Key}` with the shared
+markup extension. In C# use `PluginText.Get` for text and `PluginText.Format`
+for messages with placeholders.
+
 ## How a plugin works
 
 An SE5 plugin is a normal executable, so it can be written in any language and may show its own

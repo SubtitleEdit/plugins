@@ -1,0 +1,22 @@
+{
+  "SplitDialogs": "פיצול דיאלוג כתוביות לפי דובר",
+  "Cancel": "ביטול",
+  "Apply": "החל",
+  "OnlySplitWhereTheLineBeforeThe": "פיצול רק היכן שהקו לפני המקף מסתיים משפט",
+  "GapBetweenLinesMs": "מרווח בין שורות (ms)",
+  "SelectAll": "בחר הכל",
+  "SelectNone": "בטל בחירה",
+  "BatchConvertSettings": "הגדרות המרת אצווה",
+  "SetTheOptionsAboveAndClickOK": "הגדר את האפשרויות למעלה ולחץ על אישור. המרת אצווה מפצלת כל שורת דו-שיח בכל קובץ מבלי להציג את החלון הזה - זהה ללחיצה על החל כאן כאשר כל השורות מסומנות.",
+  "Before": "לפני",
+  "After": "אחרי",
+  "SplitDialogsNoDialogLinesFound": "תיבות דו-שיח מפוצלות: לא נמצאו שורות דו-שיח.",
+  "SplitDialogLineSIntoLines": "פצל את שורות הדו-שיח {0} לשורות {1}.",
+  "TheSelectedLineS": "השורות שנבחרו {0}",
+  "AllLines": "כל השורות",
+  "DialogLinesFoundInEachCheckedLine": "שורות דו-שיח נמצאו ב-{0}. כל שורה מסומנת הופכת לכתובית אחת לכל דובר, ללא המקף, והזמן שלה מתחלק לפי אורך הטקסט.",
+  "SettingsForBatchConvert": "הגדרות המרת אצווה.",
+  "UsedForEveryFileInBatchConvert": "משמש עבור כל קובץ בהמרת אצווה",
+  "NoDialogLinesFoundIn": "לא נמצאו שורות דו-שיח ב-{0}.",
+  "OfDialogLineSSelectedSubtitleLine": "{0} מתוך שורת הדו-שיח {1} שנבחרו - {2} שורות כתוביות יתווספו."
+}

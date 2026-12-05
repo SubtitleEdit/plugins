@@ -51,7 +51,7 @@ public partial class MainWindow : Window
         }
         catch (Exception exception)
         {
-            App.Response = new PluginResponse { Status = PluginStatus.Error, Message = "Hearing impaired to uppercase failed: " + exception.Message };
+            App.Response = new PluginResponse { Status = PluginStatus.Error, Message = PluginText.Get("HearingImpairedToUppercaseFailed", "Hearing impaired to uppercase failed: ") + exception.Message };
         }
 
         Close();

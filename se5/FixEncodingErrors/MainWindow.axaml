@@ -1,13 +1,14 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="using:SubtitleEdit.Plugins.Shared"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:i="https://github.com/projektanker/icons.avalonia"
+        xmlns:i="using:Optris.Icons.Avalonia"
         xmlns:local="using:SubtitleEdit.Plugins.FixEncodingErrors"
         x:Class="SubtitleEdit.Plugins.FixEncodingErrors.MainWindow"
         x:DataType="local:MainViewModel"
         mc:Ignorable="d"
-        Title="Fix encoding errors"
+        Title="{loc:PluginString FixEncodingErrors}"
         Width="1080" Height="780"
         MinWidth="820" MinHeight="560"
         WindowStartupLocation="CenterScreen">
@@ -172,7 +173,7 @@
                     <i:Icon Value="mdi-auto-fix" FontSize="28" Foreground="White" />
                 </Border>
                 <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center" Spacing="2">
-                    <TextBlock Text="Fix encoding errors" FontSize="20" FontWeight="SemiBold" />
+                    <TextBlock Text="{loc:PluginString FixEncodingErrors}" FontSize="20" FontWeight="SemiBold" />
                     <TextBlock Text="{Binding SubtitleInfo}" Classes="muted" />
                 </StackPanel>
                 <Border Grid.Column="2" Classes="chip" VerticalAlignment="Center"
@@ -180,7 +181,7 @@
                     <StackPanel Orientation="Horizontal" Spacing="6">
                         <i:Icon Value="mdi-auto-fix" Foreground="{StaticResource FixBrush}" FontSize="15" />
                         <TextBlock FontWeight="SemiBold" Foreground="{StaticResource FixBrush}">
-                            <Run Text="{Binding ChangeCount}" /><Run Text=" lines to fix" />
+                            <Run Text="{Binding ChangeCount}" /><Run Text="{loc:PluginString LinesToFix}" />
                         </TextBlock>
                     </StackPanel>
                 </Border>
@@ -196,12 +197,12 @@
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
                     <Button Click="OnCancel" MinWidth="96">
-                        <TextBlock Text="Cancel" HorizontalAlignment="Center" />
+                        <TextBlock Text="{loc:PluginString Cancel}" HorizontalAlignment="Center" />
                     </Button>
                     <Button Click="OnOk" Classes="accent" MinWidth="110" IsDefault="True" IsEnabled="{Binding CanApply}">
                         <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
                             <i:Icon Value="mdi-check" FontSize="16" />
-                            <TextBlock Text="OK" />
+                            <TextBlock Text="{loc:PluginString OK}" />
                         </StackPanel>
                     </Button>
                 </StackPanel>
@@ -217,13 +218,13 @@
                         <i:Icon Value="mdi-alphabetical-variant" FontSize="21" Foreground="White" Opacity="1" />
                     </Border>
                     <StackPanel Grid.Column="1" Margin="12,0,16,0" VerticalAlignment="Center" Spacing="8">
-                        <TextBlock Text="UTF-8 text that was read with the wrong code page" FontWeight="SemiBold" FontSize="15" />
+                        <TextBlock Text="{loc:PluginString UTFTextThatWasReadWithThe}" FontWeight="SemiBold" FontSize="15" />
                         <TextBlock Classes="muted" FontSize="12" TextWrapping="Wrap"
-                                   Text="Accents and quotes turn into two or three odd characters. Often seen in subtitles extracted from MKV/MP4 files that were muxed from a misread SRT." />
+                                   Text="{loc:PluginString AccentsAndQuotesTurnIntoTwoOr}" />
                         <StackPanel Orientation="Horizontal" Spacing="10">
-                            <TextBlock Text="Text was misread as" VerticalAlignment="Center" />
+                            <TextBlock Text="{loc:PluginString TextWasMisreadAs}" VerticalAlignment="Center" />
                             <ComboBox ItemsSource="{Binding EncodingOptions}" SelectedItem="{Binding SelectedEncoding}" MinWidth="300"
-                                      ToolTip.Tip="The code page the UTF-8 text was decoded with. Auto-detect picks the one with the most clear matches." />
+                                      ToolTip.Tip="{loc:PluginString TheCodePageTheUTFTextWas}" />
                         </StackPanel>
                     </StackPanel>
                     <Border Grid.Column="2" Classes="example" VerticalAlignment="Center">
@@ -238,12 +239,12 @@
 
             <!-- Toolbar -->
             <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,Auto,*,Auto" Margin="0,0,0,12" IsVisible="{Binding IsNotConfigure}">
-                <Border Classes="segmented" ToolTip.Tip="Which lines to fix">
+                <Border Classes="segmented" ToolTip.Tip="{loc:PluginString WhichLinesToFix}">
                     <StackPanel Orientation="Horizontal" Spacing="2">
                         <RadioButton GroupName="scope" IsChecked="{Binding AllLines}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <i:Icon Value="mdi-text-box-multiple-outline" FontSize="15" />
-                                <TextBlock Text="All lines" />
+                                <TextBlock Text="{loc:PluginString AllLines}" />
                             </StackPanel>
                         </RadioButton>
                         <RadioButton GroupName="scope" IsChecked="{Binding SelectedLinesOnly}" IsEnabled="{Binding HasSelectedLines}">
@@ -255,22 +256,22 @@
                     </StackPanel>
                 </Border>
                 <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="2" IsVisible="{Binding HasChanges}">
-                    <Button Classes="icon" Command="{Binding SelectAllCommand}" ToolTip.Tip="Select every line">
+                    <Button Classes="icon" Command="{Binding SelectAllCommand}" ToolTip.Tip="{loc:PluginString SelectEveryLine}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <i:Icon Value="mdi-checkbox-multiple-marked-outline" FontSize="16" />
-                            <TextBlock Text="Select all" />
+                            <TextBlock Text="{loc:PluginString SelectAll}" />
                         </StackPanel>
                     </Button>
-                    <Button Classes="icon" Command="{Binding SelectNoneCommand}" ToolTip.Tip="Clear the selection">
+                    <Button Classes="icon" Command="{Binding SelectNoneCommand}" ToolTip.Tip="{loc:PluginString ClearTheSelection}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <i:Icon Value="mdi-checkbox-multiple-blank-outline" FontSize="16" />
-                            <TextBlock Text="None" />
+                            <TextBlock Text="{loc:PluginString None}" />
                         </StackPanel>
                     </Button>
-                    <Button Classes="icon" Command="{Binding InvertSelectionCommand}" ToolTip.Tip="Invert the selection">
+                    <Button Classes="icon" Command="{Binding InvertSelectionCommand}" ToolTip.Tip="{loc:PluginString InvertTheSelection}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <i:Icon Value="mdi-select-inverse" FontSize="16" />
-                            <TextBlock Text="Invert" />
+                            <TextBlock Text="{loc:PluginString Invert}" />
                         </StackPanel>
                     </Button>
                 </StackPanel>
@@ -282,9 +283,9 @@
                 <Border Width="88" Height="88" CornerRadius="44" Background="{StaticResource FixTint}" HorizontalAlignment="Center">
                     <i:Icon Value="mdi-cog-outline" FontSize="48" Foreground="{StaticResource FixBrush}" />
                 </Border>
-                <TextBlock Text="Batch convert settings" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                <TextBlock Text="{loc:PluginString BatchConvertSettings}" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" />
                 <TextBlock Classes="muted" TextWrapping="Wrap" TextAlignment="Center"
-                           Text="Pick the code page above and click OK. Batch convert then fixes every broken line in each file without showing this window. Auto-detect checks each file on its own." />
+                           Text="{loc:PluginString PickTheCodePageAboveAndClick}" />
             </StackPanel>
 
             <!-- Empty state -->
@@ -293,7 +294,7 @@
                 <Border Width="88" Height="88" CornerRadius="44" Background="{StaticResource FixTint}" HorizontalAlignment="Center">
                     <i:Icon Value="mdi-check-decagram-outline" FontSize="48" Foreground="{StaticResource FixBrush}" />
                 </Border>
-                <TextBlock Text="Nothing to fix" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                <TextBlock Text="{loc:PluginString NothingToFix}" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" />
                 <TextBlock Text="{Binding CleanText}" Classes="muted" HorizontalAlignment="Center" />
             </StackPanel>
 
@@ -305,7 +306,7 @@
                             <Grid ColumnDefinitions="4,Auto,*">
                                 <Border Background="{StaticResource BrandGradient}" />
                                 <CheckBox Grid.Column="1" IsChecked="{Binding IsSelected}" VerticalAlignment="Top" Margin="12,10,0,0"
-                                          ToolTip.Tip="Fix this line" />
+                                          ToolTip.Tip="{loc:PluginString FixThisLine}" />
                                 <StackPanel Grid.Column="2" Margin="6,12,14,12" Spacing="9">
                                     <StackPanel Orientation="Horizontal">
                                         <Border Classes="badge" VerticalAlignment="Center">

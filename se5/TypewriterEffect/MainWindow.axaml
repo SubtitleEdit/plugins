@@ -1,10 +1,11 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="using:SubtitleEdit.Plugins.Shared"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
         x:Class="SubtitleEdit.Plugins.TypewriterEffect.MainWindow"
-        Title="Typewriter effect"
+        Title="{loc:PluginString TypewriterEffect}"
         Width="520" Height="360"
         WindowStartupLocation="CenterScreen"
         CanResize="False">
@@ -14,11 +15,11 @@
                     HorizontalAlignment="Right"
                     Spacing="10"
                     Margin="0,16,0,0">
-            <Button Content="Cancel"
+            <Button Content="{loc:PluginString Cancel}"
                     Click="OnCancel"
                     MinWidth="100" />
             <Button x:Name="OkButton"
-                    Content="OK"
+                    Content="{loc:PluginString OK}"
                     Click="OnOk"
                     MinWidth="100"
                     Classes="accent"
@@ -28,7 +29,7 @@
         <StackPanel Orientation="Vertical" Spacing="14">
             <TextBlock FontSize="18"
                        FontWeight="SemiBold"
-                       Text="Typewriter effect" />
+                       Text="{loc:PluginString TypewriterEffect}" />
 
             <Border x:Name="BatchSettingsPanel"
                     IsVisible="False"
@@ -37,10 +38,10 @@
                     BorderThickness="1"
                     BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
                 <StackPanel Spacing="4">
-                    <TextBlock FontWeight="SemiBold" Text="Batch convert settings" />
+                    <TextBlock FontWeight="SemiBold" Text="{loc:PluginString BatchConvertSettings}" />
                     <TextBlock Opacity="0.8"
                                TextWrapping="Wrap"
-                               Text="Set the end delay and click OK. Batch convert then applies the typewriter effect to every line in each file without showing this window." />
+                               Text="{loc:PluginString SetTheEndDelayAndClickOK}" />
                 </StackPanel>
             </Border>
 
@@ -49,7 +50,7 @@
                        TextWrapping="Wrap" />
 
             <StackPanel Orientation="Vertical" Spacing="6">
-                <TextBlock Text="End delay (seconds)" />
+                <TextBlock Text="{loc:PluginString EndDelaySeconds}" />
                 <NumericUpDown x:Name="EndDelayInput"
                                Minimum="0"
                                Maximum="10"
@@ -61,7 +62,7 @@
                 <TextBlock Opacity="0.65"
                            FontSize="11"
                            TextWrapping="Wrap"
-                           Text="After the last character appears, the full line stays on screen for this long before the original end time." />
+                           Text="{loc:PluginString AfterTheLastCharacterAppearsTheFull}" />
             </StackPanel>
         </StackPanel>
     </DockPanel>

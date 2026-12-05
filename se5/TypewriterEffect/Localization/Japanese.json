@@ -1,0 +1,14 @@
+{
+  "TypewriterEffect": "タイプライター",
+  "Cancel": "キャンセル",
+  "OK": "OK",
+  "BatchConvertSettings": "一括変換設定",
+  "SetTheEndDelayAndClickOK": "終了遅延を設定し、「OK」をクリックします。バッチ変換は、このウィンドウを表示せずに、各ファイルのすべての行にタイプライター効果を適用します。",
+  "EndDelaySeconds": "終了遅延 (秒)",
+  "AfterTheLastCharacterAppearsTheFull": "最後の文字が表示された後、元の終了時間よりもずっと前に、行全体が画面上に表示されます。",
+  "EachOfTheSelectedLineSWill": "選択した{0} の各行はいくつかの短い行に分割され、テキストが徐々に表示されます。",
+  "EveryLineWillBeSplitIntoSeveral": "すべての行がいくつかの短い行に分割され、徐々にテキストが表示されます。",
+  "NoLinesChanged": "変更された行はありません。",
+  "TypewriterAppliedToLineS": "タイプライターが {0} 行に適用されました。",
+  "TypewriterEffectNoLinesChanged": "タイプライター効果: 行は変更されません。"
+}

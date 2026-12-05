@@ -1,0 +1,17 @@
+{
+  "BritishToAmerican": "brit angolról amerikai angolra",
+  "Cancel": "Mégse",
+  "Apply": "Alkalmazás",
+  "SelectAll": "Összes kijelölése",
+  "SelectNone": "Kijelölés megszüntetése",
+  "NoBritishToAmericanConversionsFoundIn": "Nem található brit-amerikai konverzió a kiválasztott sorokban.",
+  "BatchConvertSettings": "Csoportos átalakítás beállításai",
+  "BritishToAmericanHasNoSettingsClick": "A brit és az amerikai között nincsenek beállítások. Kattintson az OK gombra. A Batch convert ezután minden egyes fájlban lévő brit helyesírást amerikai angolra konvertál anélkül, hogy ezt az ablakot megjelenítené, és ez alapértelmezés szerint megváltoztatja az előnézeti ellenőrzéseket. A konvertálhatatlan fájlok változatlanok maradnak.",
+  "SettingsForBatchConvert": "Csoportos átalakítás beállításai.",
+  "TheSelectedLineS": "a {0} kiválasztott sor(ok)",
+  "AllLines": "Összes sor",
+  "ConvertBritishToAmericanEnglishSpellingsIn": "Konvertálja a brit angol nyelvű írásmódokat a {0}-ben.",
+  "ConvertedLineSToAmericanEnglish": "{0} sor(ok) konvertálva amerikai angolra.",
+  "BritishToAmericanNothingToConvert": "britről amerikaira: nincs mit átalakítani.",
+  "BritishToAmericanHasNoSettings": "A brit és az amerikai között nincsenek beállítások."
+}

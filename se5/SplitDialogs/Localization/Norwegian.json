@@ -1,0 +1,22 @@
+{
+  "SplitDialogs": "Del undertekstdialog etter høyttaler",
+  "Cancel": "Avbryt",
+  "Apply": "Bruk",
+  "OnlySplitWhereTheLineBeforeThe": "Del bare der linjen før bindestreken avslutter en setning",
+  "GapBetweenLinesMs": "Avstand mellom linjer (ms)",
+  "SelectAll": "Velg alle",
+  "SelectNone": "Velg ingen",
+  "BatchConvertSettings": "Innstillinger for satsvis konvertering",
+  "SetTheOptionsAboveAndClickOK": "Angi alternativene ovenfor og klikk OK. Batch convert deler deretter hver dialoglinje i hver fil uten å vise dette vinduet - det samme som å klikke på Bruk her med alle linjer avmerket.",
+  "Before": "Før",
+  "After": "Etter",
+  "SplitDialogsNoDialogLinesFound": "Delte dialoger: ingen dialoglinjer funnet.",
+  "SplitDialogLineSIntoLines": "Del {0} dialoglinje(r) i {1} linjer.",
+  "TheSelectedLineS": "{0} valgte linje(r)",
+  "AllLines": "Alle linjer",
+  "DialogLinesFoundInEachCheckedLine": "Dialoglinjer funnet i {0}. Hver avkrysset linje blir én undertekst per høyttaler, uten bindestrek, og tiden deles ut etter tekstlengde.",
+  "SettingsForBatchConvert": "Innstillinger for satsvis konvertering.",
+  "UsedForEveryFileInBatchConvert": "Brukes for hver fil i Batch-konvertering",
+  "NoDialogLinesFoundIn": "Ingen dialoglinjer funnet i {0}.",
+  "OfDialogLineSSelectedSubtitleLine": "{0} av {1} dialoglinje(r) valgt - {2} undertekstlinje(r) vil bli lagt til."
+}

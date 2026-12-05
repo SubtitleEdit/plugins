@@ -178,11 +178,11 @@ public sealed class ArteChecker
         var after = header.DescribeDifferences(original);
         if (after.Length > 0)
         {
-            var before = hasStlHeader ? original.DescribeDifferences(header) : "No EBU STL header";
+            var before = hasStlHeader ? original.DescribeDifferences(header) : PluginText.Get("NoEBUSTLHeader", "No EBU STL header");
             Add(new ArteFix(GroupHeader, true, 0, before, after,
                 hasStlHeader
-                    ? $"Set the EBU header to the {_options.Profile.Name} delivery values (25 fps teletext, code page 850)."
-                    : $"Create an EBU header with the {_options.Profile.Name} delivery values.",
+                    ? PluginText.Format("SetTheEBUHeaderToTheDelivery", "Set the EBU header to the {0} delivery values (25 fps teletext, code page 850).", _options.Profile.Name)
+                    : PluginText.Format("CreateAnEBUHeaderWithTheDelivery", "Create an EBU header with the {0} delivery values.", _options.Profile.Name),
                 ArteFixKind.Header)
             {
                 ProposedHeader = header.ToString(),
@@ -200,7 +200,7 @@ public sealed class ArteChecker
         }
 
         Add(new ArteFix(GroupStartTimeCode, true, 0, FormatTimeCode(current), FormatTimeCode(target),
-            "Shift every subtitle so the programme starts at the requested time code.", ArteFixKind.ShiftStartTimeCode)
+            PluginText.Get("ShiftEverySubtitleSoTheProgrammeStarts", "Shift every subtitle so the programme starts at the requested time code."), ArteFixKind.ShiftStartTimeCode)
         {
             ProposedStartMs = target - current,
         });
@@ -221,13 +221,13 @@ public sealed class ArteChecker
             if (Math.Abs(first.StartMs - startMs) < 0.01)
             {
                 Add(new ArteFix(GroupBlank, false, 1, first.Text, string.Empty,
-                    "The first subtitle starts on the programme start time code, where ARTE needs the blank control subtitle. Move it manually."));
+                    PluginText.Get("TheFirstSubtitleStartsOnTheProgramme", "The first subtitle starts on the programme start time code, where ARTE needs the blank control subtitle. Move it manually.")));
                 return;
             }
 
             var blank = new PluginParagraph { StartMs = startMs, EndMs = expectedEndMs, Text = string.Empty, MarginV = "22" };
             Add(new ArteFix(GroupBlank, true, 0, "Missing", FormatTimeRange(blank),
-                "Insert the blank ARTE control subtitle (5 frames) at the programme start.", ArteFixKind.CreateBlankSubtitle)
+                PluginText.Get("InsertTheBlankARTEControlSubtitleFrames", "Insert the blank ARTE control subtitle (5 frames) at the programme start."), ArteFixKind.CreateBlankSubtitle)
             {
                 ProposedParagraph = blank,
             });
@@ -241,8 +241,8 @@ public sealed class ArteChecker
             var expected = new PluginParagraph { StartMs = startMs, EndMs = expectedEndMs };
             Add(new ArteFix(GroupBlank, canFix, 1, FormatTimeRange(first), canFix ? FormatTimeRange(expected) : string.Empty,
                 canFix
-                    ? "The blank control subtitle must last exactly 5 frames."
-                    : "The blank control subtitle must last 5 frames, but the next subtitle starts too early.",
+                    ? PluginText.Get("TheBlankControlSubtitleMustLastExactly", "The blank control subtitle must last exactly 5 frames.")
+                    : PluginText.Get("TheBlankControlSubtitleMustLastFrames", "The blank control subtitle must last 5 frames, but the next subtitle starts too early."),
                 ArteFixKind.DisplayDuration)
             {
                 ProposedEndMs = canFix ? expectedEndMs : null,
@@ -265,13 +265,13 @@ public sealed class ArteChecker
             if (end <= start)
             {
                 Add(new ArteFix(GroupFrames, false, i + 1, FormatTimeRange(p), string.Empty,
-                    "Rounding to whole 25 fps frames leaves no duration."));
+                    PluginText.Get("RoundingToWholeFpsFramesLeavesNo", "Rounding to whole 25 fps frames leaves no duration.")));
                 continue;
             }
 
             Add(new ArteFix(GroupFrames, true, i + 1, $"{FormatPrecise(p.StartMs)} → {FormatPrecise(p.EndMs)}",
                 $"{FormatPrecise(start)} → {FormatPrecise(end)}",
-                "Round the time codes to whole 25 fps frames.", ArteFixKind.FrameAccurateTimeCode)
+                PluginText.Get("RoundTheTimeCodesToWholeFps", "Round the time codes to whole 25 fps frames."), ArteFixKind.FrameAccurateTimeCode)
             {
                 ProposedStartMs = start,
                 ProposedEndMs = end,
@@ -355,14 +355,14 @@ public sealed class ArteChecker
             }
             var issue = tooShort
                 ? _options.AcceptShortDurations
-                    ? $"Shown for {FormatDuration(duration)}, below the {_options.ShortMinimumFrames}-frame short minimum."
-                    : $"Shown for {FormatDuration(duration)}, below the tolerated minimum of {FormatDuration(accepted)} " +
-                      $"({_options.ReadingDurationTolerancePercent:0.#}% under the {FormatDuration(required)} reading time)."
-                : $"Shown for {FormatDuration(duration)}, above the maximum of {FormatDuration(maximumMs)}.";
+                    ? PluginText.Format("ShownForBelowTheFrameShortMinimum", "Shown for {0}, below the {1}-frame short minimum.", FormatDuration(duration), _options.ShortMinimumFrames)
+                    : PluginText.Format("ShownForBelowTheToleratedMinimumOf", "Shown for {0}, below the tolerated minimum of {1} ", FormatDuration(duration), FormatDuration(accepted)) +
+                      PluginText.Format("UnderTheReadingTime", "({0:0.#}% under the {1} reading time).", _options.ReadingDurationTolerancePercent, FormatDuration(required))
+                : PluginText.Format("ShownForAboveTheMaximumOf", "Shown for {0}, above the maximum of {1}.", FormatDuration(duration), FormatDuration(maximumMs));
             Add(new ArteFix(GroupDuration, canFix, i + 1, FormatDuration(duration),
                 canFix ? FormatDuration(proposedStart.HasValue ? p.EndMs - proposedStart.Value : desiredEnd - p.StartMs) : string.Empty,
-                canFix ? issue + (proposedStart.HasValue ? " Optional: move the in time." : " Optional: move the out time.")
-                    : issue + (tooShort ? " No room to move the out or in time - edit manually." : " No room to move the out time - edit manually."),
+                canFix ? issue + (proposedStart.HasValue ? PluginText.Get("OptionalMoveTheInTime", " Optional: move the in time.") : PluginText.Get("OptionalMoveTheOutTime", " Optional: move the out time."))
+                    : issue + (tooShort ? PluginText.Get("NoRoomToMoveTheOutOr", " No room to move the out or in time - edit manually.") : PluginText.Get("NoRoomToMoveTheOutTime", " No room to move the out time - edit manually.")),
                 ArteFixKind.DisplayDuration, applyByDefault: false)
             {
                 ProposedStartMs = proposedStart,
@@ -378,7 +378,7 @@ public sealed class ArteChecker
             var lineCount = TeletextText.LineCount(subtitle[i].Text);
             if (lineCount > 2)
             {
-                AddLayoutProposal(subtitle[i], i + 1, $"{lineCount} lines - teletext allows two.");
+                AddLayoutProposal(subtitle[i], i + 1, PluginText.Format("LinesTeletextAllowsTwo", "{0} lines - teletext allows two.", lineCount));
             }
         }
     }
@@ -438,8 +438,8 @@ public sealed class ArteChecker
             {
                 if (p.MarginV != "22")
                 {
-                    Add(new ArteFix(GroupPosition, true, i + 1, string.IsNullOrWhiteSpace(p.MarginV) ? "Not set" : p.MarginV, "22",
-                        "A blank subtitle sits on row 22.", ArteFixKind.TeletextLinePosition));
+                    Add(new ArteFix(GroupPosition, true, i + 1, string.IsNullOrWhiteSpace(p.MarginV) ? PluginText.Get("NotSet", "Not set") : p.MarginV, "22",
+                        PluginText.Get("ABlankSubtitleSitsOnRow", "A blank subtitle sits on row 22."), ArteFixKind.TeletextLinePosition));
                 }
 
                 continue;
@@ -458,7 +458,7 @@ public sealed class ArteChecker
                 if (currentRow != expectedRow)
                 {
                     Add(new ArteFix(GroupPosition, true, i + 1, currentRow.ToString(), expectedRow.ToString(),
-                        $"Header had {_sourceMaxRows} rows (now 23) - move the bottom subtitle to row {expectedRow}.",
+                        PluginText.Format("HeaderHadRowsNowMoveTheBottom", "Header had {0} rows (now 23) - move the bottom subtitle to row {1}.", _sourceMaxRows, expectedRow),
                         ArteFixKind.TeletextLinePosition));
                 }
 
@@ -468,14 +468,14 @@ public sealed class ArteChecker
             if (shiftWholeFile && hasRow)
             {
                 Add(new ArteFix(GroupPosition, true, i + 1, currentRow.ToString(), (currentRow + 1).ToString(),
-                    "Most subtitles sit one row too high - move the whole file down one row.", ArteFixKind.TeletextLinePosition));
+                    PluginText.Get("MostSubtitlesSitOneRowTooHigh", "Most subtitles sit one row too high - move the whole file down one row."), ArteFixKind.TeletextLinePosition));
                 continue;
             }
 
             if (hasRow && ((lineCount == 1 && currentRow == BottomRow) || (lineCount == 2 && currentRow > expectedRow)))
             {
                 Add(new ArteFix(GroupPosition, true, i + 1, currentRow.ToString(), expectedRow.ToString(),
-                    $"Double height: {lineCount} line(s) must start on row {expectedRow} to stay on the page.",
+                    PluginText.Format("DoubleHeightLineSMustStartOn", "Double height: {0} line(s) must start on row {1} to stay on the page.", lineCount, expectedRow),
                     ArteFixKind.TeletextLinePosition));
                 continue;
             }
@@ -483,8 +483,8 @@ public sealed class ArteChecker
             // Higher rows are deliberate (e.g. a title at the top) and stay as they are.
             if (!hasRow)
             {
-                Add(new ArteFix(GroupPosition, true, i + 1, "Not set", expectedRow.ToString(),
-                    $"No teletext row - place {lineCount} line(s) at the bottom (row {expectedRow}).",
+                Add(new ArteFix(GroupPosition, true, i + 1, PluginText.Get("NotSet", "Not set"), expectedRow.ToString(),
+                    PluginText.Format("NoTeletextRowPlaceLineSAt", "No teletext row - place {0} line(s) at the bottom (row {1}).", lineCount, expectedRow),
                     ArteFixKind.TeletextLinePosition));
             }
         }
@@ -553,16 +553,16 @@ public sealed class ArteChecker
             if (normalized != text)
             {
                 Add(new ArteFix(GroupColors, true, i + 1, text, normalized,
-                    isSdh ? "Map the colors to the eight teletext colors." :
-                    TeletextText.HasBox(text) ? "Boxing is for SDH only; normal subtitles are yellow or uncolored." :
-                    "Normal subtitles are either all yellow or uncolored.",
+                    isSdh ? PluginText.Get("MapTheColorsToTheEightTeletext", "Map the colors to the eight teletext colors.") :
+                    TeletextText.HasBox(text) ? PluginText.Get("BoxingIsForSDHOnlyNormalSubtitles", "Boxing is for SDH only; normal subtitles are yellow or uncolored.") :
+                    PluginText.Get("NormalSubtitlesAreEitherAllYellowOr", "Normal subtitles are either all yellow or uncolored."),
                     ArteFixKind.TeletextColor));
             }
 
             if (unsupported)
             {
                 Add(new ArteFix(GroupColors, false, i + 1, text, string.Empty,
-                    "A color cannot be mapped to a teletext color - choose one manually."));
+                    PluginText.Get("AColorCannotBeMappedToA", "A color cannot be mapped to a teletext color - choose one manually.")));
             }
         }
     }
@@ -589,8 +589,8 @@ public sealed class ArteChecker
                     var layout = text == p.Text ? p : new PluginParagraph { StartMs = p.StartMs, EndMs = p.EndMs, Text = text, MarginV = p.MarginV };
                     AddLayoutProposal(layout, i + 1,
                         $"Line {lineIndex + 1} has {visible.Length} characters" +
-                        (colorCells > 0 ? $" + {colorCells} color cell(s)" : string.Empty) +
-                        $" - the limit is {_options.TeletextMaxCells}.");
+                        (colorCells > 0 ? PluginText.Format("ColorCellS", " + {0} color cell(s)", colorCells) : string.Empty) +
+                        PluginText.Format("TheLimitIs", " - the limit is {0}.", _options.TeletextMaxCells));
                     break;
                 }
             }
@@ -610,13 +610,13 @@ public sealed class ArteChecker
         var proposed = isDialog ? null : TeletextText.Rebalance(p.Text, _options.TeletextMaxCells);
         if (proposed != null && proposed != p.Text)
         {
-            Add(new ArteFix(GroupLayout, true, index, p.Text, proposed, reason + " Rebalance the line break.", ArteFixKind.Rebalance));
+            Add(new ArteFix(GroupLayout, true, index, p.Text, proposed, reason + PluginText.Get("RebalanceTheLineBreak", " Rebalance the line break."), ArteFixKind.Rebalance));
             return;
         }
 
         if (!AddSplitProposal(p, index, reason, isDialog ? lines : null))
         {
-            Add(new ArteFix(GroupLayout, false, index, p.Text, string.Empty, reason + " No automatic split fits - edit manually."));
+            Add(new ArteFix(GroupLayout, false, index, p.Text, string.Empty, reason + PluginText.Get("NoAutomaticSplitFitsEditManually", " No automatic split fits - edit manually.")));
         }
     }
 
@@ -630,13 +630,13 @@ public sealed class ArteChecker
 
         if (TeletextText.HasFontColor(p.Text))
         {
-            return Alarm("Colored text is not split automatically - edit manually.");
+            return Alarm(PluginText.Get("ColoredTextIsNotSplitAutomaticallyEdit", "Colored text is not split automatically - edit manually."));
         }
 
         // Do not cut other formatting scopes across the preserved speaker boundary.
         if (speakerLines != null && System.Text.RegularExpressions.Regex.IsMatch(TeletextText.RemoveItalic(p.Text), @"<[^>]*>"))
         {
-            return Alarm("Formatted text is not split automatically - edit manually.");
+            return Alarm(PluginText.Get("FormattedTextIsNotSplitAutomaticallyEdit", "Formatted text is not split automatically - edit manually."));
         }
 
         List<string>? texts;
@@ -665,7 +665,7 @@ public sealed class ArteChecker
 
         if (TeletextText.Words(string.Join(" ", texts)) != TeletextText.Words(TeletextText.RemoveItalic(p.Text)))
         {
-            return Alarm("A split would change the text - edit manually.");
+            return Alarm(PluginText.Get("ASplitWouldChangeTheTextEdit", "A split would change the text - edit manually."));
         }
 
         var parts = texts.Select(t => new PluginParagraph { Text = t }).ToList();
@@ -676,8 +676,8 @@ public sealed class ArteChecker
 
         var preview = string.Join("\n\n", parts.Select((part, n) => $"{n + 1}.  {FormatTimeRange(part)}\n{part.Text}"));
         Add(new ArteFix(GroupLayout, true, index, p.Text, preview,
-            reason + $" Split into {parts.Count} subtitles inside the original time range." +
-            (TeletextText.HasItalic(p.Text) ? " Removes the italic tags." : string.Empty),
+            reason + PluginText.Format("SplitIntoSubtitlesInsideTheOriginalTime", " Split into {0} subtitles inside the original time range.", parts.Count) +
+            (TeletextText.HasItalic(p.Text) ? PluginText.Get("RemovesTheItalicTags", " Removes the italic tags.") : string.Empty),
             ArteFixKind.Split)
         {
             SplitParagraphs = parts,
@@ -697,7 +697,7 @@ public sealed class ArteChecker
         var minimum = parts.Select(p => Math.Max(1, (int)Math.Ceiling(AcceptedMinimumDurationMs(p.Text) / FrameMs))).ToArray();
         if (available < minimum.Sum())
         {
-            error = $"Not enough time for {parts.Count} subtitles plus {_options.MinimumGapFrames}-frame gaps - edit manually.";
+            error = PluginText.Format("NotEnoughTimeForSubtitlesPlusFrame", "Not enough time for {0} subtitles plus {1}-frame gaps - edit manually.", parts.Count, _options.MinimumGapFrames);
             return false;
         }
 
@@ -755,7 +755,7 @@ public sealed class ArteChecker
             if (TeletextText.HasItalic(text))
             {
                 Add(new ArteFix(GroupItalic, true, i + 1, text, TeletextText.RemoveItalic(text),
-                    "Teletext has no italics - remove the italic tags.", ArteFixKind.RemoveItalic));
+                    PluginText.Get("TeletextHasNoItalicsRemoveTheItalic", "Teletext has no italics - remove the italic tags."), ArteFixKind.RemoveItalic));
             }
         }
     }
@@ -774,7 +774,7 @@ public sealed class ArteChecker
             if (cleaned != TeletextText.NormalizeNewLines(p.Text))
             {
                 Add(new ArteFix(GroupSpaces, true, i + 1, p.Text, cleaned,
-                    "Leading or trailing spaces take teletext cells.", ArteFixKind.UnneededSpaces));
+                    PluginText.Get("LeadingOrTrailingSpacesTakeTeletextCells", "Leading or trailing spaces take teletext cells."), ArteFixKind.UnneededSpaces));
             }
         }
     }
@@ -802,7 +802,7 @@ public sealed class ArteChecker
             if (previousCapacity + currentCapacity < missing)
             {
                 Add(new ArteFix(GroupGaps, false, i, gapText, string.Empty,
-                    $"No room for a {minimumGapFrames}-frame gap between subtitles {i} and {i + 1} without going under the minimum durations - edit manually.",
+                    PluginText.Format("NoRoomForAFrameGapBetween", "No room for a {0}-frame gap between subtitles {1} and {2} without going under the minimum durations - edit manually.", minimumGapFrames, i, i + 1),
                     ArteFixKind.MinimumGap));
                 continue;
             }
@@ -822,10 +822,10 @@ public sealed class ArteChecker
             ends[i - 1] = newEnd;
             starts[i] = newStart;
             var how = previousShift > 0 && currentShift > 0
-                ? $"Out time of {i} {previousShift} frame(s) earlier, in time of {i + 1} {currentShift} frame(s) later."
+                ? PluginText.Format("OutTimeOfFrameSEarlierIn", "Out time of {0} {1} frame(s) earlier, in time of {2} {3} frame(s) later.", i, previousShift, i + 1, currentShift)
                 : previousShift > 0
-                    ? $"Out time of {i} {previousShift} frame(s) earlier."
-                    : $"In time of {i + 1} {currentShift} frame(s) later.";
+                    ? PluginText.Format("OutTimeOfFrameSEarlier", "Out time of {0} {1} frame(s) earlier.", i, previousShift)
+                    : PluginText.Format("InTimeOfFrameSLater", "In time of {0} {1} frame(s) later.", i + 1, currentShift);
             Add(new ArteFix(GroupGaps, true, i, gapText, $"{minimumGapFrames} frames", how, ArteFixKind.MinimumGap)
             {
                 ProposedEndMs = newEnd,

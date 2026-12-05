@@ -47,9 +47,9 @@ public sealed partial class MainViewModel : ObservableObject
         Rules = RuleInfo.All.Select(r => new RuleOption(r)).ToList();
         Sections = new List<RuleSection>
         {
-            new(Severity.Error, "ERRORS", Rules.Where(r => r.Severity == Severity.Error).ToList()),
-            new(Severity.Warning, "WARNINGS", Rules.Where(r => r.Severity == Severity.Warning).ToList()),
-            new(Severity.Tidy, "TIDY UP", Rules.Where(r => r.Severity == Severity.Tidy).ToList()),
+            new(Severity.Error, PluginText.Get("ERRORS", "ERRORS"), Rules.Where(r => r.Severity == Severity.Error).ToList()),
+            new(Severity.Warning, PluginText.Get("WARNINGS", "WARNINGS"), Rules.Where(r => r.Severity == Severity.Warning).ToList()),
+            new(Severity.Tidy, PluginText.Get("TIDYUP", "TIDY UP"), Rules.Where(r => r.Severity == Severity.Tidy).ToList()),
         };
         foreach (var rule in Rules)
         {
@@ -85,23 +85,23 @@ public sealed partial class MainViewModel : ObservableObject
         {
             if (_isConfigure)
             {
-                return "Settings for Batch convert";
+                return PluginText.Get("SettingsForBatchConvert", "Settings for Batch convert");
             }
 
-            var name = string.IsNullOrEmpty(_request.Subtitle.FileName) ? "Untitled" : Path.GetFileName(_request.Subtitle.FileName);
+            var name = string.IsNullOrEmpty(_request.Subtitle.FileName) ? PluginText.Get("Untitled", "Untitled") : Path.GetFileName(_request.Subtitle.FileName);
             var format = string.IsNullOrEmpty(_request.Subtitle.Format) ? string.Empty : $"  ·  {_request.Subtitle.Format}";
             var resolution = _script.PlayResX is { } x && _script.PlayResY is { } y ? $"  ·  {x}x{y}" : string.Empty;
-            var styles = _script.HasStyles ? $"  ·  {_script.Styles.Count} styles" : string.Empty;
-            return $"{name}{format}  ·  {_paragraphs.Count:N0} lines{resolution}{styles}";
+            var styles = _script.HasStyles ? PluginText.Format("Styles", "  ·  {0} styles", _script.Styles.Count) : string.Empty;
+            return PluginText.Format("N0Lines", "{0}{1}  ·  {2:N0} lines{3}{4}", name, format, _paragraphs.Count, resolution, styles);
         }
     }
 
     public bool IsAssa => _request.Subtitle.Format.Contains("Sub Station Alpha", StringComparison.OrdinalIgnoreCase) || _script.HasStyles;
     public bool IsNotAssa => !IsAssa && !_isConfigure;
-    public string NotAssaText => $"This subtitle is {(_request.Subtitle.Format.Length > 0 ? _request.Subtitle.Format : "not ASSA")} - tags are checked, style and font checks need an .ass file.";
+    public string NotAssaText => PluginText.Format("ThisSubtitleIsTagsAreCheckedStyle", "This subtitle is {0} - tags are checked, style and font checks need an .ass file.", (_request.Subtitle.Format.Length > 0 ? _request.Subtitle.Format : PluginText.Get("NotAssa", "not ASSA")));
 
     public bool HasSelectedLines => SelectedIndices.Count > 0;
-    public string SelectedLinesText => SelectedIndices.Count == 1 ? "Selected line (1)" : $"Selected lines ({SelectedIndices.Count:N0})";
+    public string SelectedLinesText => SelectedIndices.Count == 1 ? PluginText.Get("SelectedLine", "Selected line (1)") : PluginText.Format("SelectedLinesN0", "Selected lines ({0:N0})", SelectedIndices.Count);
     public bool AllLines { get => !SelectedLinesOnly; set => SelectedLinesOnly = !value; }
     public int LineCount => _lines.Count;
     public bool HasLines => _lines.Count > 0;
@@ -114,17 +114,17 @@ public sealed partial class MainViewModel : ObservableObject
     public bool HasWarnings => WarningCount > 0;
     public bool HasTidy => TidyCount > 0;
     public int EnabledRuleCount => Rules.Count(r => r.IsEnabled);
-    public string CleanTitle => EnabledRuleCount == 0 ? "No rules turned on" : "All tags look good";
+    public string CleanTitle => EnabledRuleCount == 0 ? PluginText.Get("NoRulesTurnedOn", "No rules turned on") : PluginText.Get("AllTagsLookGood", "All tags look good");
 
     public string CleanText => EnabledRuleCount == 0
-        ? "Turn on one or more rules in the sidebar."
-        : $"{LinesInScope:N0} lines checked against {EnabledRuleCount} rules - nothing to fix.";
+        ? PluginText.Get("TurnOnOneOrMoreRulesIn", "Turn on one or more rules in the sidebar.")
+        : PluginText.Format("N0LinesCheckedAgainstRulesNothingTo", "{0:N0} lines checked against {1} rules - nothing to fix.", LinesInScope, EnabledRuleCount);
 
     public string StatusText => _isConfigure
-        ? $"{EnabledRuleCount} rules on - used for every file in Batch convert"
+        ? PluginText.Format("RulesOnUsedForEveryFileIn", "{0} rules on - used for every file in Batch convert", EnabledRuleCount)
         : _lines.Count == 0
-        ? $"{LinesInScope:N0} lines checked"
-        : $"{SelectedCount:N0} of {FixableCount:N0} fixable lines selected  ·  {_lines.Count - FixableCount:N0} to check by hand";
+        ? PluginText.Format("N0LinesChecked", "{0:N0} lines checked", LinesInScope)
+        : PluginText.Format("N0OfN0FixableLinesSelectedN0", "{0:N0} of {1:N0} fixable lines selected  ·  {2:N0} to check by hand", SelectedCount, FixableCount, _lines.Count - FixableCount);
 
     private int LinesInScope => SelectedLinesOnly && HasSelectedLines ? SelectedIndices.Count : _paragraphs.Count;
 
@@ -226,13 +226,18 @@ public sealed partial class MainViewModel : ObservableObject
         var previous = ActiveFilter?.Label;
         var previousRule = ActiveFilter?.Rule;
         Filters.Clear();
-        Filters.Add(new FilterChip("All", "mdi-format-list-checks", null, _lines.Count, _ => true));
+        Filters.Add(new FilterChip(PluginText.Get("All", "All"), "mdi-format-list-checks", null, _lines.Count, _ => true));
         foreach (var severity in new[] { Severity.Error, Severity.Warning, Severity.Tidy })
         {
             var count = _lines.Count(l => l.Issues.Any(i => i.Rule.Severity == severity));
             if (count > 0)
             {
-                var label = severity switch { Severity.Error => "Errors", Severity.Warning => "Warnings", _ => "Tidy" };
+                var label = severity switch
+                {
+                    Severity.Error => PluginText.Get("Errors", "Errors"),
+                    Severity.Warning => PluginText.Get("Warnings", "Warnings"),
+                    _ => PluginText.Get("Tidy", "Tidy"),
+                };
                 Filters.Add(new FilterChip(label, SeverityLook.Icon(severity), SeverityLook.Brush(severity), count,
                     l => l.Issues.Any(i => i.Rule.Severity == severity)));
             }
@@ -241,7 +246,7 @@ public sealed partial class MainViewModel : ObservableObject
         var manual = _lines.Count(l => l.Issues.Any(i => i.IsManual));
         if (manual > 0)
         {
-            Filters.Add(new FilterChip("Fix by hand", "mdi-hand-back-right-outline", null, manual, l => l.Issues.Any(i => i.IsManual)));
+            Filters.Add(new FilterChip(PluginText.Get("FixByHand", "Fix by hand"), "mdi-hand-back-right-outline", null, manual, l => l.Issues.Any(i => i.IsManual)));
         }
 
         if (previousRule is { Count: > 0 })
@@ -347,14 +352,14 @@ public sealed partial class MainViewModel : ObservableObject
             return new PluginResponse
             {
                 Status = PluginStatus.Ok,
-                Message = manual > 0 ? $"ASSA tag check: nothing to fix, {manual:N0} line(s) to check by hand." : "ASSA tag check: all tags look good.",
+                Message = manual > 0 ? PluginText.Format("ASSATagCheckNothingToFixN0", "ASSA tag check: nothing to fix, {0:N0} line(s) to check by hand.", manual) : PluginText.Get("ASSATagCheckAllTagsLookGood", "ASSA tag check: all tags look good."),
             };
         }
 
         var response = BuildResponse();
         if (manual > 0)
         {
-            response.Message += $" {manual:N0} line(s) to check by hand.";
+            response.Message += PluginText.Format("N0LineSToCheckByHand", " {0:N0} line(s) to check by hand.", manual);
         }
 
         response.Settings = null;
@@ -403,8 +408,8 @@ public sealed partial class MainViewModel : ObservableObject
         return new PluginResponse
         {
             Status = PluginStatus.Ok,
-            Message = selected.Count == 1 ? "ASSA tag check: 1 line fixed." : $"ASSA tag check: {selected.Count:N0} lines fixed.",
-            UndoDescription = "ASSA tag check",
+            Message = selected.Count == 1 ? PluginText.Get("ASSATagCheckLineFixed", "ASSA tag check: 1 line fixed.") : PluginText.Format("ASSATagCheckN0LinesFixed", "ASSA tag check: {0:N0} lines fixed.", selected.Count),
+            UndoDescription = PluginText.Get("ASSATagCheck", "ASSA tag check"),
             Subtitle = subtitle,
             Settings = BuildSettings(),
             SettingsVersion = SettingsVersion,

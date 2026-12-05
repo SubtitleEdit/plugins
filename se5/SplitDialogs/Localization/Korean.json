@@ -1,0 +1,22 @@
+{
+  "SplitDialogs": "화자별로 자막 대화 분할",
+  "Cancel": "취소",
+  "Apply": "적용",
+  "OnlySplitWhereTheLineBeforeThe": "대시 앞의 줄이 문장을 끝내는 곳에서만 분할",
+  "GapBetweenLinesMs": "줄 사이의 간격(ms)",
+  "SelectAll": "모두 선택",
+  "SelectNone": "모두 해제",
+  "BatchConvertSettings": "일괄 변환 설정",
+  "SetTheOptionsAboveAndClickOK": "위의 옵션을 설정하고 확인을 클릭하세요. 그런 다음 일괄 변환은 이 창을 표시하지 않고 각 파일의 모든 대화 상자 줄을 분할합니다. 모든 줄을 선택한 상태에서 여기에서 적용을 클릭하는 것과 같습니다.",
+  "Before": "전",
+  "After": "후",
+  "SplitDialogsNoDialogLinesFound": "분할 대화 상자: 대화 상자 줄을 찾을 수 없습니다.",
+  "SplitDialogLineSIntoLines": "{0} 대화 상자 줄을 {1} 줄로 나눕니다.",
+  "TheSelectedLineS": "{0} 선택한 라인",
+  "AllLines": "모든 줄",
+  "DialogLinesFoundInEachCheckedLine": "{0}에서 발견된 대화상자. 체크된 각 줄은 대시 없이 화자당 하나의 자막이 되며, 시간은 텍스트 길이에 따라 공유됩니다.",
+  "SettingsForBatchConvert": "일괄 변환 설정.",
+  "UsedForEveryFileInBatchConvert": "일괄 변환의 모든 파일에 사용됩니다.",
+  "NoDialogLinesFoundIn": "{0}에 대화상자 줄이 없습니다.",
+  "OfDialogLineSSelectedSubtitleLine": "{1} 대화줄 중 {0} 선택 - {2} 자막줄이 추가됩니다."
+}

@@ -45,7 +45,7 @@ public sealed partial class ArteFix : ObservableObject
     /// <summary>1-based subtitle number; 0 for file-level findings (header, start time code, ...).</summary>
     public int Index { get; }
 
-    public string IndexDisplay => Index > 0 ? "#" + Index : "File";
+    public string IndexDisplay => Index > 0 ? "#" + Index : PluginText.Get("File", "File");
     public string Before { get; }
     public string After { get; }
     public bool HasAfter => !string.IsNullOrEmpty(After);

@@ -1,0 +1,14 @@
+{
+  "TypewriterEffect": "Máquina de escribir",
+  "Cancel": "Cancelar",
+  "OK": "Aceptar",
+  "BatchConvertSettings": "Ajustes de conversión por lotes",
+  "SetTheEndDelayAndClickOK": "Establezca el retraso de finalización y haga clic en Aceptar. Luego, la conversión por lotes aplica el efecto de máquina de escribir a cada línea de cada archivo sin mostrar esta ventana.",
+  "EndDelaySeconds": "Retardo de finalización (segundos)",
+  "AfterTheLastCharacterAppearsTheFull": "Después de que aparece el último carácter, la línea completa permanece en la pantalla durante mucho tiempo antes de la hora de finalización original.",
+  "EachOfTheSelectedLineSWill": "Cada una de las líneas {0} seleccionadas se dividirá en varias líneas cortas que revelarán progresivamente el texto.",
+  "EveryLineWillBeSplitIntoSeveral": "Cada línea se dividirá en varias líneas cortas que revelarán progresivamente el texto.",
+  "NoLinesChanged": "Ninguna línea cambió.",
+  "TypewriterAppliedToLineS": "Máquina de escribir aplicada a las líneas {0}.",
+  "TypewriterEffectNoLinesChanged": "Efecto máquina de escribir: no se cambiaron líneas."
+}

@@ -1,0 +1,14 @@
+{
+  "TypewriterEffect": "Írógép",
+  "Cancel": "Mégse",
+  "OK": "OK",
+  "BatchConvertSettings": "Csoportos átalakítás beállításai",
+  "SetTheEndDelayAndClickOK": "Állítsa be a befejezés késleltetését, és kattintson az OK gombra. A Batch convert ezután az írógép-effektust minden fájl minden sorára alkalmazza anélkül, hogy ez az ablak megjelenne.",
+  "EndDelaySeconds": "Befejezési késleltetés (másodperc)",
+  "AfterTheLastCharacterAppearsTheFull": "Az utolsó karakter megjelenése után a teljes sor a képernyőn marad még jóval az eredeti befejezési időpont előtt.",
+  "EachOfTheSelectedLineSWill": "A {0} kiválasztott sorok mindegyike több rövid sorra lesz felosztva, amelyek fokozatosan felfedik a szöveget.",
+  "EveryLineWillBeSplitIntoSeveral": "Minden sor több rövid sorra lesz felosztva, amelyek fokozatosan felfedik a szöveget.",
+  "NoLinesChanged": "A sorok nem változtak.",
+  "TypewriterAppliedToLineS": "Írógép alkalmazva a {0} sor(ok)hoz.",
+  "TypewriterEffectNoLinesChanged": "Írógép hatás: nem változott sor."
+}

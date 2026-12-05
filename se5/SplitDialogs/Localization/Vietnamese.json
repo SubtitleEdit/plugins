@@ -1,0 +1,22 @@
+{
+  "SplitDialogs": "Tách đoạn hội thoại phụ đề theo người nói",
+  "Cancel": "Hủy",
+  "Apply": "Áp dụng",
+  "OnlySplitWhereTheLineBeforeThe": "Chỉ tách dòng trước dấu gạch ngang kết thúc câu",
+  "GapBetweenLinesMs": "Khoảng cách giữa các dòng (ms)",
+  "SelectAll": "Chọn tất cả",
+  "SelectNone": "Bỏ chọn tất cả",
+  "BatchConvertSettings": "Cài đặt chuyển đổi hàng loạt",
+  "SetTheOptionsAboveAndClickOK": "Đặt các tùy chọn ở trên và nhấp vào OK. Chuyển đổi hàng loạt sau đó chia nhỏ mọi dòng hộp thoại trong mỗi tệp mà không hiển thị cửa sổ này - giống như nhấp vào Áp dụng tại đây với tất cả các dòng đã được chọn.",
+  "Before": "Trước",
+  "After": "Sau",
+  "SplitDialogsNoDialogLinesFound": "Hộp thoại tách: không tìm thấy dòng hộp thoại.",
+  "SplitDialogLineSIntoLines": "Chia (các) dòng hộp thoại {0} thành các dòng {1}.",
+  "TheSelectedLineS": "(các) dòng đã chọn {0}",
+  "AllLines": "Tất cả các dòng",
+  "DialogLinesFoundInEachCheckedLine": "Các dòng hộp thoại được tìm thấy trong {0}. Mỗi dòng được chọn sẽ trở thành một phụ đề cho mỗi người nói, không có dấu gạch ngang và thời gian của nó được chia theo độ dài văn bản.",
+  "SettingsForBatchConvert": "Cài đặt chuyển đổi hàng loạt.",
+  "UsedForEveryFileInBatchConvert": "Được sử dụng cho mọi tập tin trong chuyển đổi hàng loạt",
+  "NoDialogLinesFoundIn": "Không tìm thấy dòng hộp thoại nào trong {0}.",
+  "OfDialogLineSSelectedSubtitleLine": "{0} trong số (các) dòng hộp thoại {1} được chọn - (các) dòng phụ đề {2} sẽ được thêm vào."
+}

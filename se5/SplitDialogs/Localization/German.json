@@ -1,0 +1,22 @@
+{
+  "SplitDialogs": "Dialog nach Sprechern aufteilen",
+  "Cancel": "Abbrechen",
+  "Apply": "Anwenden",
+  "OnlySplitWhereTheLineBeforeThe": "Teilen Sie den Satz nur dort, wo die Zeile vor dem Bindestrich endet",
+  "GapBetweenLinesMs": "Lücke zwischen Zeilen (ms)",
+  "SelectAll": "Alles auswählen",
+  "SelectNone": "Nichts auswählen",
+  "BatchConvertSettings": "Einstellungen",
+  "SetTheOptionsAboveAndClickOK": "Legen Sie die oben genannten Optionen fest und klicken Sie auf OK. Bei der Stapelkonvertierung wird dann jede Dialogzeile in jeder Datei aufgeteilt, ohne dass dieses Fenster angezeigt wird – das Gleiche, als würde man hier auf „Übernehmen“ klicken, während alle Zeilen aktiviert sind.",
+  "Before": "Vorher",
+  "After": "Nachher",
+  "SplitDialogsNoDialogLinesFound": "Geteilte Dialoge: Keine Dialogzeilen gefunden.",
+  "SplitDialogLineSIntoLines": "Teilen Sie {0} Dialogzeile(n) in {1} Zeilen auf.",
+  "TheSelectedLineS": "die {0} ausgewählte(n) Zeile(n)",
+  "AllLines": "Alle Zeilen",
+  "DialogLinesFoundInEachCheckedLine": "Dialogzeilen gefunden in {0}. Jede markierte Zeile wird zu einem Untertitel pro Sprecher, ohne Bindestrich, und seine Zeit wird nach Textlänge aufgeteilt.",
+  "SettingsForBatchConvert": "Einstellungen.",
+  "UsedForEveryFileInBatchConvert": "Wird für jede Datei bei der Stapelkonvertierung verwendet",
+  "NoDialogLinesFoundIn": "Keine Dialogzeilen in {0} gefunden.",
+  "OfDialogLineSSelectedSubtitleLine": "{0} von {1} Dialogzeile(n) ausgewählt – {2} Untertitelzeile(n) werden hinzugefügt."
+}

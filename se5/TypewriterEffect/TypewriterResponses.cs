@@ -1,3 +1,4 @@
+using SubtitleEdit.Plugins.Shared;
 using System.Globalization;
 using System.Text.Json;
 
@@ -33,9 +34,9 @@ public static class TypewriterResponses
             {
                 Status = "ok",
                 Message = changed == 0
-                    ? "No lines changed."
-                    : $"Typewriter applied to {changed} line(s).",
-                UndoDescription = "Typewriter effect",
+                    ? PluginText.Get("NoLinesChanged", "No lines changed.")
+                    : PluginText.Format("TypewriterAppliedToLineS", "Typewriter applied to {0} line(s).", changed),
+                UndoDescription = PluginText.Get("TypewriterEffect", "Typewriter effect"),
                 Subtitle = new PluginSubtitle
                 {
                     Format = "SubRip",
@@ -63,14 +64,14 @@ public static class TypewriterResponses
             var (resultBlocks, changed) = TypewriterEngine.Apply(blocks, new HashSet<int>(), endDelaySec);
             if (changed == 0)
             {
-                return new PluginResponse { Status = "ok", Message = "Typewriter effect: no lines changed." };
+                return new PluginResponse { Status = "ok", Message = PluginText.Get("TypewriterEffectNoLinesChanged", "Typewriter effect: no lines changed.") };
             }
 
             return new PluginResponse
             {
                 Status = "ok",
-                Message = $"Typewriter applied to {changed} line(s).",
-                UndoDescription = "Typewriter effect",
+                Message = PluginText.Format("TypewriterAppliedToLineS", "Typewriter applied to {0} line(s).", changed),
+                UndoDescription = PluginText.Get("TypewriterEffect", "Typewriter effect"),
                 Subtitle = new PluginSubtitle
                 {
                     Format = "SubRip",

@@ -1,0 +1,17 @@
+{
+  "BritishToAmerican": "İngilis İngilisindən Amerika İngilisinə",
+  "Cancel": "Ləğv et",
+  "Apply": "Tətbiq et",
+  "SelectAll": "Hamısını seç",
+  "SelectNone": "Bütün seçimləri ləğv et",
+  "NoBritishToAmericanConversionsFoundIn": "Seçilmiş sətirlərdə Britaniyadan Amerikaya çevrilmə tapılmadı.",
+  "BatchConvertSettings": "Toplu çevirmə parametrləri",
+  "BritishToAmericanHasNoSettingsClick": "İngilisdən Amerikaya heç bir parametr yoxdur. OK düyməsini basın. Toplu konvertasiya daha sonra bu pəncərəni göstərmədən hər bir fayldakı hər bir İngilis orfoqrafiyasını Amerika İngilis dilinə çevirir, eyni şəkildə önizləmə yoxlamalarını standart olaraq dəyişir. Çevirmək üçün heç nə olmayan fayllar olduğu kimi qalır.",
+  "SettingsForBatchConvert": "Toplu çevirmə parametrləri.",
+  "TheSelectedLineS": "{0} seçilmiş sətir(lər)",
+  "AllLines": "Bütün sətirlər",
+  "ConvertBritishToAmericanEnglishSpellingsIn": "{0}-də İngilis dilini Amerika İngiliscəsinə çevirin.",
+  "ConvertedLineSToAmericanEnglish": "{0} sətir(lər)i Amerika İngilis dilinə çevrildi.",
+  "BritishToAmericanNothingToConvert": "İngilisdən Amerikaya: çevirmək üçün heç bir şey yoxdur.",
+  "BritishToAmericanHasNoSettings": "İngilisdən Amerikaya heç bir parametr yoxdur."
+}

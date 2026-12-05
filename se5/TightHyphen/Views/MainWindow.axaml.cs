@@ -51,7 +51,7 @@ public partial class MainWindow : Window
         }
         catch (Exception exception)
         {
-            App.Response = new PluginResponse { Status = PluginStatus.Error, Message = "Tight hyphen failed: " + exception.Message };
+            App.Response = new PluginResponse { Status = PluginStatus.Error, Message = PluginText.Get("TightHyphenFailed", "Tight hyphen failed: ") + exception.Message };
         }
 
         Close();

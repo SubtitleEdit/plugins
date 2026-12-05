@@ -1,0 +1,14 @@
+{
+  "TypewriterEffect": "Skrivemaskin",
+  "Cancel": "Avbryt",
+  "OK": "OK",
+  "BatchConvertSettings": "Innstillinger for satsvis konvertering",
+  "SetTheEndDelayAndClickOK": "Still inn sluttforsinkelsen og klikk OK. Batch-konvertering bruker deretter skrivemaskineffekten på hver linje i hver fil uten å vise dette vinduet.",
+  "EndDelaySeconds": "Sluttforsinkelse (sekunder)",
+  "AfterTheLastCharacterAppearsTheFull": "Etter at det siste tegnet vises, forblir hele linjen på skjermen lenge før den opprinnelige slutttiden.",
+  "EachOfTheSelectedLineSWill": "Hver av de {0} valgte linjene vil bli delt opp i flere korte linjer som gradvis viser teksten.",
+  "EveryLineWillBeSplitIntoSeveral": "Hver linje vil bli delt opp i flere korte linjer som gradvis avslører teksten.",
+  "NoLinesChanged": "Ingen linjer endret.",
+  "TypewriterAppliedToLineS": "Skrivemaskin brukt på {0} linje(r).",
+  "TypewriterEffectNoLinesChanged": "Skrivemaskineffekt: ingen linjer endret."
+}

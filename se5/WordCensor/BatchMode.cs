@@ -30,14 +30,14 @@ public static class BatchMode
 
         if (changed == 0)
         {
-            return new PluginResponse { Status = PluginStatus.Ok, Message = "Word censor: no offensive words found." };
+            return new PluginResponse { Status = PluginStatus.Ok, Message = PluginText.Get("WordCensorNoOffensiveWordsFound", "Word censor: no offensive words found.") };
         }
 
         return new PluginResponse
         {
             Status = PluginStatus.Ok,
-            Message = $"Censored words in {changed} line(s).",
-            UndoDescription = "Word censor",
+            Message = PluginText.Format("CensoredWordsInLineS", "Censored words in {0} line(s).", changed),
+            UndoDescription = PluginText.Get("WordCensor", "Word censor"),
             Subtitle = new PluginSubtitle
             {
                 Format = "SubRip",

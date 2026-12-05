@@ -1,0 +1,5 @@
+<Project>
+  <ItemGroup>
+    <EmbeddedResource Include="Localization/*.json" LogicalName="Localization.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

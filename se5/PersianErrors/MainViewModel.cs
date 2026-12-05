@@ -77,7 +77,7 @@ public sealed partial class MainViewModel : ObservableObject
     public ObservableCollection<FilterChip> Filters { get; } = new();
     public IReadOnlyList<int> SelectedIndices { get; }
 
-    public string Title => "Persian Subtitle Fixes";
+    public string Title => PluginText.Get("PersianSubtitleFixes", "Persian Subtitle Fixes");
 
     public string SubtitleInfo
     {
@@ -85,12 +85,12 @@ public sealed partial class MainViewModel : ObservableObject
         {
             if (_isConfigure)
             {
-                return "Settings for Batch convert";
+                return PluginText.Get("SettingsForBatchConvert", "Settings for Batch convert");
             }
 
-            var name = string.IsNullOrEmpty(_request.Subtitle.FileName) ? "Untitled" : Path.GetFileName(_request.Subtitle.FileName);
+            var name = string.IsNullOrEmpty(_request.Subtitle.FileName) ? PluginText.Get("Untitled", "Untitled") : Path.GetFileName(_request.Subtitle.FileName);
             var format = string.IsNullOrEmpty(_request.Subtitle.Format) ? string.Empty : $"  ·  {_request.Subtitle.Format}";
-            return $"{name}{format}  ·  {_paragraphs.Count:N0} lines";
+            return PluginText.Format("N0Lines", "{0}{1}  ·  {2:N0} lines", name, format, _paragraphs.Count);
         }
     }
 
@@ -101,7 +101,7 @@ public sealed partial class MainViewModel : ObservableObject
     public int EnabledGroupCount => Groups.Count(g => g.IsEnabled);
     public int TotalRuleCount => Groups.Sum(g => g.Group.Rules.Count);
     public bool HasSelectedLines => SelectedIndices.Count > 0;
-    public string SelectedLinesText => SelectedIndices.Count == 1 ? "Selected line (1)" : $"Selected lines ({SelectedIndices.Count:N0})";
+    public string SelectedLinesText => SelectedIndices.Count == 1 ? PluginText.Get("SelectedLine", "Selected line (1)") : PluginText.Format("SelectedLinesN0", "Selected lines ({0:N0})", SelectedIndices.Count);
     public bool AllLines { get => !SelectedLinesOnly; set => SelectedLinesOnly = !value; }
     public bool HasFixes => FixCount > 0;
     public bool HasVisibleFixes => VisibleFixes.Count > 0;
@@ -109,10 +109,10 @@ public sealed partial class MainViewModel : ObservableObject
     public bool IsFilteredEmpty => !IsBusy && FixCount > 0 && VisibleFixes.Count == 0;
     public bool HasChanges => ChangedLineCount > 0;
     public bool CanApply => !IsBusy && SelectedCount > 0;
-    public string CleanTitle => EnabledGroupCount == 0 ? "No fix groups enabled" : "No errors found";
+    public string CleanTitle => EnabledGroupCount == 0 ? PluginText.Get("NoFixGroupsEnabled", "No fix groups enabled") : PluginText.Get("NoErrorsFound", "No errors found");
     public string CleanText => EnabledGroupCount == 0
-        ? "Turn on one or more groups in the sidebar."
-        : ChangedLineCount > 0 ? "Every enabled rule passes. Click OK to keep the changes." : "Every enabled rule passes.";
+        ? PluginText.Get("TurnOnOneOrMoreGroupsIn", "Turn on one or more groups in the sidebar.")
+        : ChangedLineCount > 0 ? PluginText.Get("EveryEnabledRulePassesClickOKTo", "Every enabled rule passes. Click OK to keep the changes.") : PluginText.Get("EveryEnabledRulePasses", "Every enabled rule passes.");
 
     public string StatusText
     {
@@ -120,17 +120,17 @@ public sealed partial class MainViewModel : ObservableObject
         {
             if (_isConfigure)
             {
-                return EnabledGroupCount == 1 ? "1 group used for every file in Batch convert" : $"{EnabledGroupCount:N0} groups used for every file in Batch convert";
+                return EnabledGroupCount == 1 ? PluginText.Get("GroupUsedForEveryFileInBatch", "1 group used for every file in Batch convert") : PluginText.Format("N0GroupsUsedForEveryFileIn", "{0:N0} groups used for every file in Batch convert", EnabledGroupCount);
             }
 
             if (IsBusy)
             {
-                return $"Checking {LinesInScope:N0} lines against {Groups.Where(g => g.IsEnabled).Sum(g => g.Group.Rules.Count):N0} rules...";
+                return PluginText.Format("CheckingN0LinesAgainstN0Rules", "Checking {0:N0} lines against {1:N0} rules...", LinesInScope, Groups.Where(g => g.IsEnabled).Sum(g => g.Group.Rules.Count));
             }
 
             return FixCount == 0
-                ? $"{LinesInScope:N0} lines checked"
-                : $"{SelectedCount:N0} of {FixCount:N0} fixes selected";
+                ? PluginText.Format("N0LinesChecked", "{0:N0} lines checked", LinesInScope)
+                : PluginText.Format("N0OfN0FixesSelected", "{0:N0} of {1:N0} fixes selected", SelectedCount, FixCount);
         }
     }
 
@@ -374,7 +374,7 @@ public sealed partial class MainViewModel : ObservableObject
         UpdateChangedLineCount();
         if (ChangedLineCount == 0)
         {
-            return new PluginResponse { Status = PluginStatus.Ok, Message = "Persian Subtitle Fixes: nothing to fix." };
+            return new PluginResponse { Status = PluginStatus.Ok, Message = PluginText.Get("PersianSubtitleFixesNothingToFix", "Persian Subtitle Fixes: nothing to fix.") };
         }
 
         var response = BuildResponse();
@@ -436,8 +436,8 @@ public sealed partial class MainViewModel : ObservableObject
         return new PluginResponse
         {
             Status = PluginStatus.Ok,
-            Message = ChangedLineCount == 1 ? "Persian Subtitle Fixes: 1 line fixed." : $"Persian Subtitle Fixes: {ChangedLineCount:N0} lines fixed.",
-            UndoDescription = "Persian Subtitle Fixes",
+            Message = ChangedLineCount == 1 ? PluginText.Get("PersianSubtitleFixesLineFixed", "Persian Subtitle Fixes: 1 line fixed.") : PluginText.Format("PersianSubtitleFixesN0LinesFixed", "Persian Subtitle Fixes: {0:N0} lines fixed.", ChangedLineCount),
+            UndoDescription = PluginText.Get("PersianSubtitleFixes", "Persian Subtitle Fixes"),
             Subtitle = subtitle,
             Settings = BuildSettings(),
             SettingsVersion = SettingsVersion,

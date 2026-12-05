@@ -1,0 +1,22 @@
+{
+  "SplitDialogs": "Altyazı diyaloğunu konuşmacıya göre böl",
+  "Cancel": "İptal",
+  "Apply": "Uygula",
+  "OnlySplitWhereTheLineBeforeThe": "Yalnızca tire işaretinden önceki satırın cümleyi bitirdiği yerde bölün",
+  "GapBetweenLinesMs": "Satırlar arasındaki boşluk (ms)",
+  "SelectAll": "Tümünü seç",
+  "SelectNone": "Hiçbirini seçme",
+  "BatchConvertSettings": "Toplu dönüştürme ayarları",
+  "SetTheOptionsAboveAndClickOK": "Yukarıdaki seçenekleri ayarlayın ve Tamam'a tıklayın. Toplu dönüştürme daha sonra her dosyadaki her iletişim satırını bu pencereyi göstermeden böler; tüm satırlar işaretliyken Burada Uygula'yı tıklatmakla aynı şey.",
+  "Before": "Önce",
+  "After": "Sonra",
+  "SplitDialogsNoDialogLinesFound": "Bölünmüş diyaloglar: diyalog satırı bulunamadı.",
+  "SplitDialogLineSIntoLines": "{0} iletişim satırını/satırlarını {1} satırlarına bölün.",
+  "TheSelectedLineS": "{0} seçili satır(lar)",
+  "AllLines": "Tüm satırlar",
+  "DialogLinesFoundInEachCheckedLine": "{0}'de bulunan diyalog satırları. İşaretli her satır, tire olmadan konuşmacı başına bir altyazı haline gelir ve süresi metin uzunluğuna göre paylaştırılır.",
+  "SettingsForBatchConvert": "Toplu dönüştürme ayarları.",
+  "UsedForEveryFileInBatchConvert": "Toplu dönüştürmedeki her dosya için kullanılır",
+  "NoDialogLinesFoundIn": "{0}'de diyalog satırı bulunamadı.",
+  "OfDialogLineSSelectedSubtitleLine": "{1} diyalog satırlarından {0} seçildi - {2} altyazı satırları eklenecek."
+}

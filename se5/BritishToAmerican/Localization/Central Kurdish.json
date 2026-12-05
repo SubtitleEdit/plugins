@@ -1,0 +1,17 @@
+{
+  "BritishToAmerican": "ئینگلیزی بەریتانی بۆ ئینگلیزی ئەمریکی",
+  "Cancel": "هەڵوەشاندنەوە",
+  "Apply": "جێبەجێکردن",
+  "SelectAll": "هەڵبژاردنی هەموو",
+  "SelectNone": "هەڵبژاردنی هیچ",
+  "NoBritishToAmericanConversionsFoundIn": "هیچ گۆڕانکارییەکی بەریتانی بۆ ئەمریکی لە هێڵەکانی هەڵبژێردراودا نەدۆزراوەتەوە.",
+  "BatchConvertSettings": "ڕێکخستنەکانی گۆڕینی بەکۆمەڵ",
+  "BritishToAmericanHasNoSettingsClick": "بەریتانی بۆ ئەمریکی هیچ ڕێکخستنێکی نییە. کلیک لە OK بکە. پاشان Batch convert هەموو ڕێنووسی بەریتانی لە هەر فایلێکدا دەگۆڕێت بۆ ئینگلیزی ئەمریکی بەبێ ئەوەی ئەم پەنجەرەیە پیشان بدات، بە هەمان شێوە پشکنینی پێشبینیەکان بە شێوازی پێشوەختە دەگۆڕێت. ئەو فایلانەی کە هیچیان بۆ گۆڕینی نییە وەک خۆیان دەمێننەوە.",
+  "SettingsForBatchConvert": "ڕێکخستنەکانی گۆڕینی بەکۆمەڵ.",
+  "TheSelectedLineS": "هێڵ(ەکان)ی هەڵبژێردراوی {0}",
+  "AllLines": "هەموو دێڕەکان",
+  "ConvertBritishToAmericanEnglishSpellingsIn": "گۆڕینی ڕێنووسی بەریتانی بۆ ئینگلیزی ئەمریکی بە {0}.",
+  "ConvertedLineSToAmericanEnglish": "هێڵ(ەکان)ی {0} گۆڕدرا بۆ ئینگلیزی ئەمریکی.",
+  "BritishToAmericanNothingToConvert": "بەریتانی بۆ ئەمریکی: هیچ شتێک نییە بۆ گۆڕینی.",
+  "BritishToAmericanHasNoSettings": "بەریتانی بۆ ئەمریکی هیچ ڕێکخستنێکی نییە."
+}

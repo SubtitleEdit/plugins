@@ -1,0 +1,17 @@
+{
+  "BritishToAmerican": "ภาษาอังกฤษแบบอังกฤษเป็นภาษาอังกฤษแบบอเมริกัน",
+  "Cancel": "ยกเลิก",
+  "Apply": "นำไปใช้",
+  "SelectAll": "เลือกทั้งหมด",
+  "SelectNone": "ไม่เลือกเลย",
+  "NoBritishToAmericanConversionsFoundIn": "ไม่พบการแปลงระหว่างอังกฤษเป็นอเมริกันในบรรทัดที่เลือก",
+  "BatchConvertSettings": "การตั้งค่าการแปลงเป็นชุด",
+  "BritishToAmericanHasNoSettingsClick": "อังกฤษเป็นอเมริกันไม่มีการตั้งค่า คลิกตกลง การแปลงเป็นชุดจะแปลงการสะกดแบบอังกฤษทั้งหมดในแต่ละไฟล์เป็นภาษาอังกฤษแบบอเมริกันโดยไม่ต้องแสดงหน้าต่างนี้ เช่นเดียวกับการเปลี่ยนแปลงการตรวจสอบตัวอย่างตามค่าเริ่มต้น ไฟล์ที่ไม่มีสิ่งใดให้แปลงจะยังคงอยู่เหมือนเดิม",
+  "SettingsForBatchConvert": "การตั้งค่าการแปลงเป็นชุด.",
+  "TheSelectedLineS": "{0} บรรทัดที่เลือก",
+  "AllLines": "ทุกบรรทัด",
+  "ConvertBritishToAmericanEnglishSpellingsIn": "แปลงการสะกดแบบอังกฤษเป็นภาษาอังกฤษแบบอเมริกันใน {0}",
+  "ConvertedLineSToAmericanEnglish": "แปลงบรรทัด {0} เป็น ภาษาอังกฤษแบบอเมริกัน",
+  "BritishToAmericanNothingToConvert": "อังกฤษเป็นอเมริกัน: ไม่มีอะไรจะแปลง",
+  "BritishToAmericanHasNoSettings": "อังกฤษเป็นอเมริกันไม่มีการตั้งค่า"
+}

@@ -1,3 +1,4 @@
+using SubtitleEdit.Plugins.Shared;
 using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 
@@ -53,7 +54,7 @@ public sealed partial class RuleOption : ObservableObject
         ExampleMessage = result.Issues.FirstOrDefault()?.Message ?? string.Empty;
         if (result.StyleAfter != info.Style)
         {
-            ExampleMessage = $"Style \"{info.Style}\" → \"{result.StyleAfter}\"";
+            ExampleMessage = PluginText.Format("Style", "Style \"{0}\" → \"{1}\"", info.Style, result.StyleAfter);
         }
     }
 
@@ -71,7 +72,7 @@ public sealed partial class RuleOption : ObservableObject
     public string ExampleMessage { get; }
     public bool HasExampleMessage => ExampleMessage.Length > 0;
     public bool HasCount => Count > 0;
-    public string FixKindText => ExampleIsFixable ? "Fixed automatically" : "Shown only - fix by hand";
+    public string FixKindText => ExampleIsFixable ? PluginText.Get("FixedAutomatically", "Fixed automatically") : PluginText.Get("ShownOnlyFixByHand", "Shown only - fix by hand");
     public string FixKindIcon => ExampleIsFixable ? "mdi-auto-fix" : "mdi-hand-back-right-outline";
 
     partial void OnCountChanged(int value) => OnPropertyChanged(nameof(HasCount));

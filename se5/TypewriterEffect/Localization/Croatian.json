@@ -1,0 +1,14 @@
+{
+  "TypewriterEffect": "Pisaći stroj",
+  "Cancel": "Otkaži",
+  "OK": "OK",
+  "BatchConvertSettings": "Postavke serijskog pretvaranja",
+  "SetTheEndDelayAndClickOK": "Postavite odgodu završetka i kliknite OK. Skupno pretvaranje tada primjenjuje efekt pisaćeg stroja na svaki redak u svakoj datoteci bez prikazivanja ovog prozora.",
+  "EndDelaySeconds": "Odgoda završetka (sekunde)",
+  "AfterTheLastCharacterAppearsTheFull": "Nakon što se pojavi posljednji znak, cijeli redak ostaje na zaslonu toliko dugo prije izvornog vremena završetka.",
+  "EachOfTheSelectedLineSWill": "Svaki od odabranih redaka {0} bit će podijeljen u nekoliko kratkih redaka koji postupno otkrivaju tekst.",
+  "EveryLineWillBeSplitIntoSeveral": "Svaki redak bit će podijeljen u nekoliko kratkih redaka koji postupno otkrivaju tekst.",
+  "NoLinesChanged": "Nijedna linija nije promijenjena.",
+  "TypewriterAppliedToLineS": "Pisaći stroj primijenjen na {0} retke.",
+  "TypewriterEffectNoLinesChanged": "Učinak pisaćeg stroja: nijedan redak nije promijenjen."
+}

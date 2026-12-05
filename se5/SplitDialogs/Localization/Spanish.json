@@ -1,0 +1,22 @@
+{
+  "SplitDialogs": "Diálogo de subtítulos dividido por hablante",
+  "Cancel": "Cancelar",
+  "Apply": "Aplicar",
+  "OnlySplitWhereTheLineBeforeThe": "Divida solo donde la línea antes del guión termina una oración",
+  "GapBetweenLinesMs": "Espacio entre líneas (ms)",
+  "SelectAll": "Seleccionar todo",
+  "SelectNone": "No seleccionar nada",
+  "BatchConvertSettings": "Ajustes de conversión por lotes",
+  "SetTheOptionsAboveAndClickOK": "Configure las opciones anteriores y haga clic en Aceptar. La conversión por lotes luego divide cada línea de diálogo en cada archivo sin mostrar esta ventana, lo mismo que hacer clic en Aplicar aquí con todas las líneas marcadas.",
+  "Before": "Antes",
+  "After": "Después",
+  "SplitDialogsNoDialogLinesFound": "Diálogos divididos: no se encontraron líneas de diálogo.",
+  "SplitDialogLineSIntoLines": "Divida las líneas de diálogo {0} en líneas {1}.",
+  "TheSelectedLineS": "la(s) línea(s) seleccionada(s) {0}",
+  "AllLines": "Todas las líneas",
+  "DialogLinesFoundInEachCheckedLine": "Líneas de diálogo que se encuentran en {0}. Cada línea marcada se convierte en un subtítulo por hablante, sin guión, y su tiempo se divide según la longitud del texto.",
+  "SettingsForBatchConvert": "Ajustes de conversión por lotes.",
+  "UsedForEveryFileInBatchConvert": "Se utiliza para cada archivo en la conversión por lotes",
+  "NoDialogLinesFoundIn": "No se encontraron líneas de diálogo en {0}.",
+  "OfDialogLineSSelectedSubtitleLine": "{0} de las líneas de diálogo {1} seleccionadas: se agregarán las líneas de subtítulos {2}."
+}

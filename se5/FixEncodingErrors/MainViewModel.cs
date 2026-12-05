@@ -36,7 +36,7 @@ public sealed partial class MainViewModel : ObservableObject
         SelectedIndices = request.SelectedIndices.Where(i => i >= 0 && i < _paragraphs.Count).Distinct().Order().ToList();
 
         var detected = EncodingFixer.Detect(_paragraphs.Select(p => p.Text ?? string.Empty));
-        AutoEncoding = new SourceEncoding(0, _isConfigure ? "Auto-detect (per file)" : "Auto-detect - " + detected.Name);
+        AutoEncoding = new SourceEncoding(0, _isConfigure ? PluginText.Get("AutoDetectPerFile", "Auto-detect (per file)") : "Auto-detect - " + detected.Name);
         _detected = detected;
         EncodingOptions = new[] { AutoEncoding }.Concat(EncodingFixer.Encodings).ToList();
         _selectedEncoding = AutoEncoding;
@@ -61,12 +61,12 @@ public sealed partial class MainViewModel : ObservableObject
         {
             if (_isConfigure)
             {
-                return "Settings for Batch convert";
+                return PluginText.Get("SettingsForBatchConvert", "Settings for Batch convert");
             }
 
-            var name = string.IsNullOrEmpty(_request.Subtitle.FileName) ? "Untitled" : Path.GetFileName(_request.Subtitle.FileName);
+            var name = string.IsNullOrEmpty(_request.Subtitle.FileName) ? PluginText.Get("Untitled", "Untitled") : Path.GetFileName(_request.Subtitle.FileName);
             var format = string.IsNullOrEmpty(_request.Subtitle.Format) ? string.Empty : $"  ·  {_request.Subtitle.Format}";
-            return $"{name}{format}  ·  {_paragraphs.Count:N0} lines";
+            return PluginText.Format("N0Lines", "{0}{1}  ·  {2:N0} lines", name, format, _paragraphs.Count);
         }
     }
 
@@ -75,19 +75,19 @@ public sealed partial class MainViewModel : ObservableObject
     public bool IsNotConfigure => !_isConfigure;
 
     public bool HasSelectedLines => SelectedIndices.Count > 0;
-    public string SelectedLinesText => SelectedIndices.Count == 1 ? "Selected line (1)" : $"Selected lines ({SelectedIndices.Count:N0})";
+    public string SelectedLinesText => SelectedIndices.Count == 1 ? PluginText.Get("SelectedLine", "Selected line (1)") : PluginText.Format("SelectedLinesN0", "Selected lines ({0:N0})", SelectedIndices.Count);
     public bool AllLines { get => !SelectedLinesOnly; set => SelectedLinesOnly = !value; }
     public int ChangeCount => Changes.Count;
     public bool HasChanges => Changes.Count > 0;
     public bool IsClean => Changes.Count == 0 && !_isConfigure;
     public bool CanApply => SelectedCount > 0 || _isConfigure;
-    public string CleanText => $"No broken characters found for {EffectiveEncoding.Name}.";
+    public string CleanText => PluginText.Format("NoBrokenCharactersFoundFor", "No broken characters found for {0}.", EffectiveEncoding.Name);
 
     public string StatusText => _isConfigure
-        ? "Used for every file in Batch convert"
+        ? PluginText.Get("UsedForEveryFileInBatchConvert", "Used for every file in Batch convert")
         : Changes.Count == 0
-        ? $"{LinesInScope:N0} lines checked"
-        : $"{SelectedCount:N0} of {Changes.Count:N0} lines selected";
+        ? PluginText.Format("N0LinesChecked", "{0:N0} lines checked", LinesInScope)
+        : PluginText.Format("N0OfN0LinesSelected", "{0:N0} of {1:N0} lines selected", SelectedCount, Changes.Count);
 
     private int LinesInScope => SelectedLinesOnly && HasSelectedLines ? SelectedIndices.Count : _paragraphs.Count;
 
@@ -175,7 +175,7 @@ public sealed partial class MainViewModel : ObservableObject
     {
         if (Changes.Count == 0)
         {
-            return new PluginResponse { Status = PluginStatus.Ok, Message = "Fix encoding errors: nothing to fix." };
+            return new PluginResponse { Status = PluginStatus.Ok, Message = PluginText.Get("FixEncodingErrorsNothingToFix", "Fix encoding errors: nothing to fix.") };
         }
 
         var response = BuildResponse();
@@ -239,8 +239,8 @@ public sealed partial class MainViewModel : ObservableObject
         return new PluginResponse
         {
             Status = PluginStatus.Ok,
-            Message = selected.Count == 1 ? "Fix encoding errors: 1 line fixed." : $"Fix encoding errors: {selected.Count:N0} lines fixed.",
-            UndoDescription = "Fix encoding errors",
+            Message = selected.Count == 1 ? PluginText.Get("FixEncodingErrorsLineFixed", "Fix encoding errors: 1 line fixed.") : PluginText.Format("FixEncodingErrorsN0LinesFixed", "Fix encoding errors: {0:N0} lines fixed.", selected.Count),
+            UndoDescription = PluginText.Get("FixEncodingErrors", "Fix encoding errors"),
             Subtitle = subtitle,
             Settings = BuildSettings(),
             SettingsVersion = SettingsVersion,

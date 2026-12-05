@@ -65,11 +65,11 @@ public partial class MainWindow : Window
         _changesList.ItemsSource = _proposals;
 
         var scope = request.SelectedIndices.Count > 0
-            ? $"the {request.SelectedIndices.Count} selected line(s)"
-            : "all lines";
+            ? PluginText.Format("TheSelectedLineS", "the {0} selected line(s)", request.SelectedIndices.Count)
+            : PluginText.Get("AllLines", "all lines");
         _subtitleLabel.Text = _isConfigure
-            ? "Settings for Batch convert. Pick a style below."
-            : $"Replace offensive words in {scope}. Pick a style below.";
+            ? PluginText.Get("SettingsForBatchConvertPickAStyle", "Settings for Batch convert. Pick a style below.")
+            : PluginText.Format("ReplaceOffensiveWordsInPickAStyle", "Replace offensive words in {0}. Pick a style below.", scope);
 
         if (_isConfigure)
         {
@@ -178,7 +178,7 @@ public partial class MainWindow : Window
         {
             _noChangesLabel.IsVisible = false;
             _applyButton.IsEnabled = true;
-            _summaryLabel.Text = "Used for every file in Batch convert";
+            _summaryLabel.Text = PluginText.Get("UsedForEveryFileInBatchConvert", "Used for every file in Batch convert");
             return;
         }
 
@@ -209,7 +209,7 @@ public partial class MainWindow : Window
     {
         var total = _proposals.Count;
         var selected = _proposals.Count(p => p.Include);
-        _summaryLabel.Text = $"{selected} of {total} line(s) selected.";
+        _summaryLabel.Text = PluginText.Format("OfLineSSelected", "{0} of {1} line(s) selected.", selected, total);
         _applyButton.IsEnabled = selected > 0;
     }
 
@@ -273,8 +273,8 @@ public partial class MainWindow : Window
             App.Response = new PluginResponse
             {
                 Status = PluginStatus.Ok,
-                Message = $"Censored words in {changesByLine.Count} line(s).",
-                UndoDescription = "Word censor",
+                Message = PluginText.Format("CensoredWordsInLineS", "Censored words in {0} line(s).", changesByLine.Count),
+                UndoDescription = PluginText.Get("WordCensor", "Word censor"),
                 Subtitle = new PluginSubtitle
                 {
                     Format = "SubRip",

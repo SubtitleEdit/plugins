@@ -1,0 +1,14 @@
+{
+  "TypewriterEffect": "Skrivmaskin",
+  "Cancel": "Avbryt",
+  "OK": "OK",
+  "BatchConvertSettings": "Batchkonverteringsinställningar",
+  "SetTheEndDelayAndClickOK": "Ställ in slutfördröjningen och klicka på OK. Batchkonverter tillämpar sedan skrivmaskinseffekten på varje rad i varje fil utan att visa detta fönster.",
+  "EndDelaySeconds": "Slutfördröjning (sekunder)",
+  "AfterTheLastCharacterAppearsTheFull": "Efter det sista tecknet visas, stannar hela raden på skärmen så länge innan den ursprungliga sluttiden.",
+  "EachOfTheSelectedLineSWill": "Var och en av de {0} valda raderna kommer att delas upp i flera korta rader som successivt avslöjar texten.",
+  "EveryLineWillBeSplitIntoSeveral": "Varje rad kommer att delas upp i flera korta rader som successivt avslöjar texten.",
+  "NoLinesChanged": "Inga linjer ändrade.",
+  "TypewriterAppliedToLineS": "Skrivmaskin applicerad på {0} rad(er).",
+  "TypewriterEffectNoLinesChanged": "Skrivmaskinseffekt: inga linjer ändrade."
+}

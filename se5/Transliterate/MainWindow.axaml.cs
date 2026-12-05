@@ -50,7 +50,7 @@ public partial class MainWindow : Window
         }
         catch (Exception exception)
         {
-            App.Response = new PluginResponse { Status = PluginStatus.Error, Message = "Transliterate failed: " + exception.Message };
+            App.Response = new PluginResponse { Status = PluginStatus.Error, Message = PluginText.Get("TransliterateFailed", "Transliterate failed: ") + exception.Message };
         }
 
         Close();

@@ -1,0 +1,22 @@
+{
+  "SplitDialogs": "Divisió de subtítols per altaveu",
+  "Cancel": "Cancel·la",
+  "Apply": "Aplica",
+  "OnlySplitWhereTheLineBeforeThe": "Dividiu només on la línia abans del guió acaba una frase",
+  "GapBetweenLinesMs": "Espai entre línies (ms)",
+  "SelectAll": "Selecciona-ho tot",
+  "SelectNone": "No seleccionis res",
+  "BatchConvertSettings": "Configuració de la conversió per lots",
+  "SetTheOptionsAboveAndClickOK": "Establiu les opcions anteriors i feu clic a D'acord. La conversió per lots divideix totes les línies de diàleg de cada fitxer sense mostrar aquesta finestra, igual que fer clic a Aplica aquí amb totes les línies marcades.",
+  "Before": "Abans",
+  "After": "Després",
+  "SplitDialogsNoDialogLinesFound": "Divisió de diàlegs: no s'han trobat línies de diàleg.",
+  "SplitDialogLineSIntoLines": "Dividiu les línies de diàleg {0} en línies {1}.",
+  "TheSelectedLineS": "les línies seleccionades {0}",
+  "AllLines": "Totes les línies",
+  "DialogLinesFoundInEachCheckedLine": "Les línies de diàleg es troben a {0}. Cada línia marcada es converteix en un subtítol per altaveu, sense el guió, i el seu temps es reparteix per la longitud del text.",
+  "SettingsForBatchConvert": "Configuració de la conversió per lots.",
+  "UsedForEveryFileInBatchConvert": "S'utilitza per a cada fitxer en Batch Convert",
+  "NoDialogLinesFoundIn": "No s'han trobat línies de diàleg a {0}.",
+  "OfDialogLineSSelectedSubtitleLine": "{0} de {1} línies de diàleg seleccionades - s'afegiran línies de subtítols {2}."
+}

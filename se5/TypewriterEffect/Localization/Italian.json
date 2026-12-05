@@ -1,0 +1,14 @@
+{
+  "TypewriterEffect": "Macchina da scrivere",
+  "Cancel": "Annulla",
+  "OK": "OK",
+  "BatchConvertSettings": "Impostazioni conversione batch",
+  "SetTheEndDelayAndClickOK": "Impostare il ritardo di fine e fare clic su OK. La conversione batch applica quindi l'effetto macchina da scrivere a ogni riga di ciascun file senza mostrare questa finestra.",
+  "EndDelaySeconds": "Ritardo fine (secondi)",
+  "AfterTheLastCharacterAppearsTheFull": "Dopo la comparsa dell'ultimo carattere, l'intera riga rimane sullo schermo per questo tempo prima dell'ora di fine originale.",
+  "EachOfTheSelectedLineSWill": "Ciascuna delle righe selezionate {0} verrà suddivisa in più brevi righe che riveleranno progressivamente il testo.",
+  "EveryLineWillBeSplitIntoSeveral": "Ogni riga verrà suddivisa in più brevi righe che riveleranno progressivamente il testo.",
+  "NoLinesChanged": "Nessuna riga è cambiata.",
+  "TypewriterAppliedToLineS": "Macchina da scrivere applicata alle linee {0}.",
+  "TypewriterEffectNoLinesChanged": "Effetto macchina da scrivere: nessuna riga modificata."
+}

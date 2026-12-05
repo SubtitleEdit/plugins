@@ -1,0 +1,22 @@
+{
+  "SplitDialogs": "تقسیم گفتگوی زیرنویس بر اساس بلندگو",
+  "Cancel": "انصراف",
+  "Apply": "اعمال",
+  "OnlySplitWhereTheLineBeforeThe": "فقط در جایی که خط قبل از خط تیره به پایان می رسد تقسیم کنید",
+  "GapBetweenLinesMs": "فاصله بین خطوط (ms)",
+  "SelectAll": "انتخاب همه",
+  "SelectNone": "انتخاب هیچ‌کدام",
+  "BatchConvertSettings": "تنظیمات تبدیل دسته‌ای",
+  "SetTheOptionsAboveAndClickOK": "گزینه های بالا را تنظیم کرده و روی OK کلیک کنید. تبدیل دسته ای و سپس هر خط گفتگو در هر فایل را بدون نمایش این پنجره تقسیم می کند - مانند کلیک روی Apply در اینجا با علامت زدن همه خطوط.",
+  "Before": "قبل",
+  "After": "بعد",
+  "SplitDialogsNoDialogLinesFound": "تقسیم گفتگوها: هیچ خط گفتگوی یافت نشد.",
+  "SplitDialogLineSIntoLines": "خط(های) گفتگوی {0} را به خطوط {1} تقسیم کنید.",
+  "TheSelectedLineS": "خط(های) {0} انتخاب شده",
+  "AllLines": "همه خطوط",
+  "DialogLinesFoundInEachCheckedLine": "خطوط گفتگو در {0} یافت شد. هر خط علامت زده شده به یک زیرنویس برای هر بلندگو تبدیل می شود، بدون خط تیره، و زمان آن بر اساس طول متن به اشتراک گذاشته می شود.",
+  "SettingsForBatchConvert": "تنظیمات تبدیل دسته‌ای.",
+  "UsedForEveryFileInBatchConvert": "برای هر فایل در تبدیل دسته ای استفاده می شود",
+  "NoDialogLinesFoundIn": "هیچ خط گفتگو در {0} یافت نشد.",
+  "OfDialogLineSSelectedSubtitleLine": "{0} از {1} خط(های) گفتگو انتخاب شده - {2} خط(های) زیرنویس اضافه خواهد شد."
+}

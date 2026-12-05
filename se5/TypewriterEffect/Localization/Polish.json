@@ -1,0 +1,14 @@
+{
+  "TypewriterEffect": "Maszyna do pisania",
+  "Cancel": "Anuluj",
+  "OK": "OK",
+  "BatchConvertSettings": "Ustawienia konwersji wsadowej",
+  "SetTheEndDelayAndClickOK": "Ustaw opóźnienie końcowe i kliknij OK. Następnie konwersja wsadowa stosuje efekt maszyny do pisania do każdej linii w każdym pliku bez pokazywania tego okna.",
+  "EndDelaySeconds": "Opóźnienie zakończenia (sekundy)",
+  "AfterTheLastCharacterAppearsTheFull": "Po pojawieniu się ostatniego znaku pełna linia pozostaje na ekranie na długo przed pierwotnym czasem zakończenia.",
+  "EachOfTheSelectedLineSWill": "Każda z wybranych linii {0} zostanie podzielona na kilka krótkich linii, które stopniowo odsłonią tekst.",
+  "EveryLineWillBeSplitIntoSeveral": "Każdy wiersz zostanie podzielony na kilka krótkich wierszy, które stopniowo odsłaniają tekst.",
+  "NoLinesChanged": "Żadne linie nie uległy zmianie.",
+  "TypewriterAppliedToLineS": "Maszyna do pisania zastosowana do linii {0}.",
+  "TypewriterEffectNoLinesChanged": "Efekt maszyny do pisania: brak zmian."
+}

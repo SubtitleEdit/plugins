@@ -1,0 +1,14 @@
+{
+  "TypewriterEffect": "Typemachine",
+  "Cancel": "Annuleren",
+  "OK": "OK",
+  "BatchConvertSettings": "Instellingen voor batchconversie",
+  "SetTheEndDelayAndClickOK": "Stel de eindvertraging in en klik op OK. Batchconversie past vervolgens het typemachine-effect toe op elke regel in elk bestand zonder dit venster te tonen.",
+  "EndDelaySeconds": "Eindvertraging (seconden)",
+  "AfterTheLastCharacterAppearsTheFull": "Nadat het laatste teken verschijnt, blijft de volledige regel zo lang in beeld vóór de oorspronkelijke eindtijd.",
+  "EachOfTheSelectedLineSWill": "Elk van de {0} geselecteerde regel(s) wordt opgesplitst in verschillende korte regels die geleidelijk de tekst onthullen.",
+  "EveryLineWillBeSplitIntoSeveral": "Elke regel wordt opgesplitst in verschillende korte regels die geleidelijk de tekst onthullen.",
+  "NoLinesChanged": "Er zijn geen lijnen gewijzigd.",
+  "TypewriterAppliedToLineS": "Typemachine toegepast op {0} regel(s).",
+  "TypewriterEffectNoLinesChanged": "Typemachine-effect: geen regels gewijzigd."
+}

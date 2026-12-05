@@ -1,0 +1,14 @@
+{
+  "TypewriterEffect": "타자기",
+  "Cancel": "취소",
+  "OK": "확인",
+  "BatchConvertSettings": "일괄 변환 설정",
+  "SetTheEndDelayAndClickOK": "종료 지연을 설정하고 확인을 클릭합니다. 그런 다음 일괄 변환은 이 창을 표시하지 않고 각 파일의 모든 줄에 타자기 효과를 적용합니다.",
+  "EndDelaySeconds": "종료 지연(초)",
+  "AfterTheLastCharacterAppearsTheFull": "마지막 문자가 나타난 후 전체 줄은 원래 종료 시간이 되기 오래 전에 화면에 유지됩니다.",
+  "EachOfTheSelectedLineSWill": "{0} 선택한 각 줄은 여러 개의 짧은 줄로 분할되어 점차적으로 텍스트가 표시됩니다.",
+  "EveryLineWillBeSplitIntoSeveral": "모든 줄은 텍스트를 점진적으로 드러내는 여러 개의 짧은 줄로 분할됩니다.",
+  "NoLinesChanged": "줄이 변경되지 않았습니다.",
+  "TypewriterAppliedToLineS": "{0} 줄에 타자기가 적용되었습니다.",
+  "TypewriterEffectNoLinesChanged": "타자기 효과: 줄이 변경되지 않았습니다."
+}

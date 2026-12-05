@@ -31,15 +31,15 @@ public static class BatchMode
 
         if (splits.Count == 0)
         {
-            return new PluginResponse { Status = PluginStatus.Ok, Message = "Split dialogs: no dialog lines found." };
+            return new PluginResponse { Status = PluginStatus.Ok, Message = PluginText.Get("SplitDialogsNoDialogLinesFound", "Split dialogs: no dialog lines found.") };
         }
 
         var lineCount = splits.Values.Sum(p => p.Count);
         return new PluginResponse
         {
             Status = PluginStatus.Ok,
-            Message = $"Split {splits.Count} dialog line(s) into {lineCount} lines.",
-            UndoDescription = "Split dialogs",
+            Message = PluginText.Format("SplitDialogLineSIntoLines", "Split {0} dialog line(s) into {1} lines.", splits.Count, lineCount),
+            UndoDescription = PluginText.Get("SplitDialogs", "Split dialogs"),
             Subtitle = new PluginSubtitle
             {
                 Format = document.FormatName,

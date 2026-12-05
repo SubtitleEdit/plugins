@@ -1,0 +1,22 @@
+{
+  "SplitDialogs": "Dialogo dei sottotitoli diviso per relatore",
+  "Cancel": "Annulla",
+  "Apply": "Applica",
+  "OnlySplitWhereTheLineBeforeThe": "Dividi solo dove la riga prima del trattino termina una frase",
+  "GapBetweenLinesMs": "Spazio tra le linee (ms)",
+  "SelectAll": "Seleziona tutto",
+  "SelectNone": "Deseleziona tutto",
+  "BatchConvertSettings": "Impostazioni conversione batch",
+  "SetTheOptionsAboveAndClickOK": "Imposta le opzioni sopra e fai clic su OK. La conversione batch divide quindi ogni riga di dialogo in ciascun file senza mostrare questa finestra, come se si facesse clic su Applica qui con tutte le righe selezionate.",
+  "Before": "Prima",
+  "After": "Dopo",
+  "SplitDialogsNoDialogLinesFound": "Finestre di dialogo divise: nessuna riga di dialogo trovata.",
+  "SplitDialogLineSIntoLines": "Dividi le righe di dialogo {0} in righe {1}.",
+  "TheSelectedLineS": "la/e linea/e selezionata/e {0}",
+  "AllLines": "Tutte le righe",
+  "DialogLinesFoundInEachCheckedLine": "Righe di dialogo trovate in {0}. Ogni riga selezionata diventa un sottotitolo per parlante, senza trattino, e il suo tempo è suddiviso in base alla lunghezza del testo.",
+  "SettingsForBatchConvert": "Impostazioni conversione batch.",
+  "UsedForEveryFileInBatchConvert": "Utilizzato per ogni file nella conversione batch",
+  "NoDialogLinesFoundIn": "Nessuna riga di dialogo trovata in {0}.",
+  "OfDialogLineSSelectedSubtitleLine": "{0} di {1} riga(i) di dialogo selezionata - {2} verranno aggiunte righe di sottotitoli."
+}

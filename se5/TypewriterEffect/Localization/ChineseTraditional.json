@@ -1,0 +1,14 @@
+{
+  "TypewriterEffect": "打字機",
+  "Cancel": "取消",
+  "OK": "確定",
+  "BatchConvertSettings": "批次轉換設定",
+  "SetTheEndDelayAndClickOK": "設定結束延遲並點擊“確定”。然後，批次轉換將打字機效果套用到每個檔案中的每一行，而不顯示此視窗。",
+  "EndDelaySeconds": "結束延遲（秒）",
+  "AfterTheLastCharacterAppearsTheFull": "最後一個字元出現後，整行在原始結束時間之前會在螢幕上停留這麼長時間。",
+  "EachOfTheSelectedLineSWill": "每一個{0}選定的行將被分成幾個短行，並逐漸顯示文字。",
+  "EveryLineWillBeSplitIntoSeveral": "每行將被分成幾行逐漸顯示文字的短行。",
+  "NoLinesChanged": "線路沒有改變。",
+  "TypewriterAppliedToLineS": "打字機應用於 {0} 行。",
+  "TypewriterEffectNoLinesChanged": "打字機效果：沒有改變任何行。"
+}

@@ -1,0 +1,14 @@
+{
+  "TypewriterEffect": "Skrivemaskine",
+  "Cancel": "Annuller",
+  "OK": "Ok",
+  "BatchConvertSettings": "Batchkonverteringsindstillinger",
+  "SetTheEndDelayAndClickOK": "Indstil slutforsinkelsen, og klik på OK. Batchkonverter anvender derefter skrivemaskineeffekten på hver linje i hver fil uden at vise dette vindue.",
+  "EndDelaySeconds": "Slutforsinkelse (sekunder)",
+  "AfterTheLastCharacterAppearsTheFull": "Efter det sidste tegn vises, forbliver den fulde linje på skærmen længe før det oprindelige sluttidspunkt.",
+  "EachOfTheSelectedLineSWill": "Hver af de {0} valgte linje(r) vil blive opdelt i flere korte linjer, der gradvist afslører teksten.",
+  "EveryLineWillBeSplitIntoSeveral": "Hver linje vil blive opdelt i flere korte linjer, der gradvist afslører teksten.",
+  "NoLinesChanged": "Ingen linjer ændret.",
+  "TypewriterAppliedToLineS": "Skrivemaskine anvendt på {0} linje(r).",
+  "TypewriterEffectNoLinesChanged": "Skrivemaskineeffekt: ingen linjer ændret."
+}

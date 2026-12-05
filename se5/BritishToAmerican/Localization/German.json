@@ -1,0 +1,17 @@
+{
+  "BritishToAmerican": "Vom britischen Englisch zum amerikanischen Englisch",
+  "Cancel": "Abbrechen",
+  "Apply": "Anwenden",
+  "SelectAll": "Alles auswählen",
+  "SelectNone": "Nichts auswählen",
+  "NoBritishToAmericanConversionsFoundIn": "In den ausgewählten Zeilen wurden keine britisch-amerikanischen Konvertierungen gefunden.",
+  "BatchConvertSettings": "Einstellungen",
+  "BritishToAmericanHasNoSettingsClick": "Für „Britisch zu Amerikanisch“ gibt es keine Einstellungen. Klicken Sie auf OK. Die Stapelkonvertierung konvertiert dann jede britische Schreibweise in jeder Datei in amerikanisches Englisch, ohne dass dieses Fenster angezeigt wird. Dasselbe ändert standardmäßig die Vorschauprüfungen. Dateien, die nichts zu konvertieren haben, bleiben unverändert.",
+  "SettingsForBatchConvert": "Einstellungen.",
+  "TheSelectedLineS": "die {0} ausgewählte(n) Zeile(n)",
+  "AllLines": "Alle Zeilen",
+  "ConvertBritishToAmericanEnglishSpellingsIn": "Konvertieren Sie in {0} britische ins amerikanische Englisch.",
+  "ConvertedLineSToAmericanEnglish": "Konvertierte {0}-Zeile(n) in amerikanisches Englisch.",
+  "BritishToAmericanNothingToConvert": "Von Britisch zu Amerikanisch: nichts zu konvertieren.",
+  "BritishToAmericanHasNoSettings": "Für „Britisch zu Amerikanisch“ gibt es keine Einstellungen."
+}

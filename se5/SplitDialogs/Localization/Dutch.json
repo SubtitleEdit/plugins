@@ -1,0 +1,22 @@
+{
+  "SplitDialogs": "Dialoog per spreker splitsen",
+  "Cancel": "Annuleren",
+  "Apply": "Toepassen",
+  "OnlySplitWhereTheLineBeforeThe": "Alleen splitsen waar de regel vóór het streepje een zin beëindigt",
+  "GapBetweenLinesMs": "Afstand tussen lijnen (ms)",
+  "SelectAll": "Alles selecteren",
+  "SelectNone": "Niets selecteren",
+  "BatchConvertSettings": "Instellingen voor batchconversie",
+  "SetTheOptionsAboveAndClickOK": "Stel de bovenstaande opties in en klik op OK. Batchconversie splitst vervolgens elke dialoogregel in elk bestand zonder dit venster te tonen - hetzelfde als klikken op Hier toepassen met alle regels aangevinkt.",
+  "Before": "Voor",
+  "After": "Na",
+  "SplitDialogsNoDialogLinesFound": "Gesplitste dialogen: geen dialoogregels gevonden.",
+  "SplitDialogLineSIntoLines": "Splits de dialoogregel(s) {0} in {1} regels.",
+  "TheSelectedLineS": "de {0} geselecteerde lijn(en)",
+  "AllLines": "Alle rijen",
+  "DialogLinesFoundInEachCheckedLine": "Dialooglijnen gevonden in {0}. Elke aangevinkte regel wordt één ondertitel per spreker, zonder streepje, en de tijd wordt verdeeld over de tekstlengte.",
+  "SettingsForBatchConvert": "Instellingen voor batchconversie.",
+  "UsedForEveryFileInBatchConvert": "Wordt gebruikt voor elk bestand in batchconversie",
+  "NoDialogLinesFoundIn": "Geen dialoogregels gevonden in {0}.",
+  "OfDialogLineSSelectedSubtitleLine": "{0} van {1} dialoogregel(s) geselecteerd - {2} ondertitelregel(s) worden toegevoegd."
+}

@@ -1,0 +1,17 @@
+{
+  "BritishToAmerican": "英式英语到美式英语",
+  "Cancel": "取消",
+  "Apply": "应用",
+  "SelectAll": "全选...",
+  "SelectNone": "全部不选",
+  "NoBritishToAmericanConversionsFoundIn": "在所选行中找不到英式到美式的转换。",
+  "BatchConvertSettings": "设置",
+  "BritishToAmericanHasNoSettingsClick": "英国到美国没有设置。单击“确定”。然后，批量转换会将每个文件中的每个英式拼写转换为美式英语，而不显示此窗口，默认情况下也会更改预览检查。没有任何可转换内容的文件将保持原样。",
+  "SettingsForBatchConvert": "设置。",
+  "TheSelectedLineS": "{0} 选定的行",
+  "AllLines": "所有行",
+  "ConvertBritishToAmericanEnglishSpellingsIn": "在 {0} 中将英式英语拼写转换为美式英语拼写。",
+  "ConvertedLineSToAmericanEnglish": "将 {0} 行转换为美式英语。",
+  "BritishToAmericanNothingToConvert": "英国人到美国人：没有什么可转换的。",
+  "BritishToAmericanHasNoSettings": "英国到美国没有设置。"
+}

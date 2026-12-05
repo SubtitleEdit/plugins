@@ -1,11 +1,12 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="using:SubtitleEdit.Plugins.Shared"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="using:SubtitleEdit.Plugins.WordCensor"
         x:Class="SubtitleEdit.Plugins.WordCensor.MainWindow"
         mc:Ignorable="d"
-        Title="Word censor"
+        Title="{loc:PluginString WordCensor}"
         Width="780" Height="640"
         MinWidth="560" MinHeight="420"
         WindowStartupLocation="CenterScreen">
@@ -20,13 +21,13 @@
                        VerticalAlignment="Center"
                        Opacity="0.75" />
             <Button Grid.Column="1"
-                    Content="Cancel"
+                    Content="{loc:PluginString Cancel}"
                     Click="OnCancel"
                     MinWidth="100"
                     Margin="0,0,8,0" />
             <Button Grid.Column="2"
                     x:Name="ApplyButton"
-                    Content="Apply"
+                    Content="{loc:PluginString Apply}"
                     Click="OnApply"
                     MinWidth="100"
                     Classes="accent"
@@ -37,7 +38,7 @@
         <TextBlock DockPanel.Dock="Top"
                    FontSize="20"
                    FontWeight="SemiBold"
-                   Text="Word censor" />
+                   Text="{loc:PluginString WordCensor}" />
 
         <TextBlock DockPanel.Dock="Top"
                    x:Name="SubtitleLabel"
@@ -54,13 +55,13 @@
                 BorderBrush="#22808080"
                 BorderThickness="1">
             <StackPanel Spacing="10">
-                <TextBlock Text="How should offensive words be replaced?"
+                <TextBlock Text="{loc:PluginString HowShouldOffensiveWordsBeReplaced}"
                            FontWeight="SemiBold" />
 
                 <StackPanel Orientation="Vertical" Spacing="6">
                     <RadioButton x:Name="GrawlixModeRadio"
                                  GroupName="CensorMode"
-                                 Content="Grawlix — mask with #@!?$%&amp; characters"
+                                 Content="{loc:PluginString GrawlixMaskWithCharacters}"
                                  IsChecked="True" />
 
                     <Grid ColumnDefinitions="Auto,8,*"
@@ -68,22 +69,22 @@
                         <RadioButton Grid.Column="0"
                                      x:Name="ReplacementModeRadio"
                                      GroupName="CensorMode"
-                                     Content="Replace with text:" />
+                                     Content="{loc:PluginString ReplaceWithText}" />
                         <TextBox Grid.Column="2"
                                  x:Name="ReplacementBox"
-                                 Text="[censored]"
+                                 Text="{loc:PluginString Censored}"
                                  MinWidth="180"
                                  HorizontalAlignment="Left"
-                                 Watermark="[censored]" />
+                                 PlaceholderText="{loc:PluginString Censored}" />
                     </Grid>
 
                     <RadioButton x:Name="AlternativeModeRadio"
                                  GroupName="CensorMode"
-                                 Content="Swap with a random alternative word from the list" />
+                                 Content="{loc:PluginString SwapWithARandomAlternativeWordFrom}" />
                 </StackPanel>
 
                 <CheckBox x:Name="ColorRedCheck"
-                          Content="Highlight censored words in red"
+                          Content="{loc:PluginString HighlightCensoredWordsInRed}"
                           Margin="0,4,0,0" />
             </StackPanel>
         </Border>
@@ -94,11 +95,11 @@
               ColumnDefinitions="Auto,Auto,*"
               Margin="0,12,0,4">
             <Button Grid.Column="0"
-                    Content="Select all"
+                    Content="{loc:PluginString SelectAll}"
                     Click="OnSelectAll"
                     MinWidth="100" />
             <Button Grid.Column="1"
-                    Content="Select none"
+                    Content="{loc:PluginString SelectNone}"
                     Click="OnSelectNone"
                     MinWidth="100"
                     Margin="8,0,0,0" />
@@ -112,14 +113,14 @@
                     Margin="0,40,0,0"
                     Spacing="8"
                     MaxWidth="520">
-            <TextBlock Text="Batch convert settings"
+            <TextBlock Text="{loc:PluginString BatchConvertSettings}"
                        FontSize="16"
                        FontWeight="SemiBold"
                        HorizontalAlignment="Center" />
             <TextBlock Opacity="0.7"
                        TextWrapping="Wrap"
                        TextAlignment="Center"
-                       Text="Pick a style above and click OK. Batch convert then censors every offensive word in each file without showing this window." />
+                       Text="{loc:PluginString PickAStyleAboveAndClickOK}" />
         </StackPanel>
 
         <TextBlock DockPanel.Dock="Top"
@@ -128,7 +129,7 @@
                    Margin="0,30,0,0"
                    HorizontalAlignment="Center"
                    Opacity="0.65"
-                   Text="No offensive words found in the selected lines."
+                   Text="{loc:PluginString NoOffensiveWordsFoundInTheSelected}"
                    IsVisible="False" />
 
         <Border x:Name="ChangesBorder"

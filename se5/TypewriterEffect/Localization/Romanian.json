@@ -1,0 +1,14 @@
+{
+  "TypewriterEffect": "Mașină de scris",
+  "Cancel": "Anulare",
+  "OK": "OK",
+  "BatchConvertSettings": "Setări de conversie în lot",
+  "SetTheEndDelayAndClickOK": "Setați întârzierea finală și faceți clic pe OK. Batch convert apoi aplică efectul de mașină de scris la fiecare linie din fiecare fișier fără a afișa această fereastră.",
+  "EndDelaySeconds": "Întârziere de încheiere (secunde)",
+  "AfterTheLastCharacterAppearsTheFull": "După ce apare ultimul caracter, linia completă rămâne pe ecran cu mult timp înainte de ora de încheiere inițială.",
+  "EachOfTheSelectedLineSWill": "Fiecare dintre liniile {0} selectate va fi împărțită în mai multe linii scurte care dezvăluie progresiv textul.",
+  "EveryLineWillBeSplitIntoSeveral": "Fiecare rând va fi împărțit în mai multe rânduri scurte care dezvăluie progresiv textul.",
+  "NoLinesChanged": "Nu s-au schimbat linii.",
+  "TypewriterAppliedToLineS": "Mașină de scris aplicată la liniile {0}.",
+  "TypewriterEffectNoLinesChanged": "Efect de mașină de scris: nu s-au schimbat linii."
+}

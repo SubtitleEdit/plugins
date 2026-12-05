@@ -1,0 +1,22 @@
+{
+  "SplitDialogs": "Podziel dialog napisów według głośnika",
+  "Cancel": "Anuluj",
+  "Apply": "Zastosuj",
+  "OnlySplitWhereTheLineBeforeThe": "Podziel tylko tam, gdzie linia przed myślnikiem kończy zdanie",
+  "GapBetweenLinesMs": "Odstęp między liniami (ms)",
+  "SelectAll": "Zaznacz wszystko",
+  "SelectNone": "Odznacz wszystko",
+  "BatchConvertSettings": "Ustawienia konwersji wsadowej",
+  "SetTheOptionsAboveAndClickOK": "Ustaw powyższe opcje i kliknij OK. Konwersja wsadowa dzieli następnie każdą linię dialogową w każdym pliku bez pokazywania tego okna — tak samo, jak kliknięcie Zastosuj tutaj z zaznaczonymi wszystkimi liniami.",
+  "Before": "Przed",
+  "After": "Po",
+  "SplitDialogsNoDialogLinesFound": "Podzielone okna dialogowe: nie znaleziono żadnych linii dialogowych.",
+  "SplitDialogLineSIntoLines": "Podziel linie dialogowe {0} na linie {1}.",
+  "TheSelectedLineS": "wybrane linie {0}",
+  "AllLines": "Wszystkie linie",
+  "DialogLinesFoundInEachCheckedLine": "Linie dialogowe znalezione w {0}. Każda zaznaczona linia staje się jednym napisem na głośnik, bez myślnika, a jej czas jest dzielony przez długość tekstu.",
+  "SettingsForBatchConvert": "Ustawienia konwersji wsadowej.",
+  "UsedForEveryFileInBatchConvert": "Używane dla każdego pliku w konwersji wsadowej",
+  "NoDialogLinesFoundIn": "W {0} nie znaleziono żadnych linii dialogowych.",
+  "OfDialogLineSSelectedSubtitleLine": "Wybrano {0} z {1} linii dialogowych - zostanie dodane {2} linii napisów."
+}

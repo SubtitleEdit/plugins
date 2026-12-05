@@ -251,14 +251,14 @@ public static class BatchMode
 
         if (occurrences == 0)
         {
-            return new PluginResponse { Status = PluginStatus.Ok, Message = "Remove Unicode characters: nothing to change." };
+            return new PluginResponse { Status = PluginStatus.Ok, Message = PluginText.Get("RemoveUnicodeCharactersNothingToChange", "Remove Unicode characters: nothing to change.") };
         }
 
         return new PluginResponse
         {
             Status = PluginStatus.Ok,
-            Message = $"Replaced {occurrences} Unicode character occurrence(s) across {changedLines} line(s).",
-            UndoDescription = "Remove Unicode characters",
+            Message = PluginText.Format("ReplacedUnicodeCharacterOccurrenceSAcrossLine", "Replaced {0} Unicode character occurrence(s) across {1} line(s).", occurrences, changedLines),
+            UndoDescription = PluginText.Get("RemoveUnicodeCharacters", "Remove Unicode characters"),
             Subtitle = subtitle,
         };
     }

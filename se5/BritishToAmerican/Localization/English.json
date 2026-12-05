@@ -1,0 +1,17 @@
+{
+  "BritishToAmerican": "British to American",
+  "Cancel": "Cancel",
+  "Apply": "Apply",
+  "SelectAll": "Select all",
+  "SelectNone": "Select none",
+  "NoBritishToAmericanConversionsFoundIn": "No British-to-American conversions found in the selected lines.",
+  "BatchConvertSettings": "Batch convert settings",
+  "BritishToAmericanHasNoSettingsClick": "British to American has no settings. Click OK. Batch convert then converts every British spelling in each file to American English without showing this window, the same changes the preview checks by default. Files with nothing to convert are left as they are.",
+  "SettingsForBatchConvert": "Settings for Batch convert.",
+  "TheSelectedLineS": "the {0} selected line(s)",
+  "AllLines": "all lines",
+  "ConvertBritishToAmericanEnglishSpellingsIn": "Convert British to American English spellings in {0}.",
+  "ConvertedLineSToAmericanEnglish": "Converted {0} line(s) to American English.",
+  "BritishToAmericanNothingToConvert": "British to American: nothing to convert.",
+  "BritishToAmericanHasNoSettings": "British to American has no settings."
+}

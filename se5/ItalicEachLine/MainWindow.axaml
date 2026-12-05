@@ -1,13 +1,14 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="using:SubtitleEdit.Plugins.Shared"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:i="https://github.com/projektanker/icons.avalonia"
+        xmlns:i="using:Optris.Icons.Avalonia"
         xmlns:local="using:SubtitleEdit.Plugins.ItalicEachLine"
         x:Class="SubtitleEdit.Plugins.ItalicEachLine.MainWindow"
         x:DataType="local:MainViewModel"
         mc:Ignorable="d"
-        Title="Italic each line"
+        Title="{loc:PluginString ItalicEachLine}"
         Width="1080" Height="780"
         MinWidth="820" MinHeight="560"
         WindowStartupLocation="CenterScreen">
@@ -172,7 +173,7 @@
                     <i:Icon Value="mdi-format-italic" FontSize="28" Foreground="White" />
                 </Border>
                 <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center" Spacing="2">
-                    <TextBlock Text="Italic each line" FontSize="20" FontWeight="SemiBold" />
+                    <TextBlock Text="{loc:PluginString ItalicEachLine}" FontSize="20" FontWeight="SemiBold" />
                     <TextBlock Text="{Binding SubtitleInfo}" Classes="muted" />
                 </StackPanel>
                 <Border Grid.Column="2" Classes="chip" VerticalAlignment="Center"
@@ -180,7 +181,7 @@
                     <StackPanel Orientation="Horizontal" Spacing="6">
                         <i:Icon Value="mdi-auto-fix" Foreground="{StaticResource FixBrush}" FontSize="15" />
                         <TextBlock FontWeight="SemiBold" Foreground="{StaticResource FixBrush}">
-                            <Run Text="{Binding ChangeCount}" /><Run Text=" lines to change" />
+                            <Run Text="{Binding ChangeCount}" /><Run Text="{loc:PluginString LinesToChange}" />
                         </TextBlock>
                     </StackPanel>
                 </Border>
@@ -196,12 +197,12 @@
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
                     <Button Click="OnCancel" MinWidth="96">
-                        <TextBlock Text="Cancel" HorizontalAlignment="Center" />
+                        <TextBlock Text="{loc:PluginString Cancel}" HorizontalAlignment="Center" />
                     </Button>
                     <Button Click="OnOk" Classes="accent" MinWidth="110" IsDefault="True" IsEnabled="{Binding CanApply}">
                         <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
                             <i:Icon Value="mdi-check" FontSize="16" />
-                            <TextBlock Text="OK" />
+                            <TextBlock Text="{loc:PluginString OK}" />
                         </StackPanel>
                     </Button>
                 </StackPanel>
@@ -213,18 +214,18 @@
             <!-- Mode cards -->
             <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8" Margin="2,0,0,8">
                 <i:Icon Value="mdi-swap-vertical" FontSize="16" Opacity="0.7" />
-                <TextBlock Text="CONVERT TO" Classes="section" />
+                <TextBlock Text="{loc:PluginString CONVERTTO}" Classes="section" />
             </StackPanel>
             <Grid DockPanel.Dock="Top" ColumnDefinitions="*,14,*" Margin="0,0,0,18">
                 <Border Classes="mode" Classes.selected="{Binding IsOneTag}" PointerPressed="OnOneTagPressed"
-                        ToolTip.Tip="One &lt;i&gt; ... &lt;/i&gt; pair around all italic lines - Subtitle Edit's usual style">
+                        ToolTip.Tip="{loc:PluginString OneIIPairAroundAllItalic}">
                     <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
                         <Border Classes="tile">
                             <i:Icon Value="mdi-code-tags" FontSize="21" />
                         </Border>
                         <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" Spacing="1">
                             <Grid ColumnDefinitions="*,Auto">
-                                <TextBlock Text="One tag per subtitle" FontWeight="SemiBold" FontSize="15" />
+                                <TextBlock Text="{loc:PluginString OneTagPerSubtitle}" FontWeight="SemiBold" FontSize="15" />
                                 <i:Icon Grid.Column="1" Classes="check" Value="mdi-check-circle" FontSize="18" Foreground="{StaticResource AccentBrush}" />
                             </Grid>
                             <TextBlock Text="{Binding OneTagCountText}" Classes="muted" FontSize="12" IsVisible="{Binding IsNotConfigure}" />
@@ -238,14 +239,14 @@
                     </Grid>
                 </Border>
                 <Border Grid.Column="2" Classes="mode" Classes.selected="{Binding IsEachLine}" PointerPressed="OnEachLinePressed"
-                        ToolTip.Tip="Every italic line opens and closes its own tags - needed by some players and delivery specs">
+                        ToolTip.Tip="{loc:PluginString EveryItalicLineOpensAndClosesIts}">
                     <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
                         <Border Classes="tile">
                             <i:Icon Value="mdi-format-list-text" FontSize="21" />
                         </Border>
                         <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" Spacing="1">
                             <Grid ColumnDefinitions="*,Auto">
-                                <TextBlock Text="Italic on each line" FontWeight="SemiBold" FontSize="15" />
+                                <TextBlock Text="{loc:PluginString ItalicOnEachLine}" FontWeight="SemiBold" FontSize="15" />
                                 <i:Icon Grid.Column="1" Classes="check" Value="mdi-check-circle" FontSize="18" Foreground="{StaticResource AccentBrush}" />
                             </Grid>
                             <TextBlock Text="{Binding EachLineCountText}" Classes="muted" FontSize="12" IsVisible="{Binding IsNotConfigure}" />
@@ -262,12 +263,12 @@
 
             <!-- Toolbar -->
             <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,Auto,*,Auto" Margin="0,0,0,12" IsVisible="{Binding IsNotConfigure}">
-                <Border Classes="segmented" ToolTip.Tip="Which lines to convert">
+                <Border Classes="segmented" ToolTip.Tip="{loc:PluginString WhichLinesToConvert}">
                     <StackPanel Orientation="Horizontal" Spacing="2">
                         <RadioButton GroupName="scope" IsChecked="{Binding AllLines}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <i:Icon Value="mdi-text-box-multiple-outline" FontSize="15" />
-                                <TextBlock Text="All lines" />
+                                <TextBlock Text="{loc:PluginString AllLines}" />
                             </StackPanel>
                         </RadioButton>
                         <RadioButton GroupName="scope" IsChecked="{Binding SelectedLinesOnly}" IsEnabled="{Binding HasSelectedLines}">
@@ -278,39 +279,39 @@
                         </RadioButton>
                     </StackPanel>
                 </Border>
-                <Border Grid.Column="1" Classes="segmented" Margin="10,0,0,0" ToolTip.Tip="Show the tags, or the text as it will look">
+                <Border Grid.Column="1" Classes="segmented" Margin="10,0,0,0" ToolTip.Tip="{loc:PluginString ShowTheTagsOrTheTextAs}">
                     <StackPanel Orientation="Horizontal" Spacing="2">
                         <RadioButton GroupName="display" IsChecked="{Binding ShowTags}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <i:Icon Value="mdi-code-tags" FontSize="15" />
-                                <TextBlock Text="Tags" />
+                                <TextBlock Text="{loc:PluginString Tags}" />
                             </StackPanel>
                         </RadioButton>
                         <RadioButton GroupName="display" IsChecked="{Binding ShowRendered}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <i:Icon Value="mdi-eye-outline" FontSize="15" />
-                                <TextBlock Text="Rendered" />
+                                <TextBlock Text="{loc:PluginString Rendered}" />
                             </StackPanel>
                         </RadioButton>
                     </StackPanel>
                 </Border>
                 <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="2" IsVisible="{Binding HasChanges}">
-                    <Button Classes="icon" Command="{Binding SelectAllCommand}" ToolTip.Tip="Select every line">
+                    <Button Classes="icon" Command="{Binding SelectAllCommand}" ToolTip.Tip="{loc:PluginString SelectEveryLine}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <i:Icon Value="mdi-checkbox-multiple-marked-outline" FontSize="16" />
-                            <TextBlock Text="Select all" />
+                            <TextBlock Text="{loc:PluginString SelectAll}" />
                         </StackPanel>
                     </Button>
-                    <Button Classes="icon" Command="{Binding SelectNoneCommand}" ToolTip.Tip="Clear the selection">
+                    <Button Classes="icon" Command="{Binding SelectNoneCommand}" ToolTip.Tip="{loc:PluginString ClearTheSelection}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <i:Icon Value="mdi-checkbox-multiple-blank-outline" FontSize="16" />
-                            <TextBlock Text="None" />
+                            <TextBlock Text="{loc:PluginString None}" />
                         </StackPanel>
                     </Button>
-                    <Button Classes="icon" Command="{Binding InvertSelectionCommand}" ToolTip.Tip="Invert the selection">
+                    <Button Classes="icon" Command="{Binding InvertSelectionCommand}" ToolTip.Tip="{loc:PluginString InvertTheSelection}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <i:Icon Value="mdi-select-inverse" FontSize="16" />
-                            <TextBlock Text="Invert" />
+                            <TextBlock Text="{loc:PluginString Invert}" />
                         </StackPanel>
                     </Button>
                 </StackPanel>
@@ -322,9 +323,9 @@
                 <Border Width="88" Height="88" CornerRadius="44" Background="{StaticResource FixTint}" HorizontalAlignment="Center">
                     <i:Icon Value="mdi-cog-outline" FontSize="48" Foreground="{StaticResource FixBrush}" />
                 </Border>
-                <TextBlock Text="Batch convert settings" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                <TextBlock Text="{loc:PluginString BatchConvertSettings}" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" />
                 <TextBlock Classes="muted" TextWrapping="Wrap" TextAlignment="Center"
-                           Text="Pick the direction above and click OK. Batch convert then converts every line in each file without showing this window." />
+                           Text="{loc:PluginString PickTheDirectionAboveAndClickOK}" />
             </StackPanel>
 
             <!-- Empty state -->
@@ -333,7 +334,7 @@
                 <Border Width="88" Height="88" CornerRadius="44" Background="{StaticResource FixTint}" HorizontalAlignment="Center">
                     <i:Icon Value="mdi-check-decagram-outline" FontSize="48" Foreground="{StaticResource FixBrush}" />
                 </Border>
-                <TextBlock Text="Nothing to change" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                <TextBlock Text="{loc:PluginString NothingToChange}" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" />
                 <TextBlock Text="{Binding CleanText}" Classes="muted" HorizontalAlignment="Center" />
             </StackPanel>
 
@@ -345,7 +346,7 @@
                             <Grid ColumnDefinitions="4,Auto,*">
                                 <Border Background="{StaticResource BrandGradient}" />
                                 <CheckBox Grid.Column="1" IsChecked="{Binding IsSelected}" VerticalAlignment="Top" Margin="12,10,0,0"
-                                          ToolTip.Tip="Change this line" />
+                                          ToolTip.Tip="{loc:PluginString ChangeThisLine}" />
                                 <StackPanel Grid.Column="2" Margin="6,12,14,12" Spacing="9">
                                     <StackPanel Orientation="Horizontal">
                                         <Border Classes="badge" VerticalAlignment="Center">

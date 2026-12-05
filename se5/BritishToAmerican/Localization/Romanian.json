@@ -1,0 +1,17 @@
+{
+  "BritishToAmerican": "engleză britanică în engleză americană",
+  "Cancel": "Anulare",
+  "Apply": "Aplică",
+  "SelectAll": "Selectează tot",
+  "SelectNone": "Deselectează tot",
+  "NoBritishToAmericanConversionsFoundIn": "Nu s-au găsit conversii din Marea Britanie în America în rândurile selectate.",
+  "BatchConvertSettings": "Setări de conversie în lot",
+  "BritishToAmericanHasNoSettingsClick": "British to American nu are setări. Faceți clic pe OK. Batch convert apoi convertește fiecare ortografie britanică din fiecare fișier în engleză americană fără a afișa această fereastră, același lucru modificând verificările de previzualizare în mod implicit. Fișierele fără nimic de convertit sunt lăsate așa cum sunt.",
+  "SettingsForBatchConvert": "Setări de conversie în lot.",
+  "TheSelectedLineS": "liniile selectate {0}",
+  "AllLines": "Toate liniile",
+  "ConvertBritishToAmericanEnglishSpellingsIn": "Convertiți ortografii britanice în engleză americană în {0}.",
+  "ConvertedLineSToAmericanEnglish": "{0} linii convertite în engleză americană.",
+  "BritishToAmericanNothingToConvert": "Britanic în american: nimic de convertit.",
+  "BritishToAmericanHasNoSettings": "British to American nu are setări."
+}

@@ -1,0 +1,14 @@
+{
+  "TypewriterEffect": "Màquina d'escriure",
+  "Cancel": "Cancel·la",
+  "OK": "D'acord",
+  "BatchConvertSettings": "Configuració de la conversió per lots",
+  "SetTheEndDelayAndClickOK": "Establiu el retard de finalització i feu clic a D'acord. La conversió per lots aplica l'efecte màquina d'escriure a cada línia de cada fitxer sense mostrar aquesta finestra.",
+  "EndDelaySeconds": "Retard de finalització (segons)",
+  "AfterTheLastCharacterAppearsTheFull": "Després que aparegui l'últim caràcter, la línia completa es manté a la pantalla molt abans de l'hora de finalització original.",
+  "EachOfTheSelectedLineSWill": "Cadascuna de les línies seleccionades {0} es dividirà en diverses línies breus que revelen progressivament el text.",
+  "EveryLineWillBeSplitIntoSeveral": "Cada línia es dividirà en diverses línies breus que revelen progressivament el text.",
+  "NoLinesChanged": "No ha canviat cap línia.",
+  "TypewriterAppliedToLineS": "Màquina d'escriure aplicada a les línies {0}.",
+  "TypewriterEffectNoLinesChanged": "Efecte màquina d'escriure: sense canvis de línies."
+}

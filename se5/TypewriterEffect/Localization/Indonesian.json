@@ -1,0 +1,14 @@
+{
+  "TypewriterEffect": "Mesin tik",
+  "Cancel": "Batal",
+  "OK": "OK",
+  "BatchConvertSettings": "Pengaturan konversi batch",
+  "SetTheEndDelayAndClickOK": "Atur penundaan akhir dan klik OK. Konversi batch kemudian menerapkan efek mesin tik ke setiap baris di setiap file tanpa menampilkan jendela ini.",
+  "EndDelaySeconds": "Penundaan akhir (detik)",
+  "AfterTheLastCharacterAppearsTheFull": "Setelah karakter terakhir muncul, garis penuh tetap ada di layar selama ini sebelum waktu berakhir aslinya.",
+  "EachOfTheSelectedLineSWill": "Masing-masing baris {0} yang dipilih akan dibagi menjadi beberapa baris pendek yang secara bertahap menampilkan teks.",
+  "EveryLineWillBeSplitIntoSeveral": "Setiap baris akan dipecah menjadi beberapa baris pendek yang secara bertahap mengungkap teks.",
+  "NoLinesChanged": "Tidak ada garis yang berubah.",
+  "TypewriterAppliedToLineS": "Mesin ketik diterapkan pada baris {0}.",
+  "TypewriterEffectNoLinesChanged": "Efek mesin ketik: tidak ada garis yang berubah."
+}

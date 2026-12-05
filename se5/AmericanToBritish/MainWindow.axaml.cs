@@ -52,13 +52,13 @@ public partial class MainWindow : Window
     /// </summary>
     private void ShowConfigure()
     {
-        Title = "American to British - Batch convert settings";
+        Title = PluginText.Get("AmericanToBritishBatchConvertSettings", "American to British - Batch convert settings");
         _selectButtons.IsVisible = false;
         _changesBorder.IsVisible = false;
         _noChangesLabel.IsVisible = false;
         _configurePanel.IsVisible = true;
-        _subtitleLabel.Text = "Settings for Batch convert.";
-        _summaryLabel.Text = "Used for every file in Batch convert";
+        _subtitleLabel.Text = PluginText.Get("SettingsForBatchConvert", "Settings for Batch convert.");
+        _summaryLabel.Text = PluginText.Get("UsedForEveryFileInBatchConvert", "Used for every file in Batch convert");
         _applyButton.Content = "OK";
         _applyButton.IsEnabled = true;
     }
@@ -72,9 +72,9 @@ public partial class MainWindow : Window
         _proposals.Clear();
 
         var scope = _request.SelectedIndices.Count > 0
-            ? $"the {_request.SelectedIndices.Count} selected line(s)"
-            : "all lines";
-        _subtitleLabel.Text = $"Convert American to British English spellings in {scope}.";
+            ? PluginText.Format("TheSelectedLineS", "the {0} selected line(s)", _request.SelectedIndices.Count)
+            : PluginText.Get("AllLines", "all lines");
+        _subtitleLabel.Text = PluginText.Format("ConvertAmericanToBritishEnglishSpellingsIn", "Convert American to British English spellings in {0}.", scope);
 
         LocalWordList? localWordList = null;
         try
@@ -83,7 +83,7 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
-            _subtitleLabel.Text += $" Local word list ignored - could not read {_wordListPath}: {ex.Message}";
+            _subtitleLabel.Text += PluginText.Format("LocalWordListIgnoredCouldNotRead", " Local word list ignored - could not read {0}: {1}", _wordListPath, ex.Message);
         }
 
         BuildProposals(localWordList);
@@ -186,7 +186,7 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
-            loadError = $"Could not read the existing file ({ex.Message}). Clicking OK replaces it with the list below.";
+            loadError = PluginText.Format("CouldNotReadTheExistingFileClicking", "Could not read the existing file ({0}). Clicking OK replaces it with the list below.", ex.Message);
         }
 
         var saved = await new WordListWindow(_wordListPath, list, loadError).ShowDialog<bool>(this);

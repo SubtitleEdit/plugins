@@ -51,7 +51,7 @@ public partial class MainWindow : Window
         }
         catch (Exception exception)
         {
-            App.Response = new PluginResponse { Status = PluginStatus.Error, Message = "Lines unbreaker failed: " + exception.Message };
+            App.Response = new PluginResponse { Status = PluginStatus.Error, Message = PluginText.Get("LinesUnbreakerFailed", "Lines unbreaker failed: ") + exception.Message };
         }
 
         Close();

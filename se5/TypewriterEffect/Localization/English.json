@@ -1,0 +1,14 @@
+{
+  "TypewriterEffect": "Typewriter effect",
+  "Cancel": "Cancel",
+  "OK": "OK",
+  "BatchConvertSettings": "Batch convert settings",
+  "SetTheEndDelayAndClickOK": "Set the end delay and click OK. Batch convert then applies the typewriter effect to every line in each file without showing this window.",
+  "EndDelaySeconds": "End delay (seconds)",
+  "AfterTheLastCharacterAppearsTheFull": "After the last character appears, the full line stays on screen for this long before the original end time.",
+  "EachOfTheSelectedLineSWill": "Each of the {0} selected line(s) will be split into several short lines that progressively reveal the text.",
+  "EveryLineWillBeSplitIntoSeveral": "Every line will be split into several short lines that progressively reveal the text.",
+  "NoLinesChanged": "No lines changed.",
+  "TypewriterAppliedToLineS": "Typewriter applied to {0} line(s).",
+  "TypewriterEffectNoLinesChanged": "Typewriter effect: no lines changed."
+}

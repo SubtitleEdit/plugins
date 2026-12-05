@@ -1,3 +1,4 @@
+using SubtitleEdit.Plugins.Shared;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -16,6 +17,7 @@ public sealed partial class FixGroup : ObservableObject
     }
 
     public string Name { get; }
+    public string DisplayName => PluginText.Get(Name);
     public string Icon { get; }
     public IReadOnlyList<ArteFix> Items { get; }
     public int FixCount => Items.Count(i => i.CanBeFixed);
@@ -77,15 +79,15 @@ public sealed partial class CheckItem : ObservableObject
 
     public static IReadOnlyList<CheckItem> CreateAll() => new[]
     {
-        new CheckItem(ArteCheckType.BlankSubtitle, "Blank control subtitle", "5-frame blank subtitle at the programme start", FixGroup.IconFor(ArteChecker.GroupBlank)),
-        new CheckItem(ArteCheckType.FrameAccurateTimeCodes, "Frame-accurate time codes", "Whole 25 fps frames", FixGroup.IconFor(ArteChecker.GroupFrames)),
-        new CheckItem(ArteCheckType.DisplayDuration, "Display duration", "Reading time, minimum and maximum", FixGroup.IconFor(ArteChecker.GroupDuration)),
-        new CheckItem(ArteCheckType.MaximumTwoLines, "Maximum two lines", "Rebalance or split longer subtitles", "mdi-format-line-spacing"),
-        new CheckItem(ArteCheckType.TeletextLinePosition, "Teletext row", "Rows 22 / 20 with double height", FixGroup.IconFor(ArteChecker.GroupPosition)),
-        new CheckItem(ArteCheckType.TeletextColors, "Teletext colors", "Yellow or uncolored, SDH: 8 colors", FixGroup.IconFor(ArteChecker.GroupColors)),
-        new CheckItem(ArteCheckType.TeletextLineLength, "Characters per row", "Visible characters + color cells", "mdi-ruler"),
-        new CheckItem(ArteCheckType.Italic, "No italics", "Teletext cannot show italics", FixGroup.IconFor(ArteChecker.GroupItalic)),
-        new CheckItem(ArteCheckType.UnneededSpaces, "Unneeded spaces", "Leading and trailing spaces", FixGroup.IconFor(ArteChecker.GroupSpaces)),
-        new CheckItem(ArteCheckType.MinimumGaps, "Minimum gaps", "Frames between subtitles", FixGroup.IconFor(ArteChecker.GroupGaps)),
+        new CheckItem(ArteCheckType.BlankSubtitle, PluginText.Get("BlankControlSubtitle", "Blank control subtitle"), PluginText.Get("FrameBlankSubtitleAtTheProgrammeStart", "5-frame blank subtitle at the programme start"), FixGroup.IconFor(ArteChecker.GroupBlank)),
+        new CheckItem(ArteCheckType.FrameAccurateTimeCodes, PluginText.Get("Frame-accurate time codes", "Frame-accurate time codes"), PluginText.Get("WholeFpsFrames", "Whole 25 fps frames"), FixGroup.IconFor(ArteChecker.GroupFrames)),
+        new CheckItem(ArteCheckType.DisplayDuration, PluginText.Get("Display duration", "Display duration"), PluginText.Get("ReadingTimeMinimumAndMaximum", "Reading time, minimum and maximum"), FixGroup.IconFor(ArteChecker.GroupDuration)),
+        new CheckItem(ArteCheckType.MaximumTwoLines, PluginText.Get("MaximumTwoLines", "Maximum two lines"), PluginText.Get("RebalanceOrSplitLongerSubtitles", "Rebalance or split longer subtitles"), "mdi-format-line-spacing"),
+        new CheckItem(ArteCheckType.TeletextLinePosition, PluginText.Get("TeletextRow", "Teletext row"), PluginText.Get("RowsWithDoubleHeight", "Rows 22 / 20 with double height"), FixGroup.IconFor(ArteChecker.GroupPosition)),
+        new CheckItem(ArteCheckType.TeletextColors, PluginText.Get("Teletext colors", "Teletext colors"), PluginText.Get("YellowOrUncoloredSDHColors", "Yellow or uncolored, SDH: 8 colors"), FixGroup.IconFor(ArteChecker.GroupColors)),
+        new CheckItem(ArteCheckType.TeletextLineLength, PluginText.Get("CharactersPerRow", "Characters per row"), PluginText.Get("VisibleCharactersColorCells", "Visible characters + color cells"), "mdi-ruler"),
+        new CheckItem(ArteCheckType.Italic, PluginText.Get("NoItalics", "No italics"), PluginText.Get("TeletextCannotShowItalics", "Teletext cannot show italics"), FixGroup.IconFor(ArteChecker.GroupItalic)),
+        new CheckItem(ArteCheckType.UnneededSpaces, PluginText.Get("Unneeded spaces", "Unneeded spaces"), PluginText.Get("LeadingAndTrailingSpaces", "Leading and trailing spaces"), FixGroup.IconFor(ArteChecker.GroupSpaces)),
+        new CheckItem(ArteCheckType.MinimumGaps, PluginText.Get("Minimum gaps", "Minimum gaps"), PluginText.Get("FramesBetweenSubtitles", "Frames between subtitles"), FixGroup.IconFor(ArteChecker.GroupGaps)),
     };
 }

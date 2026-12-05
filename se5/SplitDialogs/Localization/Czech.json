@@ -1,0 +1,22 @@
+{
+  "SplitDialogs": "Rozdělit dialog titulků podle mluvčího",
+  "Cancel": "Zrušit",
+  "Apply": "Použít",
+  "OnlySplitWhereTheLineBeforeThe": "Rozdělte pouze tam, kde řádek před pomlčkou končí větu",
+  "GapBetweenLinesMs": "Mezera mezi řádky (ms)",
+  "SelectAll": "Vybrat vše",
+  "SelectNone": "Nevybrat žádný",
+  "BatchConvertSettings": "Nastavení dávkového převodu",
+  "SetTheOptionsAboveAndClickOK": "Nastavte výše uvedené možnosti a klepněte na OK. Dávkový převod pak rozdělí každý dialogový řádek v každém souboru bez zobrazení tohoto okna – stejně jako při kliknutí na Použít zde se zaškrtnutými všemi řádky.",
+  "Before": "Před",
+  "After": "Po",
+  "SplitDialogsNoDialogLinesFound": "Rozdělit dialogy: nebyly nalezeny žádné dialogové řádky.",
+  "SplitDialogLineSIntoLines": "Rozdělte dialogový řádek (řádky) {0} na řádky {1}.",
+  "TheSelectedLineS": "vybraný řádek(y) {0}",
+  "AllLines": "Všechny řádky",
+  "DialogLinesFoundInEachCheckedLine": "Dialogové řádky nalezené v {0}. Každý zaškrtnutý řádek se stane jedním titulkem na reproduktor, bez pomlčky, a jeho čas je rozdělen podle délky textu.",
+  "SettingsForBatchConvert": "Nastavení dávkového převodu.",
+  "UsedForEveryFileInBatchConvert": "Používá se pro každý soubor v dávkovém převodu",
+  "NoDialogLinesFoundIn": "V {0} nebyly nalezeny žádné dialogové řádky.",
+  "OfDialogLineSSelectedSubtitleLine": "Vybráno {0} z {1} dialogových řádků - {2} řádků titulků bude přidáno."
+}

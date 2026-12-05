@@ -1,0 +1,17 @@
+{
+  "BritishToAmerican": "イギリス英語からアメリカ英語へ",
+  "Cancel": "キャンセル",
+  "Apply": "適用",
+  "SelectAll": "すべて選択",
+  "SelectNone": "選択なし",
+  "NoBritishToAmericanConversionsFoundIn": "選択した行にはイギリスからアメリカへの変換が見つかりません。",
+  "BatchConvertSettings": "一括変換設定",
+  "BritishToAmericanHasNoSettingsClick": "イギリスからアメリカへの設定はありません。 「OK」をクリックします。バッチ変換は、このウィンドウを表示せずに、各ファイル内のすべてのイギリス語のスペルをアメリカ英語に変換します。これにより、デフォルトでのプレビュー チェックも同様に変更されます。変換するものが何もないファイルはそのまま残されます。",
+  "SettingsForBatchConvert": "一括変換設定。",
+  "TheSelectedLineS": "{0} 選択された行",
+  "AllLines": "全ての行",
+  "ConvertBritishToAmericanEnglishSpellingsIn": "{0} でイギリス英語の綴りをアメリカ英語に変換します。",
+  "ConvertedLineSToAmericanEnglish": "{0} 行をアメリカ英語に変換しました。",
+  "BritishToAmericanNothingToConvert": "イギリス人からアメリカ人へ：変換するものは何もありません。",
+  "BritishToAmericanHasNoSettings": "イギリスからアメリカへの設定はありません。"
+}

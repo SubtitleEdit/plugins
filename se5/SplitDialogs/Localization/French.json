@@ -1,0 +1,22 @@
+{
+  "SplitDialogs": "Scinder les dialogues par locuteur",
+  "Cancel": "Annuler",
+  "Apply": "Appliquer",
+  "OnlySplitWhereTheLineBeforeThe": "Diviser uniquement là où la ligne avant le tiret termine une phrase",
+  "GapBetweenLinesMs": "Écart entre les lignes (ms)",
+  "SelectAll": "Tout sélectionner…",
+  "SelectNone": "Ne rien sélectionner",
+  "BatchConvertSettings": "Paramètres de conversion par lots",
+  "SetTheOptionsAboveAndClickOK": "Définissez les options ci-dessus et cliquez sur OK. La conversion par lots divise ensuite chaque ligne de dialogue de chaque fichier sans afficher cette fenêtre - la même chose que de cliquer sur Appliquer ici avec toutes les lignes cochées.",
+  "Before": "Avant",
+  "After": "Après",
+  "SplitDialogsNoDialogLinesFound": "Boîtes de dialogue fractionnées : aucune ligne de dialogue trouvée.",
+  "SplitDialogLineSIntoLines": "Divisez la ou les lignes de dialogue {0} en lignes {1}.",
+  "TheSelectedLineS": "la ou les lignes {0} sélectionnées",
+  "AllLines": "Toutes les lignes",
+  "DialogLinesFoundInEachCheckedLine": "Lignes de dialogue trouvées dans {0}. Chaque ligne cochée devient un sous-titre par locuteur, sans le tiret, et sa durée est répartie selon la longueur du texte.",
+  "SettingsForBatchConvert": "Paramètres de conversion par lots.",
+  "UsedForEveryFileInBatchConvert": "Utilisé pour chaque fichier de la conversion par lots",
+  "NoDialogLinesFoundIn": "Aucune ligne de dialogue trouvée dans {0}.",
+  "OfDialogLineSSelectedSubtitleLine": "{0} des lignes de dialogue {1} sélectionnées - Les lignes de sous-titres {2} seront ajoutées."
+}

@@ -1,5 +1,5 @@
-using Projektanker.Icons.Avalonia;
-using Projektanker.Icons.Avalonia.MaterialDesign;
+using Optris.Icons.Avalonia;
+using Optris.Icons.Avalonia.MaterialDesign;
 using SubtitleEdit.Plugins.HIColorer.ViewModels;
 using SubtitleEdit.Plugins.Shared;
 using System;

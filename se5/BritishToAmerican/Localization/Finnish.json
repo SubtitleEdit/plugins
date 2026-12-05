@@ -1,0 +1,17 @@
+{
+  "BritishToAmerican": "britti-englannista amerikanenglantiin",
+  "Cancel": "Peruuta",
+  "Apply": "Käytä",
+  "SelectAll": "Valitse kaikki",
+  "SelectNone": "Älä valitse mitään",
+  "NoBritishToAmericanConversionsFoundIn": "Valituilta riveiltä ei löytynyt muunnoksia brittiläisestä amerikkalaiseksi.",
+  "BatchConvertSettings": "Erämuunnosasetukset",
+  "BritishToAmericanHasNoSettingsClick": "Brittiläisestä amerikkalaiseksi ei ole asetuksia. Napsauta OK. Erämuunnos muuntaa sitten jokaisen tiedoston jokaisen brittiläisen oikeinkirjoituksen amerikanenglanniksi näyttämättä tätä ikkunaa. Sama muuttaa esikatselun tarkistuksia oletuksena. Tiedostot, joissa ei ole muunnettavaa, jätetään ennalleen.",
+  "SettingsForBatchConvert": "Erämuunnosasetukset.",
+  "TheSelectedLineS": "{0} valitut rivit",
+  "AllLines": "Kaikki rivit",
+  "ConvertBritishToAmericanEnglishSpellingsIn": "Muunna brittiläisistä amerikanenglanniksi oikeinkirjoitus {0}.",
+  "ConvertedLineSToAmericanEnglish": "Muunnettu {0} rivi(t) amerikanenglanniksi.",
+  "BritishToAmericanNothingToConvert": "Brittiläisestä amerikkalaiseksi: ei mitään käännettävää.",
+  "BritishToAmericanHasNoSettings": "Brittiläisestä amerikkalaiseksi ei ole asetuksia."
+}

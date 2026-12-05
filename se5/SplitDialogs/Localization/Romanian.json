@@ -1,0 +1,22 @@
+{
+  "SplitDialogs": "Împărțiți dialogul de subtitrare după difuzor",
+  "Cancel": "Anulare",
+  "Apply": "Aplică",
+  "OnlySplitWhereTheLineBeforeThe": "Împărțiți numai acolo unde linia dinaintea liniuței se termină o propoziție",
+  "GapBetweenLinesMs": "Interval între linii (ms)",
+  "SelectAll": "Selectează tot",
+  "SelectNone": "Deselectează tot",
+  "BatchConvertSettings": "Setări de conversie în lot",
+  "SetTheOptionsAboveAndClickOK": "Setați opțiunile de mai sus și faceți clic pe OK. Conversie în loturi împarte apoi fiecare linie de dialog din fiecare fișier fără a afișa această fereastră - la fel ca și făcând clic pe Aplicare aici cu toate liniile bifate.",
+  "Before": "Înainte",
+  "After": "După",
+  "SplitDialogsNoDialogLinesFound": "Divizarea casetelor de dialog: nu s-au găsit linii de dialog.",
+  "SplitDialogLineSIntoLines": "Împărțiți liniile de dialog {0} în linii {1}.",
+  "TheSelectedLineS": "liniile selectate {0}",
+  "AllLines": "Toate liniile",
+  "DialogLinesFoundInEachCheckedLine": "Liniile de dialog găsite în {0}. Fiecare linie bifată devine un subtitrare pentru fiecare difuzor, fără liniuță, iar timpul său este împărțit în funcție de lungimea textului.",
+  "SettingsForBatchConvert": "Setări de conversie în lot.",
+  "UsedForEveryFileInBatchConvert": "Folosit pentru fiecare fișier în Batch Convert",
+  "NoDialogLinesFoundIn": "Nu s-au găsit linii de dialog în {0}.",
+  "OfDialogLineSSelectedSubtitleLine": "{0} din {1} linii de dialog selectate - {2} linii de subtitrare vor fi adăugate."
+}

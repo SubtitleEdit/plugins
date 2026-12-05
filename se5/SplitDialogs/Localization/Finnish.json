@@ -1,0 +1,22 @@
+{
+  "SplitDialogs": "Jaa tekstitysdialogi puhujan mukaan",
+  "Cancel": "Peruuta",
+  "Apply": "Käytä",
+  "OnlySplitWhereTheLineBeforeThe": "Jaa vain silloin, kun viiva ennen yhdysvaltaa lopettaa lauseen",
+  "GapBetweenLinesMs": "Rivien välinen rako (ms)",
+  "SelectAll": "Valitse kaikki",
+  "SelectNone": "Älä valitse mitään",
+  "BatchConvertSettings": "Erämuunnosasetukset",
+  "SetTheOptionsAboveAndClickOK": "Aseta yllä olevat vaihtoehdot ja napsauta OK. Erämuunnos jakaa sitten jokaisen tiedoston jokaisen dialogirivin näyttämättä tätä ikkunaa - sama kuin napsauttamalla Käytä tässä, kun kaikki rivit on valittu.",
+  "Before": "Ennen",
+  "After": "Jälkeen",
+  "SplitDialogsNoDialogLinesFound": "Jaa valintaikkunat: valintarivejä ei löytynyt.",
+  "SplitDialogLineSIntoLines": "Jaa {0}-dialogirivit {1}-riveiksi.",
+  "TheSelectedLineS": "{0} valitut rivit",
+  "AllLines": "Kaikki rivit",
+  "DialogLinesFoundInEachCheckedLine": "Dialogirivit löytyvät kohdasta {0}. Jokaisesta valitusta rivistä tulee yksi tekstitys kaiutinta kohden ilman väliviivaa, ja sen aika jaetaan tekstin pituuden mukaan.",
+  "SettingsForBatchConvert": "Erämuunnosasetukset.",
+  "UsedForEveryFileInBatchConvert": "Käytetään jokaiseen tiedostoon Batch convertissa",
+  "NoDialogLinesFoundIn": "Dialogirivejä ei löytynyt kohdasta {0}.",
+  "OfDialogLineSSelectedSubtitleLine": "{0} / {1} dialogirivit valittu - {2} tekstitysrivit lisätään."
+}

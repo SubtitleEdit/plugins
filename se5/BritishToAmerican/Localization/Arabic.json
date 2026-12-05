@@ -1,0 +1,17 @@
+{
+  "BritishToAmerican": "الإنجليزية البريطانية إلى الإنجليزية الأمريكية",
+  "Cancel": "إلغاء",
+  "Apply": "تطبيق",
+  "SelectAll": "تحديد الكل",
+  "SelectNone": "إلغاء التحديد",
+  "NoBritishToAmericanConversionsFoundIn": "لم يتم العثور على تحويلات بريطانية إلى أمريكية في السطور المحددة.",
+  "BatchConvertSettings": "إعدادات التحويل الدُّفعي",
+  "BritishToAmericanHasNoSettingsClick": "البريطانية إلى الأمريكية لا يوجد لديه الإعدادات. انقر فوق موافق. يقوم Batch Convert بعد ذلك بتحويل كل التهجئة البريطانية في كل ملف إلى اللغة الإنجليزية الأمريكية دون إظهار هذه النافذة، ويؤدي نفس الأمر إلى تغيير عمليات فحص المعاينة بشكل افتراضي. يتم ترك الملفات التي لا يوجد بها أي شيء للتحويل كما هي.",
+  "SettingsForBatchConvert": "إعدادات التحويل الدُّفعي.",
+  "TheSelectedLineS": "الخط (الخطوط) {0} المحدد",
+  "AllLines": "جميع الأسطر",
+  "ConvertBritishToAmericanEnglishSpellingsIn": "تحويل التهجئة البريطانية إلى الإنجليزية الأمريكية في {0}.",
+  "ConvertedLineSToAmericanEnglish": "تم تحويل سطر (أسطر) {0} إلى الإنجليزية الأمريكية.",
+  "BritishToAmericanNothingToConvert": "بريطاني إلى أمريكي: لا شيء للتحويل.",
+  "BritishToAmericanHasNoSettings": "البريطانية إلى الأمريكية لا يوجد لديه الإعدادات."
+}

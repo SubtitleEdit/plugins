@@ -66,12 +66,12 @@ public sealed partial class MainViewModel : ObservableObject
         {
             if (_isConfigure)
             {
-                return "Settings for Batch convert";
+                return PluginText.Get("SettingsForBatchConvert", "Settings for Batch convert");
             }
 
-            var name = string.IsNullOrEmpty(_request.Subtitle.FileName) ? "Untitled" : Path.GetFileName(_request.Subtitle.FileName);
+            var name = string.IsNullOrEmpty(_request.Subtitle.FileName) ? PluginText.Get("Untitled", "Untitled") : Path.GetFileName(_request.Subtitle.FileName);
             var format = string.IsNullOrEmpty(_request.Subtitle.Format) ? string.Empty : $"  ·  {_request.Subtitle.Format}";
-            return $"{name}{format}  ·  {_paragraphs.Count:N0} lines";
+            return PluginText.Format("N0Lines", "{0}{1}  ·  {2:N0} lines", name, format, _paragraphs.Count);
         }
     }
 
@@ -80,7 +80,7 @@ public sealed partial class MainViewModel : ObservableObject
     public bool IsNotConfigure => !_isConfigure;
 
     public bool HasSelectedLines => SelectedIndices.Count > 0;
-    public string SelectedLinesText => SelectedIndices.Count == 1 ? "Selected line (1)" : $"Selected lines ({SelectedIndices.Count:N0})";
+    public string SelectedLinesText => SelectedIndices.Count == 1 ? PluginText.Get("SelectedLine", "Selected line (1)") : PluginText.Format("SelectedLinesN0", "Selected lines ({0:N0})", SelectedIndices.Count);
     public bool AllLines { get => !SelectedLinesOnly; set => SelectedLinesOnly = !value; }
     public int ChangeCount => Changes.Count;
     public bool HasChanges => Changes.Count > 0;
@@ -94,13 +94,13 @@ public sealed partial class MainViewModel : ObservableObject
         set => MaxLength = Math.Clamp((int)(value ?? UnbreakOptions.DefaultMaxLength), 1, 999);
     }
 
-    public string CleanText => $"No subtitle with more than one line fits in {MaxLength} characters.";
+    public string CleanText => PluginText.Format("NoSubtitleWithMoreThanOneLine", "No subtitle with more than one line fits in {0} characters.", MaxLength);
 
     public string StatusText => _isConfigure
-        ? "Used for every file in Batch convert"
+        ? PluginText.Get("UsedForEveryFileInBatchConvert", "Used for every file in Batch convert")
         : Changes.Count == 0
-        ? $"{LinesInScope:N0} lines checked"
-        : $"{SelectedCount:N0} of {Changes.Count:N0} lines selected";
+        ? PluginText.Format("N0LinesChecked", "{0:N0} lines checked", LinesInScope)
+        : PluginText.Format("N0OfN0LinesSelected", "{0:N0} of {1:N0} lines selected", SelectedCount, Changes.Count);
 
     private int LinesInScope => SelectedLinesOnly && HasSelectedLines ? SelectedIndices.Count : _paragraphs.Count;
 
@@ -189,7 +189,7 @@ public sealed partial class MainViewModel : ObservableObject
     {
         if (Changes.Count == 0)
         {
-            return new PluginResponse { Status = PluginStatus.Ok, Message = "Lines unbreaker: nothing to unbreak." };
+            return new PluginResponse { Status = PluginStatus.Ok, Message = PluginText.Get("LinesUnbreakerNothingToUnbreak", "Lines unbreaker: nothing to unbreak.") };
         }
 
         var response = BuildResponse();
@@ -254,9 +254,9 @@ public sealed partial class MainViewModel : ObservableObject
         {
             Status = PluginStatus.Ok,
             Message = selected.Count == 1
-                ? "Lines unbreaker: 1 subtitle unbroken."
-                : $"Lines unbreaker: {selected.Count:N0} subtitles unbroken.",
-            UndoDescription = "Lines unbreaker",
+                ? PluginText.Get("LinesUnbreakerSubtitleUnbroken", "Lines unbreaker: 1 subtitle unbroken.")
+                : PluginText.Format("LinesUnbreakerN0SubtitlesUnbroken", "Lines unbreaker: {0:N0} subtitles unbroken.", selected.Count),
+            UndoDescription = PluginText.Get("LinesUnbreaker", "Lines unbreaker"),
             Subtitle = subtitle,
             Settings = BuildSettings(),
             SettingsVersion = SettingsVersion,

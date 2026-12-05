@@ -51,7 +51,7 @@ public partial class MainWindow : Window
         }
         catch (Exception exception)
         {
-            App.Response = new PluginResponse { Status = PluginStatus.Error, Message = "ARTE check failed: " + exception.Message };
+            App.Response = new PluginResponse { Status = PluginStatus.Error, Message = PluginText.Get("ARTECheckFailed", "ARTE check failed: ") + exception.Message };
         }
 
         Close();
@@ -61,7 +61,7 @@ public partial class MainWindow : Window
     {
         var file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
         {
-            Title = "Save ARTE report",
+            Title = PluginText.Get("SaveARTEReport", "Save ARTE report"),
             SuggestedFileName = "arte_report.txt",
             DefaultExtension = "txt",
             FileTypeChoices = new[] { new FilePickerFileType("Text") { Patterns = new[] { "*.txt" } } },

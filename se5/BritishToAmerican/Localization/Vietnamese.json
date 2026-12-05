@@ -1,0 +1,17 @@
+{
+  "BritishToAmerican": "Tiếng Anh Anh sang tiếng Anh Mỹ",
+  "Cancel": "Hủy",
+  "Apply": "Áp dụng",
+  "SelectAll": "Chọn tất cả",
+  "SelectNone": "Bỏ chọn tất cả",
+  "NoBritishToAmericanConversionsFoundIn": "Không tìm thấy chuyển đổi từ Anh sang Mỹ trong các dòng đã chọn.",
+  "BatchConvertSettings": "Cài đặt chuyển đổi hàng loạt",
+  "BritishToAmericanHasNoSettingsClick": "Tiếng Anh sang tiếng Mỹ không có cài đặt. Bấm vào đồng ý. Chuyển đổi hàng loạt sau đó chuyển đổi mọi cách viết chính tả tiếng Anh trong mỗi tệp sang tiếng Anh Mỹ mà không hiển thị cửa sổ này, điều tương tự cũng thay đổi việc kiểm tra xem trước theo mặc định. Các tập tin không có gì để chuyển đổi vẫn được giữ nguyên.",
+  "SettingsForBatchConvert": "Cài đặt chuyển đổi hàng loạt.",
+  "TheSelectedLineS": "(các) dòng đã chọn {0}",
+  "AllLines": "Tất cả các dòng",
+  "ConvertBritishToAmericanEnglishSpellingsIn": "Chuyển đổi cách viết tiếng Anh Anh sang tiếng Anh Mỹ trong {0}.",
+  "ConvertedLineSToAmericanEnglish": "Đã chuyển đổi (các) dòng {0} sang tiếng Anh Mỹ.",
+  "BritishToAmericanNothingToConvert": "Anh sang Mỹ: không có gì để chuyển đổi.",
+  "BritishToAmericanHasNoSettings": "Tiếng Anh sang tiếng Mỹ không có cài đặt."
+}

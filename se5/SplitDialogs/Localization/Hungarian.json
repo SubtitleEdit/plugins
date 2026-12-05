@@ -1,0 +1,22 @@
+{
+  "SplitDialogs": "Feliratpárbeszéd felosztása hangszóró szerint",
+  "Cancel": "Mégse",
+  "Apply": "Alkalmazás",
+  "OnlySplitWhereTheLineBeforeThe": "Csak ott ossza fel, ahol a kötőjel előtti sor véget ér a mondatnak",
+  "GapBetweenLinesMs": "Sorok közötti hézag (ms)",
+  "SelectAll": "Összes kijelölése",
+  "SelectNone": "Kijelölés megszüntetése",
+  "BatchConvertSettings": "Csoportos átalakítás beállításai",
+  "SetTheOptionsAboveAndClickOK": "Adja meg a fenti beállításokat, majd kattintson az OK gombra. A kötegelt konvertálás ezután felosztja az egyes párbeszédablaksorokat az egyes fájlokban anélkül, hogy ezt az ablakot megjelenítené – ugyanúgy, mint az Alkalmaz gombra kattintva, minden sor bejelölésével.",
+  "Before": "Előtte",
+  "After": "Utána",
+  "SplitDialogsNoDialogLinesFound": "Felosztott párbeszédpanelek: nem található párbeszédablak.",
+  "SplitDialogLineSIntoLines": "A {0} párbeszédsor(ok) felosztása {1} sorokra.",
+  "TheSelectedLineS": "a {0} kiválasztott sor(ok)",
+  "AllLines": "Összes sor",
+  "DialogLinesFoundInEachCheckedLine": "A {0}-ben található párbeszédsorok. Minden bejelölt sor beszélőnként egy-egy felirattá válik, kötőjel nélkül, és annak ideje a szöveg hosszával megoszlik.",
+  "SettingsForBatchConvert": "Csoportos átalakítás beállításai.",
+  "UsedForEveryFileInBatchConvert": "A Batch convert minden fájljához használatos",
+  "NoDialogLinesFoundIn": "Nem található párbeszédablak a {0}-ben.",
+  "OfDialogLineSSelectedSubtitleLine": "{0} / {1} párbeszédsor kiválasztva - {2} feliratsorok kerülnek hozzáadásra."
+}

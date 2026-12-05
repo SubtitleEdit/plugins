@@ -1,0 +1,14 @@
+{
+  "TypewriterEffect": "Schreibmaschine",
+  "Cancel": "Abbrechen",
+  "OK": "OK",
+  "BatchConvertSettings": "Einstellungen",
+  "SetTheEndDelayAndClickOK": "Legen Sie die Endverzögerung fest und klicken Sie auf OK. Die Stapelkonvertierung wendet dann den Schreibmaschineneffekt auf jede Zeile in jeder Datei an, ohne dass dieses Fenster angezeigt wird.",
+  "EndDelaySeconds": "Endverzögerung (Sekunden)",
+  "AfterTheLastCharacterAppearsTheFull": "Nachdem das letzte Zeichen erscheint, bleibt die gesamte Zeile lange vor der ursprünglichen Endzeit auf dem Bildschirm.",
+  "EachOfTheSelectedLineSWill": "Jede der mit {0} ausgewählten Zeile(n) wird in mehrere kurze Zeilen aufgeteilt, die nach und nach den Text offenbaren.",
+  "EveryLineWillBeSplitIntoSeveral": "Jede Zeile wird in mehrere kurze Zeilen aufgeteilt, die den Text nach und nach freigeben.",
+  "NoLinesChanged": "Es wurden keine Zeilen geändert.",
+  "TypewriterAppliedToLineS": "Schreibmaschine angewendet auf {0} Zeile(n).",
+  "TypewriterEffectNoLinesChanged": "Schreibmaschineneffekt: Keine Zeilen geändert."
+}

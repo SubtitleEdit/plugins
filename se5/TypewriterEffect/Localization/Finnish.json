@@ -1,0 +1,14 @@
+{
+  "TypewriterEffect": "Kirjoituskone",
+  "Cancel": "Peruuta",
+  "OK": "OK",
+  "BatchConvertSettings": "Erämuunnosasetukset",
+  "SetTheEndDelayAndClickOK": "Aseta lopetusviive ja napsauta OK. Erämuunnos käyttää sitten kirjoituskonetehostetta jokaisen tiedoston jokaiselle riville näyttämättä tätä ikkunaa.",
+  "EndDelaySeconds": "Lopetusviive (sekuntia)",
+  "AfterTheLastCharacterAppearsTheFull": "Kun viimeinen merkki ilmestyy, koko rivi pysyy näytöllä kauan ennen alkuperäistä lopetusaikaa.",
+  "EachOfTheSelectedLineSWill": "Jokainen {0} valituista riveistä jaetaan useiksi lyhyiksi riveiksi, jotka paljastavat tekstin asteittain.",
+  "EveryLineWillBeSplitIntoSeveral": "Jokainen rivi jaetaan useiksi lyhyiksi riveiksi, jotka paljastavat tekstin asteittain.",
+  "NoLinesChanged": "Mikään rivi ei muuttunut.",
+  "TypewriterAppliedToLineS": "Kirjoituskone liitetty {0}-riville.",
+  "TypewriterEffectNoLinesChanged": "Kirjoituskonetehoste: rivejä ei ole muutettu."
+}

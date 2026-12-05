@@ -57,9 +57,9 @@ public partial class MainWindow : Window
         BuildRows();
 
         var scope = request.SelectedIndices.Count > 0
-            ? $"the {request.SelectedIndices.Count} selected line(s)"
-            : "all lines";
-        _subtitleLabel.Text = $"Detected non-ANSI characters in {scope}. Edit the replacement for each character — leave blank to simply remove it.";
+            ? PluginText.Format("TheSelectedLineS", "the {0} selected line(s)", request.SelectedIndices.Count)
+            : PluginText.Get("AllLines", "all lines");
+        _subtitleLabel.Text = PluginText.Format("DetectedNonANSICharactersInEditThe", "Detected non-ANSI characters in {0}. Edit the replacement for each character — leave blank to simply remove it.", scope);
 
         UpdateUiForRows();
     }
@@ -86,8 +86,8 @@ public partial class MainWindow : Window
     /// </summary>
     private void InitConfigure()
     {
-        Title = "Remove Unicode characters - Batch convert settings";
-        _subtitleLabel.Text = "Settings for Batch convert";
+        Title = PluginText.Get("RemoveUnicodeCharactersBatchConvertSettings", "Remove Unicode characters - Batch convert settings");
+        _subtitleLabel.Text = PluginText.Get("SettingsForBatchConvert", "Settings for Batch convert");
         _configurePanel.IsVisible = true;
         _noCharsLabel.IsVisible = false;
         _headerBorder.IsVisible = true;
@@ -230,14 +230,14 @@ public partial class MainWindow : Window
     {
         if (_isConfigure)
         {
-            _summaryLabel.Text = $"{_rows.Count(r => r.Include)} character(s) in the batch list.";
+            _summaryLabel.Text = PluginText.Format("CharacterSInTheBatchList", "{0} character(s) in the batch list.", _rows.Count(r => r.Include));
             return;
         }
 
         var totalRows = _rows.Count;
         var selectedRows = _rows.Count(r => r.Include);
         var selectedOccurrences = _rows.Where(r => r.Include).Sum(r => r.Count);
-        _summaryLabel.Text = $"{selectedRows} of {totalRows} character(s) selected — {selectedOccurrences} occurrence(s) will be replaced.";
+        _summaryLabel.Text = PluginText.Format("OfCharacterSSelectedOccurrenceSWill", "{0} of {1} character(s) selected — {2} occurrence(s) will be replaced.", selectedRows, totalRows, selectedOccurrences);
         _applyButton.IsEnabled = selectedRows > 0;
     }
 
@@ -361,8 +361,8 @@ public partial class MainWindow : Window
             App.Response = new PluginResponse
             {
                 Status = PluginStatus.Ok,
-                Message = $"Replaced {occurrences} Unicode character occurrence(s) across {lineIndices.Count} line(s).",
-                UndoDescription = "Remove Unicode characters",
+                Message = PluginText.Format("ReplacedUnicodeCharacterOccurrenceSAcrossLine", "Replaced {0} Unicode character occurrence(s) across {1} line(s).", occurrences, lineIndices.Count),
+                UndoDescription = PluginText.Get("RemoveUnicodeCharacters", "Remove Unicode characters"),
                 Subtitle = new PluginSubtitle
                 {
                     Format = "SubRip",

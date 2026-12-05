@@ -51,7 +51,7 @@ public partial class MainWindow : Window
         }
         catch (Exception exception)
         {
-            App.Response = new PluginResponse { Status = PluginStatus.Error, Message = "Hearing impaired colorer failed: " + exception.Message };
+            App.Response = new PluginResponse { Status = PluginStatus.Error, Message = PluginText.Get("HearingImpairedColorerFailed", "Hearing impaired colorer failed: ") + exception.Message };
         }
 
         Close();

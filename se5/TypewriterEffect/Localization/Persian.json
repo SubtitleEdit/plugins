@@ -1,0 +1,14 @@
+{
+  "TypewriterEffect": "ماشین‌تحریر",
+  "Cancel": "انصراف",
+  "OK": "تایید",
+  "BatchConvertSettings": "تنظیمات تبدیل دسته‌ای",
+  "SetTheEndDelayAndClickOK": "تأخیر پایان را تنظیم کرده و روی OK کلیک کنید. تبدیل دسته ای سپس افکت ماشین تحریر را در هر خط در هر فایل بدون نمایش این پنجره اعمال می کند.",
+  "EndDelaySeconds": "تأخیر پایان (ثانیه)",
+  "AfterTheLastCharacterAppearsTheFull": "پس از ظاهر شدن آخرین کاراکتر، خط کامل مدت زیادی قبل از زمان پایان اصلی روی صفحه می ماند.",
+  "EachOfTheSelectedLineSWill": "هر یک از خط(های) انتخابی {0} به چند خط کوتاه تقسیم می‌شود که به تدریج متن را آشکار می‌کند.",
+  "EveryLineWillBeSplitIntoSeveral": "هر خط به چند خط کوتاه تقسیم می شود که به تدریج متن را آشکار می کند.",
+  "NoLinesChanged": "هیچ خطی تغییر نکرد",
+  "TypewriterAppliedToLineS": "ماشین تحریر روی خط(های) {0} اعمال شد.",
+  "TypewriterEffectNoLinesChanged": "جلوه ماشین تحریر: هیچ خطی تغییر نکرده است."
+}

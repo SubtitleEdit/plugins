@@ -18,9 +18,9 @@
 
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
-    <PackageReference Include="Avalonia.Controls.ColorPicker" Version="11.2.2" />
-    <PackageReference Include="Projektanker.Icons.Avalonia" Version="9.6.2" />
-    <PackageReference Include="Projektanker.Icons.Avalonia.MaterialDesign" Version="9.6.2" />
+    <PackageReference Include="Avalonia.Controls.ColorPicker" Version="12.2.1" />
+    <PackageReference Include="Optris.Icons.Avalonia" Version="12.2.1" />
+    <PackageReference Include="Optris.Icons.Avalonia.MaterialDesign" Version="12.2.1" />
   </ItemGroup>
 
   <ItemGroup>

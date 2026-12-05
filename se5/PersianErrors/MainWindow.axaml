@@ -1,13 +1,14 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="using:SubtitleEdit.Plugins.Shared"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:i="https://github.com/projektanker/icons.avalonia"
+        xmlns:i="using:Optris.Icons.Avalonia"
         xmlns:local="using:SubtitleEdit.Plugins.PersianErrors"
         x:Class="SubtitleEdit.Plugins.PersianErrors.MainWindow"
         x:DataType="local:MainViewModel"
         mc:Ignorable="d"
-        Title="Persian Subtitle Fixes"
+        Title="{loc:PluginString PersianSubtitleFixes}"
         Width="1240" Height="820"
         MinWidth="940" MinHeight="580"
         WindowStartupLocation="CenterScreen">
@@ -141,7 +142,7 @@
                 </Border>
                 <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center" Spacing="2">
                     <StackPanel Orientation="Horizontal" Spacing="10">
-                        <TextBlock Text="Persian Subtitle Fixes" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        <TextBlock Text="{loc:PluginString PersianSubtitleFixes}" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center" />
                         <TextBlock Text="اصلاح خطاهای رایج زیرنویس فارسی" Classes="persian muted" FontSize="14" VerticalAlignment="Center" />
                     </StackPanel>
                     <TextBlock Text="{Binding SubtitleInfo}" Classes="muted" />
@@ -150,14 +151,14 @@
                     <Border Classes="chip" Background="{StaticResource CardBorder}" IsVisible="{Binding IsBusy}">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <ProgressBar Value="{Binding Progress}" Width="90" MinWidth="90" VerticalAlignment="Center" />
-                            <TextBlock Text="Checking..." FontWeight="SemiBold" />
+                            <TextBlock Text="{loc:PluginString Checking}" FontWeight="SemiBold" />
                         </StackPanel>
                     </Border>
                     <Border Classes="chip" Background="{StaticResource FixTint}" IsVisible="{Binding !IsBusy}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <i:Icon Value="mdi-auto-fix" Foreground="{StaticResource FixBrush}" FontSize="15" />
                             <TextBlock FontWeight="SemiBold" Foreground="{StaticResource FixBrush}">
-                                <Run Text="{Binding FixCount}" /><Run Text=" fixes" />
+                                <Run Text="{Binding FixCount}" /><Run Text="{loc:PluginString Fixes}" />
                             </TextBlock>
                         </StackPanel>
                     </Border>
@@ -165,7 +166,7 @@
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <i:Icon Value="mdi-check-all" FontSize="15" />
                             <TextBlock FontWeight="SemiBold">
-                                <Run Text="{Binding ChangedLineCount}" /><Run Text=" lines changed" />
+                                <Run Text="{Binding ChangedLineCount}" /><Run Text="{loc:PluginString LinesChanged}" />
                             </TextBlock>
                         </StackPanel>
                     </Border>
@@ -181,27 +182,27 @@
                     <TextBlock Text="{Binding StatusText}" Classes="muted" VerticalAlignment="Center" />
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
-                    <Button Command="{Binding UndoCommand}" IsEnabled="{Binding CanUndo}" ToolTip.Tip="Undo the last applied pass"
+                    <Button Command="{Binding UndoCommand}" IsEnabled="{Binding CanUndo}" ToolTip.Tip="{loc:PluginString UndoTheLastAppliedPass}"
                             IsVisible="{Binding IsNotConfigure}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <i:Icon Value="mdi-undo" FontSize="16" />
-                            <TextBlock Text="Undo" />
+                            <TextBlock Text="{loc:PluginString Undo}" />
                         </StackPanel>
                     </Button>
                     <Button Command="{Binding ApplyAndRecheckCommand}" IsEnabled="{Binding CanApply}" IsVisible="{Binding IsNotConfigure}"
-                            ToolTip.Tip="Apply the selected fixes and check again - one fix can open the way for another">
+                            ToolTip.Tip="{loc:PluginString ApplyTheSelectedFixesAndCheckAgain}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <i:Icon Value="mdi-auto-fix" FontSize="16" />
-                            <TextBlock Text="Apply and re-check" />
+                            <TextBlock Text="{loc:PluginString ApplyAndReCheck}" />
                         </StackPanel>
                     </Button>
                     <Button Click="OnCancel" MinWidth="96">
-                        <TextBlock Text="Cancel" HorizontalAlignment="Center" />
+                        <TextBlock Text="{loc:PluginString Cancel}" HorizontalAlignment="Center" />
                     </Button>
                     <Button Click="OnOk" Classes="accent" MinWidth="110" IsDefault="True" IsEnabled="{Binding !IsBusy}">
                         <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
                             <i:Icon Value="mdi-check" FontSize="16" />
-                            <TextBlock Text="OK" />
+                            <TextBlock Text="{loc:PluginString OK}" />
                         </StackPanel>
                     </Button>
                 </StackPanel>
@@ -217,14 +218,14 @@
                         <Grid ColumnDefinitions="*,Auto" Margin="4,0,0,4">
                             <StackPanel Orientation="Horizontal" Spacing="8">
                                 <i:Icon Value="mdi-format-list-checks" FontSize="16" Opacity="0.7" />
-                                <TextBlock Text="FIX GROUPS" Classes="section" />
+                                <TextBlock Text="{loc:PluginString FIXGROUPS}" Classes="section" />
                                 <Border Classes="badge" VerticalAlignment="Center">
-                                    <TextBlock FontSize="11"><Run Text="{Binding EnabledGroupCount}" /><Run Text=" on" /></TextBlock>
+                                    <TextBlock FontSize="11"><Run Text="{Binding EnabledGroupCount}" /><Run Text="{loc:PluginString On}" /></TextBlock>
                                 </Border>
                             </StackPanel>
                             <StackPanel Grid.Column="1" Orientation="Horizontal">
-                                <Button Classes="link" Command="{Binding EnableAllGroupsCommand}" Content="All" ToolTip.Tip="Turn on every group" />
-                                <Button Classes="link" Command="{Binding DisableAllGroupsCommand}" Content="None" ToolTip.Tip="Turn off every group" />
+                                <Button Classes="link" Command="{Binding EnableAllGroupsCommand}" Content="{loc:PluginString All}" ToolTip.Tip="{loc:PluginString TurnOnEveryGroup}" />
+                                <Button Classes="link" Command="{Binding DisableAllGroupsCommand}" Content="{loc:PluginString None}" ToolTip.Tip="{loc:PluginString TurnOffEveryGroup}" />
                             </StackPanel>
                         </Grid>
 
@@ -242,11 +243,11 @@
                                             <StackPanel Spacing="10" MaxWidth="340" Margin="2,4">
                                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                                     <i:Icon Value="{Binding Icon}" Foreground="{Binding Brush}" FontSize="18" />
-                                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" />
+                                                    <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" />
                                                 </StackPanel>
                                                 <TextBlock Text="{Binding Description}" TextWrapping="Wrap" />
                                                 <StackPanel Spacing="4" IsVisible="{Binding HasExample}">
-                                                    <TextBlock Text="EXAMPLE" Classes="section" FontSize="10" />
+                                                    <TextBlock Text="{loc:PluginString EXAMPLE}" Classes="section" FontSize="10" />
                                                     <Grid ColumnDefinitions="*,Auto,*">
                                                         <Border Classes="textbox" Background="{StaticResource RemovedTint}" BorderBrush="{StaticResource RemovedBorder}">
                                                             <local:DiffTextBlock Segments="{Binding ExampleBefore}" FontSize="15" />
@@ -265,7 +266,7 @@
                                                 <i:Icon Value="{Binding Icon}" Foreground="{Binding Brush}" FontSize="19" />
                                             </Border>
                                             <StackPanel Grid.Column="1" Margin="11,0,6,0" VerticalAlignment="Center" Spacing="1">
-                                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                                <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold" TextWrapping="Wrap" />
                                                 <TextBlock Text="{Binding PersianName}" Classes="persian muted" FontSize="12"
                                                            HorizontalAlignment="Left" IsVisible="{Binding HasPersianName}" />
                                             </StackPanel>
@@ -285,9 +286,9 @@
                     <StackPanel Spacing="8" Margin="4,0,0,0" IsVisible="{Binding IsNotConfigure}">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <i:Icon Value="mdi-target" FontSize="16" Opacity="0.7" />
-                            <TextBlock Text="CHECK" Classes="section" />
+                            <TextBlock Text="{loc:PluginString CHECK}" Classes="section" />
                         </StackPanel>
-                        <RadioButton GroupName="scope" IsChecked="{Binding AllLines}" Content="All lines" />
+                        <RadioButton GroupName="scope" IsChecked="{Binding AllLines}" Content="{loc:PluginString AllLines}" />
                         <RadioButton GroupName="scope" IsChecked="{Binding SelectedLinesOnly}" Content="{Binding SelectedLinesText}"
                                      IsEnabled="{Binding HasSelectedLines}" />
                     </StackPanel>
@@ -295,24 +296,24 @@
                     <StackPanel Spacing="8" Margin="4,0,0,0" IsVisible="{Binding IsNotConfigure}">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <i:Icon Value="mdi-eye-outline" FontSize="16" Opacity="0.7" />
-                            <TextBlock Text="DISPLAY" Classes="section" />
+                            <TextBlock Text="{loc:PluginString DISPLAY}" Classes="section" />
                         </StackPanel>
-                        <ToggleSwitch IsChecked="{Binding ShowHidden}" OnContent="Show hidden characters" OffContent="Show hidden characters" />
+                        <ToggleSwitch IsChecked="{Binding ShowHidden}" OnContent="{loc:PluginString ShowHiddenCharacters}" OffContent="{loc:PluginString ShowHiddenCharacters}" />
                         <Border Classes="card" Padding="12,10" IsVisible="{Binding ShowHidden}">
                             <StackPanel Spacing="5">
                                 <Grid ColumnDefinitions="44,*">
                                     <TextBlock Text="·" FontWeight="Bold" FontSize="16" Foreground="{StaticResource HiddenBrush}" HorizontalAlignment="Center" />
                                     <TextBlock Grid.Column="1" FontSize="12" VerticalAlignment="Center">
-                                        <Run Text="Zero-width non-joiner " /><Run Text="(نیم‌فاصله)" FontFamily="{StaticResource PersianFont}" />
+                                        <Run Text="{loc:PluginString ZeroWidthNonJoiner}" /><Run Text="(نیم‌فاصله)" FontFamily="{StaticResource PersianFont}" />
                                     </TextBlock>
                                 </Grid>
                                 <Grid ColumnDefinitions="44,*">
-                                    <TextBlock Text="RLE" FontWeight="Bold" FontSize="10" Foreground="{StaticResource HiddenBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                    <TextBlock Grid.Column="1" Text="Direction marks (RLE, RLM, PDF, ...)" FontSize="12" VerticalAlignment="Center" />
+                                    <TextBlock Text="{loc:PluginString RLE}" FontWeight="Bold" FontSize="10" Foreground="{StaticResource HiddenBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="1" Text="{loc:PluginString DirectionMarksRLERLMPDF}" FontSize="12" VerticalAlignment="Center" />
                                 </Grid>
                                 <Grid ColumnDefinitions="44,*">
                                     <TextBlock Text="↵" FontWeight="Bold" FontSize="14" Foreground="{StaticResource HiddenBrush}" HorizontalAlignment="Center" />
-                                    <TextBlock Grid.Column="1" Text="Changed line break" FontSize="12" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="1" Text="{loc:PluginString ChangedLineBreak}" FontSize="12" VerticalAlignment="Center" />
                                 </Grid>
                             </StackPanel>
                         </Border>
@@ -322,15 +323,15 @@
                         <StackPanel Spacing="6">
                             <StackPanel Orientation="Horizontal" Spacing="8">
                                 <i:Icon Value="mdi-heart-outline" FontSize="15" Foreground="#EC4899" />
-                                <TextBlock Text="Rules by Mohammad Sasan (msasanmh)" FontWeight="SemiBold" FontSize="12" />
+                                <TextBlock Text="{loc:PluginString RulesByMohammadSasanMsasanmh}" FontWeight="SemiBold" FontSize="12" />
                             </StackPanel>
                             <TextBlock TextWrapping="Wrap" FontSize="11" Classes="muted">
-                                <Run Text="{Binding TotalRuleCount, StringFormat='{}{0:N0}'}" /><Run Text=" find-and-replace rules from the Persian Subtitle Fixes plugin for Subtitle Edit 3/4." />
+                                <Run Text="{Binding TotalRuleCount, StringFormat='{}{0:N0}'}" /><Run Text="{loc:PluginString FindAndReplaceRulesFromThePersian}" />
                             </TextBlock>
                             <Button Classes="link" Click="OnOpenHomepage" HorizontalAlignment="Left" Margin="-6,0,0,0">
                                 <StackPanel Orientation="Horizontal" Spacing="6">
                                     <i:Icon Value="mdi-github" FontSize="14" />
-                                    <TextBlock Text="msasanmh/PersianSubtitleFixes" />
+                                    <TextBlock Text="{loc:PluginString MsasanmhPersianSubtitleFixes}" />
                                 </StackPanel>
                             </Button>
                         </StackPanel>
@@ -342,28 +343,28 @@
         <!-- Fixes -->
         <DockPanel Margin="20,16,20,0">
             <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="0,0,0,12" IsVisible="{Binding HasFixes}">
-                <TextBox Text="{Binding SearchText}" Watermark="Search text or line number" Width="320" HorizontalAlignment="Left">
+                <TextBox Text="{Binding SearchText}" PlaceholderText="{loc:PluginString SearchTextOrLineNumber}" Width="320" HorizontalAlignment="Left">
                     <TextBox.InnerLeftContent>
                         <i:Icon Value="mdi-magnify" FontSize="16" Opacity="0.55" Margin="10,0,0,0" />
                     </TextBox.InnerLeftContent>
                 </TextBox>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="2">
-                    <Button Classes="icon" Command="{Binding SelectAllCommand}" ToolTip.Tip="Select every visible fix">
+                    <Button Classes="icon" Command="{Binding SelectAllCommand}" ToolTip.Tip="{loc:PluginString SelectEveryVisibleFix}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <i:Icon Value="mdi-checkbox-multiple-marked-outline" FontSize="16" />
-                            <TextBlock Text="Select all" />
+                            <TextBlock Text="{loc:PluginString SelectAll}" />
                         </StackPanel>
                     </Button>
-                    <Button Classes="icon" Command="{Binding SelectNoneCommand}" ToolTip.Tip="Clear the selection of the visible fixes">
+                    <Button Classes="icon" Command="{Binding SelectNoneCommand}" ToolTip.Tip="{loc:PluginString ClearTheSelectionOfTheVisibleFixes}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <i:Icon Value="mdi-checkbox-multiple-blank-outline" FontSize="16" />
-                            <TextBlock Text="None" />
+                            <TextBlock Text="{loc:PluginString None}" />
                         </StackPanel>
                     </Button>
-                    <Button Classes="icon" Command="{Binding InvertSelectionCommand}" ToolTip.Tip="Invert the selection of the visible fixes">
+                    <Button Classes="icon" Command="{Binding InvertSelectionCommand}" ToolTip.Tip="{loc:PluginString InvertTheSelectionOfTheVisibleFixes}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <i:Icon Value="mdi-select-inverse" FontSize="16" />
-                            <TextBlock Text="Invert" />
+                            <TextBlock Text="{loc:PluginString Invert}" />
                         </StackPanel>
                     </Button>
                 </StackPanel>
@@ -396,9 +397,9 @@
                 <Border Width="88" Height="88" CornerRadius="44" Background="{StaticResource FixTint}" HorizontalAlignment="Center">
                     <i:Icon Value="mdi-cog-outline" FontSize="48" Foreground="{StaticResource FixBrush}" />
                 </Border>
-                <TextBlock Text="Batch convert settings" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                <TextBlock Text="{loc:PluginString BatchConvertSettings}" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" />
                 <TextBlock Classes="muted" TextWrapping="Wrap" TextAlignment="Center"
-                           Text="Turn the fix groups on or off in the sidebar and click OK. Batch convert then applies every fix of the enabled groups to all lines of each file without showing this window." />
+                           Text="{loc:PluginString TurnTheFixGroupsOnOrOff}" />
             </StackPanel>
 
             <!-- Empty states -->
@@ -413,7 +414,7 @@
             <StackPanel DockPanel.Dock="Top" IsVisible="{Binding IsFilteredEmpty}" HorizontalAlignment="Center"
                         Margin="0,100,0,0" Spacing="10">
                 <i:Icon Value="mdi-magnify-close" FontSize="44" Opacity="0.4" HorizontalAlignment="Center" />
-                <TextBlock Text="No fixes match the search" Classes="muted" HorizontalAlignment="Center" />
+                <TextBlock Text="{loc:PluginString NoFixesMatchTheSearch}" Classes="muted" HorizontalAlignment="Center" />
             </StackPanel>
 
             <ListBox Classes="fixes" ItemsSource="{Binding VisibleFixes}" IsVisible="{Binding HasVisibleFixes}" Padding="0,0,8,6">
@@ -423,7 +424,7 @@
                             <Grid ColumnDefinitions="4,Auto,*">
                                 <Border Background="{Binding AccentBrush}" />
                                 <CheckBox Grid.Column="1" IsChecked="{Binding IsSelected}" VerticalAlignment="Top" Margin="12,10,0,0"
-                                          ToolTip.Tip="Apply this fix" />
+                                          ToolTip.Tip="{loc:PluginString ApplyThisFix}" />
                                 <StackPanel Grid.Column="2" Margin="6,12,14,12" Spacing="9">
                                     <Grid ColumnDefinitions="Auto,Auto,*">
                                         <Border Classes="badge" VerticalAlignment="Center">
@@ -442,7 +443,7 @@
                                                     <Border Classes="chip" Padding="8,2" Margin="6,0,0,0" Background="{Binding Tint}">
                                                         <StackPanel Orientation="Horizontal" Spacing="5">
                                                             <i:Icon Value="{Binding Icon}" FontSize="12" Foreground="{Binding Brush}" />
-                                                            <TextBlock Text="{Binding Name}" FontSize="11" FontWeight="SemiBold" Foreground="{Binding Brush}" />
+                                                            <TextBlock Text="{Binding DisplayName}" FontSize="11" FontWeight="SemiBold" Foreground="{Binding Brush}" />
                                                         </StackPanel>
                                                     </Border>
                                                 </DataTemplate>

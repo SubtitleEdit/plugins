@@ -1,0 +1,14 @@
+{
+  "TypewriterEffect": "Máy đánh chữ",
+  "Cancel": "Hủy",
+  "OK": "OK",
+  "BatchConvertSettings": "Cài đặt chuyển đổi hàng loạt",
+  "SetTheEndDelayAndClickOK": "Đặt độ trễ kết thúc và nhấp vào OK. Chuyển đổi hàng loạt sau đó áp dụng hiệu ứng máy đánh chữ cho từng dòng trong mỗi tệp mà không hiển thị cửa sổ này.",
+  "EndDelaySeconds": "Độ trễ kết thúc (giây)",
+  "AfterTheLastCharacterAppearsTheFull": "Sau khi ký tự cuối cùng xuất hiện, toàn bộ dòng vẫn hiển thị trên màn hình rất lâu trước thời gian kết thúc ban đầu.",
+  "EachOfTheSelectedLineSWill": "Mỗi dòng trong số {0} dòng được chọn sẽ được chia thành nhiều dòng ngắn để hiển thị văn bản dần dần.",
+  "EveryLineWillBeSplitIntoSeveral": "Mỗi dòng sẽ được chia thành nhiều dòng ngắn để lộ dần văn bản.",
+  "NoLinesChanged": "Không có dòng nào thay đổi.",
+  "TypewriterAppliedToLineS": "Máy đánh chữ được áp dụng cho (các) dòng {0}.",
+  "TypewriterEffectNoLinesChanged": "Hiệu ứng máy đánh chữ: không có dòng nào thay đổi."
+}

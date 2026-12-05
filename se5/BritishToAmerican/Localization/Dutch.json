@@ -1,0 +1,17 @@
+{
+  "BritishToAmerican": "Brits Engels naar Amerikaans Engels",
+  "Cancel": "Annuleren",
+  "Apply": "Toepassen",
+  "SelectAll": "Alles selecteren",
+  "SelectNone": "Niets selecteren",
+  "NoBritishToAmericanConversionsFoundIn": "Er zijn geen Brits-Amerikaanse conversies gevonden in de geselecteerde regels.",
+  "BatchConvertSettings": "Instellingen voor batchconversie",
+  "BritishToAmericanHasNoSettingsClick": "Brits naar Amerikaans heeft geen instellingen. Klik op OK. Batchconversie converteert vervolgens elke Britse spelling in elk bestand naar Amerikaans Engels zonder dit venster weer te geven; hetzelfde verandert standaard de voorbeeldcontroles. Bestanden die niets hoeven te converteren, blijven zoals ze zijn.",
+  "SettingsForBatchConvert": "Instellingen voor batchconversie.",
+  "TheSelectedLineS": "de {0} geselecteerde lijn(en)",
+  "AllLines": "Alle rijen",
+  "ConvertBritishToAmericanEnglishSpellingsIn": "Converteer Brits naar Amerikaans-Engelse spelling in {0}.",
+  "ConvertedLineSToAmericanEnglish": "{0} regel(s) geconverteerd naar Amerikaans Engels.",
+  "BritishToAmericanNothingToConvert": "Brits naar Amerikaans: niets om te converteren.",
+  "BritishToAmericanHasNoSettings": "Brits naar Amerikaans heeft geen instellingen."
+}

@@ -57,7 +57,7 @@ public sealed partial class MainViewModel : ObservableObject
         {
             var option = LanguageOptions.First(o => o.Language == d.Language);
             option.IsDetected = true;
-            DetectedText = $"{d.Language.Name} · {(d.Direction == Direction.ToLatin ? d.Language.Script : "Latin")}";
+            DetectedText = PluginText.Format("TransliterateScope", "{0} · {1}", PluginText.Get(d.Language.Name), PluginText.Get(d.Direction == Direction.ToLatin ? d.Language.Script : "Latin"));
         }
 
         SelectedLinesOnly = HasSelectedLines;
@@ -78,12 +78,12 @@ public sealed partial class MainViewModel : ObservableObject
         {
             if (_isConfigure)
             {
-                return "Settings for Batch convert";
+                return PluginText.Get("SettingsForBatchConvert", "Settings for Batch convert");
             }
 
-            var name = string.IsNullOrEmpty(_request.Subtitle.FileName) ? "Untitled" : Path.GetFileName(_request.Subtitle.FileName);
+            var name = string.IsNullOrEmpty(_request.Subtitle.FileName) ? PluginText.Get("Untitled", "Untitled") : Path.GetFileName(_request.Subtitle.FileName);
             var format = string.IsNullOrEmpty(_request.Subtitle.Format) ? string.Empty : $"  ·  {_request.Subtitle.Format}";
-            return $"{name}{format}  ·  {_paragraphs.Count:N0} lines";
+            return PluginText.Format("N0Lines", "{0}{1}  ·  {2:N0} lines", name, format, _paragraphs.Count);
         }
     }
 
@@ -94,15 +94,17 @@ public sealed partial class MainViewModel : ObservableObject
     private Transliterator Language => SelectedLanguage.Language;
     public bool HasDetected => DetectedText.Length > 0;
     public bool CanSwap => Language.CanReverse;
-    public string SwapToolTip => CanSwap ? "Swap direction" : $"{Language.Name} converts to Latin only";
+    public string SwapToolTip => CanSwap ? PluginText.Get("SwapDirection", "Swap direction") : PluginText.Format("ConvertsToLatinOnly", "{0} converts to Latin only", SelectedLanguage.Name);
     public bool IsFromLatin => Direction == Direction.FromLatin;
     public bool HasSystems => Systems.Count > 1 && Direction == Direction.ToLatin;
     public string SystemDescription => HasSystems ? Systems[Math.Clamp(SystemIndex, 0, Systems.Count - 1)].Description : string.Empty;
-    public string FromScript => Direction == Direction.ToLatin ? Language.Script : "Latin";
-    public string ToScript => Direction == Direction.ToLatin ? "Latin" : Language.Script;
-    public string FromGlyph => Glyphs[FromScript];
-    public string ToGlyph => Glyphs[ToScript];
-    public string LanguageTitle => $"{Language.Name}";
+    private string FromScriptId => Direction == Direction.ToLatin ? Language.Script : "Latin";
+    private string ToScriptId => Direction == Direction.ToLatin ? "Latin" : Language.Script;
+    public string FromScript => PluginText.Get(FromScriptId);
+    public string ToScript => PluginText.Get(ToScriptId);
+    public string FromGlyph => Glyphs[FromScriptId];
+    public string ToGlyph => Glyphs[ToScriptId];
+    public string LanguageTitle => SelectedLanguage.Name;
 
     public string ExampleBefore => Direction == Direction.ToLatin
         ? Language.Sample
@@ -111,19 +113,19 @@ public sealed partial class MainViewModel : ObservableObject
     public string ExampleAfter => TextTransliterator.Convert(ExampleBefore, Language, Direction, SystemIndex, KeepWords);
 
     public bool HasSelectedLines => SelectedIndices.Count > 0;
-    public string SelectedLinesText => SelectedIndices.Count == 1 ? "Selected line (1)" : $"Selected lines ({SelectedIndices.Count:N0})";
+    public string SelectedLinesText => SelectedIndices.Count == 1 ? PluginText.Get("SelectedLine", "Selected line (1)") : PluginText.Format("SelectedLinesN0", "Selected lines ({0:N0})", SelectedIndices.Count);
     public bool AllLines { get => !SelectedLinesOnly; set => SelectedLinesOnly = !value; }
     public int ChangeCount => Changes.Count;
     public bool HasChanges => Changes.Count > 0;
     public bool IsClean => Changes.Count == 0 && !_isConfigure;
     public bool CanApply => SelectedCount > 0 || _isConfigure;
-    public string CleanText => $"No {FromScript} text found in {(SelectedLinesOnly && HasSelectedLines ? "the selected lines" : "the subtitle")}.";
+    public string CleanText => PluginText.Format("NoTextFoundIn", "No {0} text found in {1}.", FromScript, (SelectedLinesOnly && HasSelectedLines ? "the selected lines" : "the subtitle"));
 
     public string StatusText => _isConfigure
-        ? "Used for every file in Batch convert"
+        ? PluginText.Get("UsedForEveryFileInBatchConvert", "Used for every file in Batch convert")
         : Changes.Count == 0
-        ? $"{LinesInScope:N0} lines checked"
-        : $"{SelectedCount:N0} of {Changes.Count:N0} lines selected";
+        ? PluginText.Format("N0LinesChecked", "{0:N0} lines checked", LinesInScope)
+        : PluginText.Format("N0OfN0LinesSelected", "{0:N0} of {1:N0} lines selected", SelectedCount, Changes.Count);
 
     private int LinesInScope => SelectedLinesOnly && HasSelectedLines ? SelectedIndices.Count : _paragraphs.Count;
 
@@ -313,17 +315,17 @@ public sealed partial class MainViewModel : ObservableObject
     {
         if (Direction != _savedDirection)
         {
-            return new PluginResponse { Status = PluginStatus.Ok, Message = $"Transliterate: no {(_savedDirection == Direction.ToLatin ? "non-Latin" : "Latin")} text to convert." };
+            return new PluginResponse { Status = PluginStatus.Ok, Message = PluginText.Format("TransliterateNoTextToConvert", "Transliterate: no {0} text to convert.", (_savedDirection == Direction.ToLatin ? PluginText.Get("NonLatin", "non-Latin") : PluginText.Get("Latin", "Latin"))) };
         }
 
         if (Direction == Direction.FromLatin && _detected == null)
         {
-            return new PluginResponse { Status = PluginStatus.Ok, Message = $"Transliterate: no {Language.Name} Latin text detected." };
+            return new PluginResponse { Status = PluginStatus.Ok, Message = PluginText.Format("TransliterateNoLatinTextDetected", "Transliterate: no {0} Latin text detected.", SelectedLanguage.Name) };
         }
 
         if (Changes.Count == 0)
         {
-            return new PluginResponse { Status = PluginStatus.Ok, Message = "Transliterate: nothing to convert." };
+            return new PluginResponse { Status = PluginStatus.Ok, Message = PluginText.Get("TransliterateNothingToConvert", "Transliterate: nothing to convert.") };
         }
 
         var response = BuildResponse();
@@ -384,12 +386,12 @@ public sealed partial class MainViewModel : ObservableObject
             };
         }
 
-        var what = $"{Language.Name} {FromScript} → {ToScript}";
+        var what = $"{SelectedLanguage.Name} {FromScript} → {ToScript}";
         return new PluginResponse
         {
             Status = PluginStatus.Ok,
-            Message = selected.Count == 1 ? $"Transliterate: 1 line, {what}." : $"Transliterate: {selected.Count:N0} lines, {what}.",
-            UndoDescription = $"Transliterate ({what})",
+            Message = selected.Count == 1 ? PluginText.Format("TransliterateLine", "Transliterate: 1 line, {0}.", what) : PluginText.Format("TransliterateN0Lines", "Transliterate: {0:N0} lines, {1}.", selected.Count, what),
+            UndoDescription = PluginText.Format("TransliterateUndo", "Transliterate ({0})", what),
             Subtitle = subtitle,
             Settings = BuildSettings(),
             SettingsVersion = SettingsVersion,

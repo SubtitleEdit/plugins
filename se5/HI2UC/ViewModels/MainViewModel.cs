@@ -46,7 +46,7 @@ public sealed partial class MainViewModel : ObservableObject
         StyleOptions = Enum.GetValues<HiStyle>().Select(style =>
         {
             var strategy = CasingStrategies.Create(style);
-            return new StyleOption(style, strategy.Name, strategy.Example);
+            return new StyleOption(style, PluginText.Get(strategy.Name), strategy.Example);
         }).ToList();
         SelectedStyle = StyleOptions[0];
 
@@ -67,12 +67,12 @@ public sealed partial class MainViewModel : ObservableObject
         {
             if (_isConfigure)
             {
-                return "Settings for Batch convert";
+                return PluginText.Get("SettingsForBatchConvert", "Settings for Batch convert");
             }
 
-            var name = string.IsNullOrEmpty(_request.Subtitle.FileName) ? "Untitled" : Path.GetFileName(_request.Subtitle.FileName);
+            var name = string.IsNullOrEmpty(_request.Subtitle.FileName) ? PluginText.Get("Untitled", "Untitled") : Path.GetFileName(_request.Subtitle.FileName);
             var format = string.IsNullOrEmpty(_request.Subtitle.Format) ? string.Empty : $"  ·  {_request.Subtitle.Format}";
-            return $"{name}{format}  ·  {_paragraphs.Count:N0} lines";
+            return PluginText.Format("N0Lines", "{0}{1}  ·  {2:N0} lines", name, format, _paragraphs.Count);
         }
     }
 
@@ -81,7 +81,7 @@ public sealed partial class MainViewModel : ObservableObject
     public bool IsNotConfigure => !_isConfigure;
 
     public bool HasSelectedLines => SelectedIndices.Count > 0;
-    public string SelectedLinesText => SelectedIndices.Count == 1 ? "Selected line (1)" : $"Selected lines ({SelectedIndices.Count:N0})";
+    public string SelectedLinesText => SelectedIndices.Count == 1 ? PluginText.Get("SelectedLine", "Selected line (1)") : PluginText.Format("SelectedLinesN0", "Selected lines ({0:N0})", SelectedIndices.Count);
     public bool AllLines { get => !SelectedLinesOnly; set => SelectedLinesOnly = !value; }
     public int ChangeCount => Changes.Count;
     public bool HasChanges => Changes.Count > 0;
@@ -90,14 +90,14 @@ public sealed partial class MainViewModel : ObservableObject
     public string StyleExample => SelectedStyle.Example;
 
     public string CleanText => !Moods && !Narrator
-        ? "Turn on moods or narrators to change anything."
-        : $"All hearing-impaired text is already in {SelectedStyle.Name.ToLowerInvariant()}.";
+        ? PluginText.Get("TurnOnMoodsOrNarratorsToChange", "Turn on moods or narrators to change anything.")
+        : PluginText.Format("AllHearingImpairedTextIsAlreadyIn", "All hearing-impaired text is already in {0}.", SelectedStyle.Name.ToLowerInvariant());
 
     public string StatusText => _isConfigure
-        ? "Used for every file in Batch convert"
+        ? PluginText.Get("UsedForEveryFileInBatchConvert", "Used for every file in Batch convert")
         : Changes.Count == 0
-        ? $"{LinesInScope:N0} lines checked"
-        : $"{SelectedCount:N0} of {Changes.Count:N0} lines selected";
+        ? PluginText.Format("N0LinesChecked", "{0:N0} lines checked", LinesInScope)
+        : PluginText.Format("N0OfN0LinesSelected", "{0:N0} of {1:N0} lines selected", SelectedCount, Changes.Count);
 
     private int LinesInScope => SelectedLinesOnly && HasSelectedLines ? SelectedIndices.Count : _paragraphs.Count;
 
@@ -194,7 +194,7 @@ public sealed partial class MainViewModel : ObservableObject
     {
         if (Changes.Count == 0)
         {
-            return new PluginResponse { Status = PluginStatus.Ok, Message = "Hearing impaired to uppercase: nothing to change." };
+            return new PluginResponse { Status = PluginStatus.Ok, Message = PluginText.Get("HearingImpairedToUppercaseNothingToChange", "Hearing impaired to uppercase: nothing to change.") };
         }
 
         var response = BuildResponse();
@@ -259,9 +259,9 @@ public sealed partial class MainViewModel : ObservableObject
         {
             Status = PluginStatus.Ok,
             Message = selected.Count == 1
-                ? "Hearing impaired to uppercase: 1 line changed."
-                : $"Hearing impaired to uppercase: {selected.Count:N0} lines changed.",
-            UndoDescription = "Hearing impaired to uppercase",
+                ? PluginText.Get("HearingImpairedToUppercaseLineChanged", "Hearing impaired to uppercase: 1 line changed.")
+                : PluginText.Format("HearingImpairedToUppercaseN0LinesChanged", "Hearing impaired to uppercase: {0:N0} lines changed.", selected.Count),
+            UndoDescription = PluginText.Get("HearingImpairedToUppercase", "Hearing impaired to uppercase"),
             Subtitle = subtitle,
             Settings = BuildSettings(),
             SettingsVersion = SettingsVersion,

@@ -1,5 +1,5 @@
 using System.Text.RegularExpressions;
-using Projektanker.Icons.Avalonia.MaterialDesign;
+using Optris.Icons.Avalonia.MaterialDesign;
 using SubtitleEdit.Plugins.ArteCheck;
 using SubtitleEdit.Plugins.Shared;
 

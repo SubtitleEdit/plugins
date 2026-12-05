@@ -1,0 +1,17 @@
+{
+  "BritishToAmerican": "Inglês Britânico para Inglês Americano",
+  "Cancel": "Cancelar",
+  "Apply": "Aplicar",
+  "SelectAll": "Selecionar tudo",
+  "SelectNone": "Selecionar nenhum",
+  "NoBritishToAmericanConversionsFoundIn": "Nenhuma conversão de britânico para americano foi encontrada nas linhas selecionadas.",
+  "BatchConvertSettings": "Converter",
+  "BritishToAmericanHasNoSettingsClick": "Britânico para Americano não tem configurações. Clique em OK. A conversão em lote converte toda a ortografia britânica em cada arquivo para o inglês americano sem mostrar esta janela, o mesmo altera as verificações de visualização por padrão. Arquivos sem nada para converter são deixados como estão.",
+  "SettingsForBatchConvert": "Converter.",
+  "TheSelectedLineS": "a(s) linha(s) selecionada(s) {0}",
+  "AllLines": "Todas as linhas",
+  "ConvertBritishToAmericanEnglishSpellingsIn": "Converta a grafia do inglês britânico para o americano em {0}.",
+  "ConvertedLineSToAmericanEnglish": "Linha(s) {0} convertidas para inglês americano.",
+  "BritishToAmericanNothingToConvert": "Britânico para americano: nada para converter.",
+  "BritishToAmericanHasNoSettings": "Britânico para Americano não tem configurações."
+}

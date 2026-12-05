@@ -1,14 +1,15 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="using:SubtitleEdit.Plugins.Shared"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:i="https://github.com/projektanker/icons.avalonia"
+        xmlns:i="using:Optris.Icons.Avalonia"
         xmlns:vm="using:SubtitleEdit.Plugins.HIColorer.ViewModels"
         xmlns:controls="using:SubtitleEdit.Plugins.HIColorer.Controls"
         x:Class="SubtitleEdit.Plugins.HIColorer.Views.MainWindow"
         x:DataType="vm:MainViewModel"
         mc:Ignorable="d"
-        Title="Hearing impaired colorer"
+        Title="{loc:PluginString HearingImpairedColorer}"
         Width="1080" Height="780"
         MinWidth="820" MinHeight="560"
         WindowStartupLocation="CenterScreen">
@@ -177,7 +178,7 @@
                     <i:Icon Value="mdi-palette" FontSize="28" Foreground="White" />
                 </Border>
                 <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center" Spacing="2">
-                    <TextBlock Text="Hearing impaired colorer" FontSize="20" FontWeight="SemiBold" />
+                    <TextBlock Text="{loc:PluginString HearingImpairedColorer}" FontSize="20" FontWeight="SemiBold" />
                     <TextBlock Text="{Binding SubtitleInfo}" Classes="muted" />
                 </StackPanel>
                 <Border Grid.Column="2" Classes="chip" VerticalAlignment="Center"
@@ -185,7 +186,7 @@
                     <StackPanel Orientation="Horizontal" Spacing="6">
                         <i:Icon Value="mdi-auto-fix" Foreground="{StaticResource FixBrush}" FontSize="15" />
                         <TextBlock FontWeight="SemiBold" Foreground="{StaticResource FixBrush}">
-                            <Run Text="{Binding ChangeCount}" /><Run Text=" lines to change" />
+                            <Run Text="{Binding ChangeCount}" /><Run Text="{loc:PluginString LinesToChange}" />
                         </TextBlock>
                     </StackPanel>
                 </Border>
@@ -201,12 +202,12 @@
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
                     <Button Click="OnCancel" MinWidth="96">
-                        <TextBlock Text="Cancel" HorizontalAlignment="Center" />
+                        <TextBlock Text="{loc:PluginString Cancel}" HorizontalAlignment="Center" />
                     </Button>
                     <Button Click="OnOk" Classes="accent" MinWidth="110" IsDefault="True" IsEnabled="{Binding CanApply}">
                         <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
                             <i:Icon Value="mdi-check" FontSize="16" />
-                            <TextBlock Text="OK" />
+                            <TextBlock Text="{loc:PluginString OK}" />
                         </StackPanel>
                     </Button>
                 </StackPanel>
@@ -227,49 +228,49 @@
                                 <RadioButton GroupName="mode" IsChecked="{Binding IsColorMode}">
                                     <StackPanel Orientation="Horizontal" Spacing="6">
                                         <i:Icon Value="mdi-format-color-fill" FontSize="15" />
-                                        <TextBlock Text="Add colors" />
+                                        <TextBlock Text="{loc:PluginString AddColors}" />
                                     </StackPanel>
                                 </RadioButton>
                                 <RadioButton GroupName="mode" IsChecked="{Binding IsRemoveMode}">
                                     <StackPanel Orientation="Horizontal" Spacing="6">
                                         <i:Icon Value="mdi-format-color-marker-cancel" FontSize="15" />
-                                        <TextBlock Text="Remove colors" />
+                                        <TextBlock Text="{loc:PluginString RemoveColors}" />
                                     </StackPanel>
                                 </RadioButton>
                             </StackPanel>
                         </Border>
                         <StackPanel Orientation="Horizontal" Spacing="22" IsVisible="{Binding IsColorMode}">
                             <StackPanel Orientation="Horizontal" Spacing="8">
-                                <CheckBox IsChecked="{Binding Narrator}" Content="Narrators" ToolTip.Tip="Speaker labels before a colon - JOHN: Hi." />
+                                <CheckBox IsChecked="{Binding Narrator}" Content="{loc:PluginString Narrators}" ToolTip.Tip="{loc:PluginString SpeakerLabelsBeforeAColonJOHNHi}" />
                                 <ColorPicker Color="{Binding NarratorColor, Mode=TwoWay}" IsAlphaEnabled="False" IsAlphaVisible="False" IsEnabled="{Binding Narrator}" />
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Spacing="8">
-                                <CheckBox IsChecked="{Binding Moods}" Content="Moods" ToolTip.Tip="Text in ( ) or [ ] - (door slams)" />
+                                <CheckBox IsChecked="{Binding Moods}" Content="{loc:PluginString Moods}" ToolTip.Tip="{loc:PluginString TextInOrDoorSlams}" />
                                 <ColorPicker Color="{Binding MoodsColor, Mode=TwoWay}" IsAlphaEnabled="False" IsAlphaVisible="False" IsEnabled="{Binding Moods}" />
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Spacing="8">
-                                <CheckBox IsChecked="{Binding Music}" Content="Music" ToolTip.Tip="Lines that start with ♪ or ♫" />
+                                <CheckBox IsChecked="{Binding Music}" Content="{loc:PluginString Music}" ToolTip.Tip="{loc:PluginString LinesThatStartWithOr}" />
                                 <ColorPicker Color="{Binding MusicColor, Mode=TwoWay}" IsAlphaEnabled="False" IsAlphaVisible="False" IsEnabled="{Binding Music}" />
                             </StackPanel>
                         </StackPanel>
                         <TextBlock Classes="muted" FontSize="12" TextWrapping="Wrap" IsVisible="{Binding IsColorMode}"
-                                   Text="Old &lt;font&gt; tags are replaced on the lines that get colored. Other lines are left as they are." />
+                                   Text="{loc:PluginString OldFontTagsAreReplacedOnThe}" />
                         <TextBlock Classes="muted" FontSize="12" TextWrapping="Wrap" IsVisible="{Binding IsRemoveMode}"
-                                   Text="Removes every &lt;font&gt; tag, keeping the text. Italic, bold and other tags stay." />
+                                   Text="{loc:PluginString RemovesEveryFontTagKeepingTheText}" />
                     </StackPanel>
                     <Border Grid.Column="2" Classes="segmented" VerticalAlignment="Top" IsVisible="{Binding IsNotConfigure}"
-                            ToolTip.Tip="Show the tags, or the text with its colors">
+                            ToolTip.Tip="{loc:PluginString ShowTheTagsOrTheTextWith}">
                         <StackPanel Orientation="Horizontal" Spacing="2">
                             <RadioButton GroupName="display" IsChecked="{Binding ShowTags}">
                                 <StackPanel Orientation="Horizontal" Spacing="6">
                                     <i:Icon Value="mdi-code-tags" FontSize="15" />
-                                    <TextBlock Text="Tags" />
+                                    <TextBlock Text="{loc:PluginString Tags}" />
                                 </StackPanel>
                             </RadioButton>
                             <RadioButton GroupName="display" IsChecked="{Binding ShowRendered}">
                                 <StackPanel Orientation="Horizontal" Spacing="6">
                                     <i:Icon Value="mdi-eye-outline" FontSize="15" />
-                                    <TextBlock Text="Colors" />
+                                    <TextBlock Text="{loc:PluginString Colors}" />
                                 </StackPanel>
                             </RadioButton>
                         </StackPanel>
@@ -278,12 +279,12 @@
             </Border>
             <!-- Toolbar -->
             <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,Auto,*,Auto" Margin="0,0,0,12" IsVisible="{Binding IsNotConfigure}">
-                <Border Classes="segmented" ToolTip.Tip="Which lines to check">
+                <Border Classes="segmented" ToolTip.Tip="{loc:PluginString WhichLinesToCheck}">
                     <StackPanel Orientation="Horizontal" Spacing="2">
                         <RadioButton GroupName="scope" IsChecked="{Binding AllLines}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <i:Icon Value="mdi-text-box-multiple-outline" FontSize="15" />
-                                <TextBlock Text="All lines" />
+                                <TextBlock Text="{loc:PluginString AllLines}" />
                             </StackPanel>
                         </RadioButton>
                         <RadioButton GroupName="scope" IsChecked="{Binding SelectedLinesOnly}" IsEnabled="{Binding HasSelectedLines}">
@@ -295,22 +296,22 @@
                     </StackPanel>
                 </Border>
                 <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="2" IsVisible="{Binding HasChanges}">
-                    <Button Classes="icon" Command="{Binding SelectAllCommand}" ToolTip.Tip="Select every line">
+                    <Button Classes="icon" Command="{Binding SelectAllCommand}" ToolTip.Tip="{loc:PluginString SelectEveryLine}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <i:Icon Value="mdi-checkbox-multiple-marked-outline" FontSize="16" />
-                            <TextBlock Text="Select all" />
+                            <TextBlock Text="{loc:PluginString SelectAll}" />
                         </StackPanel>
                     </Button>
-                    <Button Classes="icon" Command="{Binding SelectNoneCommand}" ToolTip.Tip="Clear the selection">
+                    <Button Classes="icon" Command="{Binding SelectNoneCommand}" ToolTip.Tip="{loc:PluginString ClearTheSelection}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <i:Icon Value="mdi-checkbox-multiple-blank-outline" FontSize="16" />
-                            <TextBlock Text="None" />
+                            <TextBlock Text="{loc:PluginString None}" />
                         </StackPanel>
                     </Button>
-                    <Button Classes="icon" Command="{Binding InvertSelectionCommand}" ToolTip.Tip="Invert the selection">
+                    <Button Classes="icon" Command="{Binding InvertSelectionCommand}" ToolTip.Tip="{loc:PluginString InvertTheSelection}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <i:Icon Value="mdi-select-inverse" FontSize="16" />
-                            <TextBlock Text="Invert" />
+                            <TextBlock Text="{loc:PluginString Invert}" />
                         </StackPanel>
                     </Button>
                 </StackPanel>
@@ -322,9 +323,9 @@
                 <Border Width="88" Height="88" CornerRadius="44" Background="{StaticResource FixTint}" HorizontalAlignment="Center">
                     <i:Icon Value="mdi-cog-outline" FontSize="48" Foreground="{StaticResource FixBrush}" />
                 </Border>
-                <TextBlock Text="Batch convert settings" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                <TextBlock Text="{loc:PluginString BatchConvertSettings}" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" />
                 <TextBlock Classes="muted" TextWrapping="Wrap" TextAlignment="Center"
-                           Text="Pick the colors above and click OK. Batch convert then colors every line in each file without showing this window." />
+                           Text="{loc:PluginString PickTheColorsAboveAndClickOK}" />
             </StackPanel>
 
             <!-- Empty state -->
@@ -333,7 +334,7 @@
                 <Border Width="88" Height="88" CornerRadius="44" Background="{StaticResource FixTint}" HorizontalAlignment="Center">
                     <i:Icon Value="mdi-check-decagram-outline" FontSize="48" Foreground="{StaticResource FixBrush}" />
                 </Border>
-                <TextBlock Text="Nothing to change" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                <TextBlock Text="{loc:PluginString NothingToChange}" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" />
                 <TextBlock Text="{Binding CleanText}" Classes="muted" HorizontalAlignment="Center" />
             </StackPanel>
 
@@ -345,7 +346,7 @@
                             <Grid ColumnDefinitions="4,Auto,*">
                                 <Border Background="{StaticResource BrandGradient}" />
                                 <CheckBox Grid.Column="1" IsChecked="{Binding IsSelected}" VerticalAlignment="Top" Margin="12,10,0,0"
-                                          ToolTip.Tip="Change this line" />
+                                          ToolTip.Tip="{loc:PluginString ChangeThisLine}" />
                                 <StackPanel Grid.Column="2" Margin="6,12,14,12" Spacing="9">
                                     <StackPanel Orientation="Horizontal">
                                         <Border Classes="badge" VerticalAlignment="Center">

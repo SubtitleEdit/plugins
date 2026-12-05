@@ -1,0 +1,17 @@
+{
+  "BritishToAmerican": "انگلیسی انگلیسی به انگلیسی آمریکایی",
+  "Cancel": "انصراف",
+  "Apply": "اعمال",
+  "SelectAll": "انتخاب همه",
+  "SelectNone": "انتخاب هیچ‌کدام",
+  "NoBritishToAmericanConversionsFoundIn": "هیچ تبدیل انگلیسی به آمریکایی در خطوط انتخابی یافت نشد.",
+  "BatchConvertSettings": "تنظیمات تبدیل دسته‌ای",
+  "BritishToAmericanHasNoSettingsClick": "انگلیسی به آمریکایی تنظیماتی ندارد. روی OK کلیک کنید. تبدیل دسته‌ای سپس هر املای انگلیسی در هر فایل را بدون نمایش این پنجره به انگلیسی آمریکایی تبدیل می‌کند، همان طور پیش‌فرض بررسی‌های پیش‌نمایش را تغییر می‌دهد. فایل هایی که چیزی برای تبدیل ندارند به همان شکلی که هستند باقی می مانند.",
+  "SettingsForBatchConvert": "تنظیمات تبدیل دسته‌ای.",
+  "TheSelectedLineS": "خط(های) {0} انتخاب شده",
+  "AllLines": "همه خطوط",
+  "ConvertBritishToAmericanEnglishSpellingsIn": "تبدیل املای انگلیسی انگلیسی به آمریکایی در {0}.",
+  "ConvertedLineSToAmericanEnglish": "{0} خط(های) به انگلیسی آمریکایی تبدیل شد.",
+  "BritishToAmericanNothingToConvert": "انگلیسی به آمریکایی: چیزی برای تبدیل نیست.",
+  "BritishToAmericanHasNoSettings": "انگلیسی به آمریکایی تنظیماتی ندارد."
+}

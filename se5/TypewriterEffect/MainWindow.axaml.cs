@@ -1,3 +1,4 @@
+using SubtitleEdit.Plugins.Shared;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
@@ -30,8 +31,8 @@ public partial class MainWindow : Window
         {
             var selectedCount = request.SelectedIndices.Count;
             _infoLabel.Text = selectedCount > 0
-                ? $"Each of the {selectedCount} selected line(s) will be split into several short lines that progressively reveal the text."
-                : "Every line will be split into several short lines that progressively reveal the text.";
+                ? PluginText.Format("EachOfTheSelectedLineSWill", "Each of the {0} selected line(s) will be split into several short lines that progressively reveal the text.", selectedCount)
+                : PluginText.Get("EveryLineWillBeSplitIntoSeveral", "Every line will be split into several short lines that progressively reveal the text.");
         }
 
         _endDelayInput.Value = (decimal)TypewriterResponses.LoadEndDelaySetting(request.Settings, TypewriterResponses.DefaultEndDelay);

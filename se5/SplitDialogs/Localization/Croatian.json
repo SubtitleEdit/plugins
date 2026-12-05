@@ -1,0 +1,22 @@
+{
+  "SplitDialogs": "Dijalog podnaslova po govorniku",
+  "Cancel": "Otkaži",
+  "Apply": "Primijeni",
+  "OnlySplitWhereTheLineBeforeThe": "Razdvojite samo tamo gdje linija prije crtice završava rečenicu",
+  "GapBetweenLinesMs": "Razmak između redaka (ms)",
+  "SelectAll": "Označi sve",
+  "SelectNone": "Poništi odabir",
+  "BatchConvertSettings": "Postavke serijskog pretvaranja",
+  "SetTheOptionsAboveAndClickOK": "Postavite gornje opcije i kliknite OK. Skupna pretvorba zatim dijeli svaki dijaloški redak u svakoj datoteci bez prikazivanja ovog prozora - isto kao da ovdje kliknete Primijeni sa svim označenim redcima.",
+  "Before": "Prije",
+  "After": "Poslije",
+  "SplitDialogsNoDialogLinesFound": "Podijeli dijaloške okvire: nije pronađen nijedan dijaloški redak.",
+  "SplitDialogLineSIntoLines": "Podijeli {0} dijaloške retke u {1} retke.",
+  "TheSelectedLineS": "odabrane linije {0}",
+  "AllLines": "Sve linije",
+  "DialogLinesFoundInEachCheckedLine": "Dijaloški redovi pronađeni u {0}. Svaki označeni redak postaje jedan titl po govorniku, bez crtice, a njegovo se vrijeme dijeli prema duljini teksta.",
+  "SettingsForBatchConvert": "Postavke serijskog pretvaranja.",
+  "UsedForEveryFileInBatchConvert": "Koristi se za svaku datoteku u skupnoj pretvorbi",
+  "NoDialogLinesFoundIn": "Nijedan dijaloški redak nije pronađen u {0}.",
+  "OfDialogLineSSelectedSubtitleLine": "{0} od {1} dijaloških redaka odabranih - {2} redaka(ova) titlova bit će dodani."
+}

@@ -1,0 +1,22 @@
+{
+  "SplitDialogs": "按说话人拆分对白字幕",
+  "Cancel": "取消",
+  "Apply": "应用",
+  "OnlySplitWhereTheLineBeforeThe": "仅在破折号之前的行结束句子的位置进行分割",
+  "GapBetweenLinesMs": "线间间隙（毫秒）",
+  "SelectAll": "全选...",
+  "SelectNone": "全部不选",
+  "BatchConvertSettings": "设置",
+  "SetTheOptionsAboveAndClickOK": "设置上面的选项并单击“确定”。然后，批量转换会拆分每个文件中的每个对话行，而不显示此窗口 - 与单击“应用此处”并选中所有行相同。",
+  "Before": "之前",
+  "After": "之后",
+  "SplitDialogsNoDialogLinesFound": "拆分对话框：未找到对话行。",
+  "SplitDialogLineSIntoLines": "将 {0} 对话行拆分为 {1} 行。",
+  "TheSelectedLineS": "{0} 选定的行",
+  "AllLines": "所有行",
+  "DialogLinesFoundInEachCheckedLine": "在{0}中找到对话台词。每条选中的行都成为每个发言者的一个字幕，没有破折号，并且其时间按文本长度分配。",
+  "SettingsForBatchConvert": "设置。",
+  "UsedForEveryFileInBatchConvert": "用于批量转换中的每个文件",
+  "NoDialogLinesFoundIn": "{0} 中未找到对话台词。",
+  "OfDialogLineSSelectedSubtitleLine": "选定{1}对话行中的{0} - 将添加{2}字幕行。"
+}

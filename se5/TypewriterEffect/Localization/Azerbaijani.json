@@ -1,0 +1,14 @@
+{
+  "TypewriterEffect": "Yazı maşını",
+  "Cancel": "Ləğv et",
+  "OK": "Oldu",
+  "BatchConvertSettings": "Toplu çevirmə parametrləri",
+  "SetTheEndDelayAndClickOK": "Bitmə gecikməsini təyin edin və OK düyməsini basın. Toplu çevirmə daha sonra bu pəncərəni göstərmədən hər faylın hər sətrinə yazı makinası effektini tətbiq edir.",
+  "EndDelaySeconds": "Bitmə gecikməsi (saniyə)",
+  "AfterTheLastCharacterAppearsTheFull": "Son simvol göründükdən sonra tam xətt orijinal bitmə vaxtından çox əvvəl ekranda qalır.",
+  "EachOfTheSelectedLineSWill": "Seçilmiş {0} sətir(lər)inin hər biri mətni tədricən aşkar edən bir neçə qısa sətirə bölünəcək.",
+  "EveryLineWillBeSplitIntoSeveral": "Hər sətir mətni tədricən aşkar edən bir neçə qısa sətirə bölünəcək.",
+  "NoLinesChanged": "Heç bir xətt dəyişdirilməyib.",
+  "TypewriterAppliedToLineS": "Yazı makinası {0} sətirlərinə tətbiq edildi.",
+  "TypewriterEffectNoLinesChanged": "Yazı makinası effekti: sətir dəyişdirilməyib."
+}

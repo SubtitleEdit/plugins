@@ -1,0 +1,22 @@
+{
+  "SplitDialogs": "Split dialogs",
+  "Cancel": "Cancel",
+  "Apply": "Apply",
+  "OnlySplitWhereTheLineBeforeThe": "Only split where the line before the dash ends a sentence",
+  "GapBetweenLinesMs": "Gap between lines (ms)",
+  "SelectAll": "Select all",
+  "SelectNone": "Select none",
+  "BatchConvertSettings": "Batch convert settings",
+  "SetTheOptionsAboveAndClickOK": "Set the options above and click OK. Batch convert then splits every dialog line in each file without showing this window - the same as clicking Apply here with all lines checked.",
+  "Before": "Before",
+  "After": "After",
+  "SplitDialogsNoDialogLinesFound": "Split dialogs: no dialog lines found.",
+  "SplitDialogLineSIntoLines": "Split {0} dialog line(s) into {1} lines.",
+  "TheSelectedLineS": "the {0} selected line(s)",
+  "AllLines": "all lines",
+  "DialogLinesFoundInEachCheckedLine": "Dialog lines found in {0}. Each checked line becomes one subtitle per speaker, without the dash, and its time is shared out by text length.",
+  "SettingsForBatchConvert": "Settings for Batch convert.",
+  "UsedForEveryFileInBatchConvert": "Used for every file in Batch convert",
+  "NoDialogLinesFoundIn": "No dialog lines found in {0}.",
+  "OfDialogLineSSelectedSubtitleLine": "{0} of {1} dialog line(s) selected - {2} subtitle line(s) will be added."
+}

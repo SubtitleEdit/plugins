@@ -10,4 +10,8 @@
     <InvariantGlobalization>true</InvariantGlobalization>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Compile Include="../Plugin-Shared/PluginText.cs" Link="PluginText.cs" />
+  </ItemGroup>
+
 </Project>

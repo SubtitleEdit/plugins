@@ -1,13 +1,14 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="using:SubtitleEdit.Plugins.Shared"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:i="https://github.com/projektanker/icons.avalonia"
+        xmlns:i="using:Optris.Icons.Avalonia"
         xmlns:local="using:SubtitleEdit.Plugins.AssaTagCheck"
         x:Class="SubtitleEdit.Plugins.AssaTagCheck.MainWindow"
         x:DataType="local:MainViewModel"
         mc:Ignorable="d"
-        Title="ASSA tag check"
+        Title="{loc:PluginString ASSATagCheck}"
         Width="1280" Height="840"
         MinWidth="960" MinHeight="600"
         WindowStartupLocation="CenterScreen">
@@ -158,7 +159,7 @@
                 </Border>
                 <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center" Spacing="2">
                     <StackPanel Orientation="Horizontal" Spacing="10">
-                        <TextBlock Text="ASSA tag check" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        <TextBlock Text="{loc:PluginString ASSATagCheck}" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center" />
                         <Border Classes="badge" Background="{StaticResource AccentTint}" VerticalAlignment="Center">
                             <TextBlock Text="{}{\an8\pos(…)}" Classes="code" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}" />
                         </Border>
@@ -167,32 +168,32 @@
                 </StackPanel>
                 <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center" IsVisible="{Binding IsNotConfigure}">
                     <Border Classes="stat" Classes.empty="{Binding !HasErrors}" Background="{StaticResource ErrorTint}" BorderBrush="{StaticResource ErrorTint}"
-                            ToolTip.Tip="Lines with broken tags">
+                            ToolTip.Tip="{loc:PluginString LinesWithBrokenTags}">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <i:Icon Value="mdi-close-octagon" Foreground="{StaticResource ErrorBrush}" FontSize="18" />
                             <StackPanel Spacing="0">
                                 <TextBlock Text="{Binding ErrorCount}" FontSize="16" FontWeight="Bold" Foreground="{StaticResource ErrorBrush}" />
-                                <TextBlock Text="errors" FontSize="10" Classes="muted" />
+                                <TextBlock Text="{loc:PluginString Errors}" FontSize="10" Classes="muted" />
                             </StackPanel>
                         </StackPanel>
                     </Border>
                     <Border Classes="stat" Classes.empty="{Binding !HasWarnings}" Background="{StaticResource WarningTint}" BorderBrush="{StaticResource WarningTint}"
-                            ToolTip.Tip="Lines with conflicting tags or missing styles">
+                            ToolTip.Tip="{loc:PluginString LinesWithConflictingTagsOrMissingStyles}">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <i:Icon Value="mdi-alert" Foreground="{StaticResource WarningBrush}" FontSize="18" />
                             <StackPanel Spacing="0">
                                 <TextBlock Text="{Binding WarningCount}" FontSize="16" FontWeight="Bold" Foreground="{StaticResource WarningBrush}" />
-                                <TextBlock Text="warnings" FontSize="10" Classes="muted" />
+                                <TextBlock Text="{loc:PluginString Warnings}" FontSize="10" Classes="muted" />
                             </StackPanel>
                         </StackPanel>
                     </Border>
                     <Border Classes="stat" Classes.empty="{Binding !HasTidy}" Background="{StaticResource TidyTint}" BorderBrush="{StaticResource TidyTint}"
-                            ToolTip.Tip="Lines with tags that do nothing">
+                            ToolTip.Tip="{loc:PluginString LinesWithTagsThatDoNothing}">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <i:Icon Value="mdi-broom" Foreground="{StaticResource TidyBrush}" FontSize="18" />
                             <StackPanel Spacing="0">
                                 <TextBlock Text="{Binding TidyCount}" FontSize="16" FontWeight="Bold" Foreground="{StaticResource TidyBrush}" />
-                                <TextBlock Text="to tidy" FontSize="10" Classes="muted" />
+                                <TextBlock Text="{loc:PluginString ToTidy}" FontSize="10" Classes="muted" />
                             </StackPanel>
                         </StackPanel>
                     </Border>
@@ -209,13 +210,13 @@
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
                     <Button Click="OnCancel" MinWidth="96">
-                        <TextBlock Text="Cancel" HorizontalAlignment="Center" />
+                        <TextBlock Text="{loc:PluginString Cancel}" HorizontalAlignment="Center" />
                     </Button>
                     <Button Click="OnOk" Classes="accent" MinWidth="130" IsDefault="True" IsEnabled="{Binding CanApply}">
                         <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
                             <i:Icon Value="mdi-auto-fix" FontSize="16" />
-                            <TextBlock Text="Fix selected" IsVisible="{Binding IsNotConfigure}" />
-                            <TextBlock Text="OK" IsVisible="{Binding IsConfigure}" />
+                            <TextBlock Text="{loc:PluginString FixSelected}" IsVisible="{Binding IsNotConfigure}" />
+                            <TextBlock Text="{loc:PluginString OK}" IsVisible="{Binding IsConfigure}" />
                         </StackPanel>
                     </Button>
                 </StackPanel>
@@ -230,14 +231,14 @@
                     <Grid ColumnDefinitions="*,Auto" Margin="6,0,0,0">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <i:Icon Value="mdi-format-list-checks" FontSize="16" Opacity="0.7" />
-                            <TextBlock Text="RULES" Classes="section" Opacity="0.7" />
+                            <TextBlock Text="{loc:PluginString RULES}" Classes="section" Opacity="0.7" />
                             <Border Classes="badge" VerticalAlignment="Center">
-                                <TextBlock FontSize="11"><Run Text="{Binding EnabledRuleCount}" /><Run Text=" on" /></TextBlock>
+                                <TextBlock FontSize="11"><Run Text="{Binding EnabledRuleCount}" /><Run Text="{loc:PluginString On}" /></TextBlock>
                             </Border>
                         </StackPanel>
                         <StackPanel Grid.Column="1" Orientation="Horizontal">
-                            <Button Classes="link" Command="{Binding EnableAllCommand}" Content="All" ToolTip.Tip="Turn on every rule" />
-                            <Button Classes="link" Command="{Binding ErrorsOnlyCommand}" Content="Errors only" ToolTip.Tip="Only check for broken tags" />
+                            <Button Classes="link" Command="{Binding EnableAllCommand}" Content="{loc:PluginString All}" ToolTip.Tip="{loc:PluginString TurnOnEveryRule}" />
+                            <Button Classes="link" Command="{Binding ErrorsOnlyCommand}" Content="{loc:PluginString ErrorsOnly}" ToolTip.Tip="{loc:PluginString OnlyCheckForBrokenTags}" />
                         </StackPanel>
                     </Grid>
 
@@ -261,7 +262,7 @@
                                             </Border>
                                         </StackPanel>
                                         <CheckBox Grid.Column="2" IsChecked="{Binding AllEnabled}" MinWidth="0" Padding="0"
-                                                  ToolTip.Tip="Turn every rule in this group on or off" />
+                                                  ToolTip.Tip="{loc:PluginString TurnEveryRuleInThisGroupOn}" />
                                     </Grid>
                                     <ItemsControl ItemsSource="{Binding Rules}">
                                         <ItemsControl.ItemsPanel>
@@ -283,7 +284,7 @@
                                                             </StackPanel>
                                                             <TextBlock Text="{Binding Description}" TextWrapping="Wrap" />
                                                             <StackPanel Spacing="5">
-                                                                <TextBlock Text="EXAMPLE" Classes="section" FontSize="10" Opacity="0.7" />
+                                                                <TextBlock Text="{loc:PluginString EXAMPLE}" Classes="section" FontSize="10" Opacity="0.7" />
                                                                 <Border Classes="textbox" Background="{StaticResource RemovedTint}" BorderBrush="{StaticResource RemovedBorder}">
                                                                     <local:TagTextBlock Segments="{Binding ExampleBefore}" FontSize="13" TextWrapping="Wrap" />
                                                                 </Border>
@@ -308,7 +309,7 @@
                                                                    TextWrapping="Wrap" />
                                                         <Border Grid.Column="2" Classes="chip count" Padding="7,1" Margin="0,0,6,0" VerticalAlignment="Center"
                                                                 Background="{Binding Tint}" IsVisible="{Binding HasCount}"
-                                                                ToolTip.Tip="Show only these lines">
+                                                                ToolTip.Tip="{loc:PluginString ShowOnlyTheseLines}">
                                                             <TextBlock Text="{Binding Count}" FontSize="11" FontWeight="SemiBold" Foreground="{Binding Brush}" />
                                                         </Border>
                                                         <ToggleSwitch Grid.Column="3" IsChecked="{Binding IsEnabled}" OnContent="" OffContent=""
@@ -326,9 +327,9 @@
                     <StackPanel Spacing="8" Margin="6,0,0,0" IsVisible="{Binding IsNotConfigure}">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <i:Icon Value="mdi-target" FontSize="16" Opacity="0.7" />
-                            <TextBlock Text="CHECK" Classes="section" Opacity="0.7" />
+                            <TextBlock Text="{loc:PluginString CHECK}" Classes="section" Opacity="0.7" />
                         </StackPanel>
-                        <RadioButton GroupName="scope" IsChecked="{Binding AllLines}" Content="All lines" />
+                        <RadioButton GroupName="scope" IsChecked="{Binding AllLines}" Content="{loc:PluginString AllLines}" />
                         <RadioButton GroupName="scope" IsChecked="{Binding SelectedLinesOnly}" Content="{Binding SelectedLinesText}"
                                      IsEnabled="{Binding HasSelectedLines}" />
                     </StackPanel>
@@ -371,28 +372,28 @@
             </ItemsControl>
 
             <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="0,0,0,12" IsVisible="{Binding HasLines}">
-                <TextBox Text="{Binding SearchText}" Watermark="Search text, tag or line number" Width="320" HorizontalAlignment="Left">
+                <TextBox Text="{Binding SearchText}" PlaceholderText="{loc:PluginString SearchTextTagOrLineNumber}" Width="320" HorizontalAlignment="Left">
                     <TextBox.InnerLeftContent>
                         <i:Icon Value="mdi-magnify" FontSize="16" Opacity="0.55" Margin="10,0,0,0" />
                     </TextBox.InnerLeftContent>
                 </TextBox>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="2">
-                    <Button Classes="icon" Command="{Binding SelectAllCommand}" ToolTip.Tip="Select every visible fixable line">
+                    <Button Classes="icon" Command="{Binding SelectAllCommand}" ToolTip.Tip="{loc:PluginString SelectEveryVisibleFixableLine}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <i:Icon Value="mdi-checkbox-multiple-marked-outline" FontSize="16" />
-                            <TextBlock Text="Select all" />
+                            <TextBlock Text="{loc:PluginString SelectAll}" />
                         </StackPanel>
                     </Button>
-                    <Button Classes="icon" Command="{Binding SelectNoneCommand}" ToolTip.Tip="Clear the selection of the visible lines">
+                    <Button Classes="icon" Command="{Binding SelectNoneCommand}" ToolTip.Tip="{loc:PluginString ClearTheSelectionOfTheVisibleLines}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <i:Icon Value="mdi-checkbox-multiple-blank-outline" FontSize="16" />
-                            <TextBlock Text="None" />
+                            <TextBlock Text="{loc:PluginString None}" />
                         </StackPanel>
                     </Button>
-                    <Button Classes="icon" Command="{Binding InvertSelectionCommand}" ToolTip.Tip="Invert the selection of the visible lines">
+                    <Button Classes="icon" Command="{Binding InvertSelectionCommand}" ToolTip.Tip="{loc:PluginString InvertTheSelectionOfTheVisibleLines}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <i:Icon Value="mdi-select-inverse" FontSize="16" />
-                            <TextBlock Text="Invert" />
+                            <TextBlock Text="{loc:PluginString Invert}" />
                         </StackPanel>
                     </Button>
                 </StackPanel>
@@ -424,9 +425,9 @@
                 <Border Width="92" Height="92" CornerRadius="46" Background="{StaticResource AccentTint}" HorizontalAlignment="Center">
                     <i:Icon Value="mdi-cog-outline" FontSize="50" Foreground="{StaticResource AccentBrush}" />
                 </Border>
-                <TextBlock Text="Batch convert settings" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                <TextBlock Text="{loc:PluginString BatchConvertSettings}" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" />
                 <TextBlock Classes="muted" TextWrapping="Wrap" TextAlignment="Center"
-                           Text="Turn rules on or off in the sidebar and click OK. Batch convert then fixes every fixable line in each file without showing this window. Problems that need a manual edit are only counted." />
+                           Text="{loc:PluginString TurnRulesOnOrOffInThe}" />
             </StackPanel>
 
             <!-- Empty states -->
@@ -439,7 +440,7 @@
             </StackPanel>
             <StackPanel DockPanel.Dock="Top" IsVisible="{Binding IsFilteredEmpty}" HorizontalAlignment="Center" Margin="0,100,0,0" Spacing="10">
                 <i:Icon Value="mdi-magnify-close" FontSize="44" Opacity="0.4" HorizontalAlignment="Center" />
-                <TextBlock Text="No lines match the search" Classes="muted" HorizontalAlignment="Center" />
+                <TextBlock Text="{loc:PluginString NoLinesMatchTheSearch}" Classes="muted" HorizontalAlignment="Center" />
             </StackPanel>
 
             <ListBox Classes="lines" ItemsSource="{Binding VisibleLines}" IsVisible="{Binding HasVisibleLines}" Padding="0,0,8,6">
@@ -449,7 +450,7 @@
                             <Grid ColumnDefinitions="4,Auto,*">
                                 <Border Background="{Binding AccentBrush}" />
                                 <CheckBox Grid.Column="1" IsChecked="{Binding IsSelected}" IsEnabled="{Binding IsFixable}"
-                                          VerticalAlignment="Top" Margin="12,10,0,0" ToolTip.Tip="Fix this line" />
+                                          VerticalAlignment="Top" Margin="12,10,0,0" ToolTip.Tip="{loc:PluginString FixThisLine}" />
                                 <StackPanel Grid.Column="2" Margin="6,12,14,12" Spacing="10">
                                     <StackPanel Orientation="Horizontal" Spacing="10">
                                         <Border Classes="badge" VerticalAlignment="Center">
@@ -474,7 +475,7 @@
                                         <Border Classes="badge" VerticalAlignment="Center" IsVisible="{Binding IsManualOnly}">
                                             <StackPanel Orientation="Horizontal" Spacing="5">
                                                 <i:Icon Value="mdi-hand-back-right-outline" FontSize="12" />
-                                                <TextBlock FontSize="11" Text="Fix by hand" />
+                                                <TextBlock FontSize="11" Text="{loc:PluginString FixByHand}" />
                                             </StackPanel>
                                         </Border>
                                     </StackPanel>

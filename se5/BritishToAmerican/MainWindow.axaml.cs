@@ -38,7 +38,7 @@ public partial class MainWindow : Window
         {
             // Opened from Batch convert's Configure button: no subtitle, and nothing to configure.
             _blocks = new List<SrtBlock>();
-            _subtitleLabel.Text = "Settings for Batch convert.";
+            _subtitleLabel.Text = PluginText.Get("SettingsForBatchConvert", "Settings for Batch convert.");
             _selectButtons.IsVisible = false;
             _changesBorder.IsVisible = false;
             _configurePanel.IsVisible = true;
@@ -54,9 +54,9 @@ public partial class MainWindow : Window
         _changesList.ItemsSource = _proposals;
 
         var scope = request.SelectedIndices.Count > 0
-            ? $"the {request.SelectedIndices.Count} selected line(s)"
-            : "all lines";
-        _subtitleLabel.Text = $"Convert British to American English spellings in {scope}.";
+            ? PluginText.Format("TheSelectedLineS", "the {0} selected line(s)", request.SelectedIndices.Count)
+            : PluginText.Get("AllLines", "all lines");
+        _subtitleLabel.Text = PluginText.Format("ConvertBritishToAmericanEnglishSpellingsIn", "Convert British to American English spellings in {0}.", scope);
 
         if (_proposals.Count == 0)
         {

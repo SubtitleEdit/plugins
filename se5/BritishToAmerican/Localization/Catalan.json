@@ -1,0 +1,17 @@
+{
+  "BritishToAmerican": "Anglès britànic a anglès americà",
+  "Cancel": "Cancel·la",
+  "Apply": "Aplica",
+  "SelectAll": "Selecciona-ho tot",
+  "SelectNone": "No seleccionis res",
+  "NoBritishToAmericanConversionsFoundIn": "No s'han trobat conversions del britànic a nord-americà a les línies seleccionades.",
+  "BatchConvertSettings": "Configuració de la conversió per lots",
+  "BritishToAmericanHasNoSettingsClick": "Britànic a americà no té cap configuració. Feu clic a D'acord. A continuació, Batch Convert converteix cada grafia britànica de cada fitxer a l'anglès americà sense mostrar aquesta finestra, el mateix canvia les comprovacions de la vista prèvia per defecte. Els fitxers sense res per convertir es deixen tal com estan.",
+  "SettingsForBatchConvert": "Configuració de la conversió per lots.",
+  "TheSelectedLineS": "les línies seleccionades {0}",
+  "AllLines": "Totes les línies",
+  "ConvertBritishToAmericanEnglishSpellingsIn": "Converteix l'ortografia britànica a l'anglès americà a {0}.",
+  "ConvertedLineSToAmericanEnglish": "S'han convertit les línies {0} a l'anglès americà.",
+  "BritishToAmericanNothingToConvert": "Britànic a americà: res a convertir.",
+  "BritishToAmericanHasNoSettings": "Britànic a americà no té cap configuració."
+}

@@ -1,0 +1,17 @@
+{
+  "BritishToAmerican": "Brytyjski angielski na amerykański angielski",
+  "Cancel": "Anuluj",
+  "Apply": "Zastosuj",
+  "SelectAll": "Zaznacz wszystko",
+  "SelectNone": "Odznacz wszystko",
+  "NoBritishToAmericanConversionsFoundIn": "W wybranych wierszach nie znaleziono konwersji z brytyjskiego na amerykański.",
+  "BatchConvertSettings": "Ustawienia konwersji wsadowej",
+  "BritishToAmericanHasNoSettingsClick": "Połączenie brytyjskie z amerykańskim nie ma żadnych ustawień. Kliknij OK. Konwersja wsadowa następnie konwertuje każdą pisownię brytyjską w każdym pliku na amerykański angielski bez pokazywania tego okna, to samo zmienia domyślnie sprawdzanie podglądu. Pliki, które nie wymagają konwersji, pozostają takie, jakie są.",
+  "SettingsForBatchConvert": "Ustawienia konwersji wsadowej.",
+  "TheSelectedLineS": "wybrane linie {0}",
+  "AllLines": "Wszystkie linie",
+  "ConvertBritishToAmericanEnglishSpellingsIn": "Konwertuj pisownię brytyjską na amerykańską w {0}.",
+  "ConvertedLineSToAmericanEnglish": "Konwertowano wiersze {0} na amerykański angielski.",
+  "BritishToAmericanNothingToConvert": "Brytyjski na amerykański: nic do konwersji.",
+  "BritishToAmericanHasNoSettings": "Połączenie brytyjskie z amerykańskim nie ma żadnych ustawień."
+}

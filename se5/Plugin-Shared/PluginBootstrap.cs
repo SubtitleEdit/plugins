@@ -52,6 +52,8 @@ public static class PluginBootstrap
             return 1;
         }
 
+        PluginText.Initialize(typeof(TApp).Assembly, request.UiLanguage);
+
         if (request.RequestType == PluginRequestType.Batch)
         {
             PluginResponse batchResponse;

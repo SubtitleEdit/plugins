@@ -1,0 +1,17 @@
+{
+  "BritishToAmerican": "britanski engleski na američki engleski",
+  "Cancel": "Otkaži",
+  "Apply": "Primijeni",
+  "SelectAll": "Označi sve",
+  "SelectNone": "Poništi odabir",
+  "NoBritishToAmericanConversionsFoundIn": "U odabranim recima nisu pronađene pretvorbe britanskog u američki.",
+  "BatchConvertSettings": "Postavke serijskog pretvaranja",
+  "BritishToAmericanHasNoSettingsClick": "British to American nema postavki. Pritisnite OK. Skupno pretvaranje zatim pretvara svaki britanski pravopis u svakoj datoteci u američki engleski bez prikazivanja ovog prozora, isto mijenja provjere pregleda prema zadanim postavkama. Datoteke koje se nemaju što pretvoriti ostaju takve kakve jesu.",
+  "SettingsForBatchConvert": "Postavke serijskog pretvaranja.",
+  "TheSelectedLineS": "odabrane linije {0}",
+  "AllLines": "Sve linije",
+  "ConvertBritishToAmericanEnglishSpellingsIn": "Pretvorite pravopise britanskog u američki engleski u {0}.",
+  "ConvertedLineSToAmericanEnglish": "Pretvoreno {0} retke u američki engleski.",
+  "BritishToAmericanNothingToConvert": "Britansko u američko: ništa za pretvorbu.",
+  "BritishToAmericanHasNoSettings": "British to American nema postavki."
+}

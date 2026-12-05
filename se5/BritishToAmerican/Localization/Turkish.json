@@ -1,0 +1,17 @@
+{
+  "BritishToAmerican": "İngiliz İngilizcesinden Amerikan İngilizcesine",
+  "Cancel": "İptal",
+  "Apply": "Uygula",
+  "SelectAll": "Tümünü seç",
+  "SelectNone": "Hiçbirini seçme",
+  "NoBritishToAmericanConversionsFoundIn": "Seçilen satırlarda Britanya'dan Amerika'ya dönüşüm bulunamadı.",
+  "BatchConvertSettings": "Toplu dönüştürme ayarları",
+  "BritishToAmericanHasNoSettingsClick": "İngiliz'den Amerika'ya hiçbir ayar yoktur. Tamam'ı tıklayın. Toplu dönüştürme daha sonra her dosyadaki her İngiliz yazımını bu pencereyi göstermeden Amerikan İngilizcesine dönüştürür; aynı şey varsayılan olarak önizleme kontrollerini de değiştirir. Dönüştürülecek hiçbir şeyi olmayan dosyalar oldukları gibi bırakılır.",
+  "SettingsForBatchConvert": "Toplu dönüştürme ayarları.",
+  "TheSelectedLineS": "{0} seçili satır(lar)",
+  "AllLines": "Tüm satırlar",
+  "ConvertBritishToAmericanEnglishSpellingsIn": "{0}'de İngiliz yazımını Amerikan İngilizcesine dönüştürün.",
+  "ConvertedLineSToAmericanEnglish": "{0} satır(lar)ı Amerikan İngilizcesine dönüştürüldü.",
+  "BritishToAmericanNothingToConvert": "İngiliz'den Amerikalıya: Dönüştürülecek bir şey yok.",
+  "BritishToAmericanHasNoSettings": "İngiliz'den Amerika'ya hiçbir ayar yoktur."
+}

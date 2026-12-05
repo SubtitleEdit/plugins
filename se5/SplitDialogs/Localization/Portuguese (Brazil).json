@@ -1,0 +1,22 @@
+{
+  "SplitDialogs": "Dividir o diálogo das legendas por falante",
+  "Cancel": "Cancelar",
+  "Apply": "Aplicar",
+  "OnlySplitWhereTheLineBeforeThe": "Divida apenas onde a linha antes do travessão termina uma frase",
+  "GapBetweenLinesMs": "Espaço entre linhas (ms)",
+  "SelectAll": "Selecionar tudo",
+  "SelectNone": "Selecionar nenhum",
+  "BatchConvertSettings": "Converter",
+  "SetTheOptionsAboveAndClickOK": "Defina as opções acima e clique em OK. A conversão em lote divide cada linha de diálogo em cada arquivo sem mostrar esta janela - o mesmo que clicar em Aplicar aqui com todas as linhas marcadas.",
+  "Before": "Antes",
+  "After": "Depois",
+  "SplitDialogsNoDialogLinesFound": "Diálogos divididos: nenhuma linha de diálogo encontrada.",
+  "SplitDialogLineSIntoLines": "Divida a(s) linha(s) de diálogo {0} em linhas {1}.",
+  "TheSelectedLineS": "a(s) linha(s) selecionada(s) {0}",
+  "AllLines": "Todas as linhas",
+  "DialogLinesFoundInEachCheckedLine": "Linhas de diálogo encontradas em {0}. Cada linha marcada torna-se uma legenda por locutor, sem o travessão, e seu tempo é dividido pela extensão do texto.",
+  "SettingsForBatchConvert": "Converter.",
+  "UsedForEveryFileInBatchConvert": "Usado para todos os arquivos na conversão em lote",
+  "NoDialogLinesFoundIn": "Nenhuma linha de diálogo encontrada em {0}.",
+  "OfDialogLineSSelectedSubtitleLine": "{0} da(s) linha(s) de diálogo {1} selecionada(s) - {2} linha(s) de legenda serão adicionadas."
+}

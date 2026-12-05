@@ -50,7 +50,7 @@ public partial class MainWindow : Window
         }
         catch (Exception exception)
         {
-            App.Response = new PluginResponse { Status = PluginStatus.Error, Message = "Fix encoding errors failed: " + exception.Message };
+            App.Response = new PluginResponse { Status = PluginStatus.Error, Message = PluginText.Get("FixEncodingErrorsFailed", "Fix encoding errors failed: ") + exception.Message };
         }
 
         Close();

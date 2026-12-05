@@ -39,9 +39,9 @@ public partial class MainWindow : Window
 
         _document = CueDocument.Create(request.Subtitle);
         _scope = request.SelectedIndices.Count > 0
-            ? $"the {request.SelectedIndices.Count} selected line(s)"
-            : "all lines";
-        _subtitleLabel.Text = $"Dialog lines found in {_scope}. Each checked line becomes one subtitle per speaker, without the dash, and its time is shared out by text length.";
+            ? PluginText.Format("TheSelectedLineS", "the {0} selected line(s)", request.SelectedIndices.Count)
+            : PluginText.Get("AllLines", "all lines");
+        _subtitleLabel.Text = PluginText.Format("DialogLinesFoundInEachCheckedLine", "Dialog lines found in {0}. Each checked line becomes one subtitle per speaker, without the dash, and its time is shared out by text length.", _scope);
 
         var settings = SplitSettings.Load(request);
         _requireSentenceEndingCheckBox.IsChecked = settings.RequireSentenceEnding;
@@ -50,12 +50,12 @@ public partial class MainWindow : Window
         if (_isConfigure)
         {
             // Opened from Batch convert's Configure button: no subtitle, only the two options.
-            _subtitleLabel.Text = "Settings for Batch convert.";
+            _subtitleLabel.Text = PluginText.Get("SettingsForBatchConvert", "Settings for Batch convert.");
             _selectButtonsPanel.IsVisible = false;
             _headerBorder.IsVisible = false;
             _listBorder.IsVisible = false;
             _configurePanel.IsVisible = true;
-            _summaryLabel.Text = "Used for every file in Batch convert";
+            _summaryLabel.Text = PluginText.Get("UsedForEveryFileInBatchConvert", "Used for every file in Batch convert");
             _applyButton.Content = "OK";
             _applyButton.IsEnabled = true;
             return;
@@ -133,7 +133,7 @@ public partial class MainWindow : Window
         }
 
         var hasRows = _rows.Count > 0;
-        _noDialogsLabel.Text = $"No dialog lines found in {_scope}.";
+        _noDialogsLabel.Text = PluginText.Format("NoDialogLinesFoundIn", "No dialog lines found in {0}.", _scope);
         _noDialogsLabel.IsVisible = !hasRows;
         _headerBorder.IsVisible = hasRows;
         _listBorder.IsVisible = hasRows;
@@ -163,7 +163,7 @@ public partial class MainWindow : Window
         var newLines = included.Sum(r => r.Texts.Count - 1);
         _summaryLabel.Text = _rows.Count == 0
             ? string.Empty
-            : $"{included.Count} of {_rows.Count} dialog line(s) selected - {newLines} subtitle line(s) will be added.";
+            : PluginText.Format("OfDialogLineSSelectedSubtitleLine", "{0} of {1} dialog line(s) selected - {2} subtitle line(s) will be added.", included.Count, _rows.Count, newLines);
         _applyButton.IsEnabled = included.Count > 0;
     }
 
@@ -213,8 +213,8 @@ public partial class MainWindow : Window
             App.Response = new PluginResponse
             {
                 Status = PluginStatus.Ok,
-                Message = $"Split {included.Count} dialog line(s) into {lineCount} lines.",
-                UndoDescription = "Split dialogs",
+                Message = PluginText.Format("SplitDialogLineSIntoLines", "Split {0} dialog line(s) into {1} lines.", included.Count, lineCount),
+                UndoDescription = PluginText.Get("SplitDialogs", "Split dialogs"),
                 Subtitle = new PluginSubtitle
                 {
                     Format = _document.FormatName,

@@ -33,7 +33,7 @@ public static class BatchMode
             return new PluginResponse
             {
                 Status = PluginStatus.Error,
-                Message = $"American to British: could not read the local word list {wordListPath}: {ex.Message}",
+                Message = PluginText.Format("AmericanToBritishCouldNotReadThe", "American to British: could not read the local word list {0}: {1}", wordListPath, ex.Message),
             };
         }
 
@@ -50,7 +50,7 @@ public static class BatchMode
 
         if (changesByLine.Count == 0)
         {
-            return new PluginResponse { Status = PluginStatus.Ok, Message = "American to British: nothing to convert." };
+            return new PluginResponse { Status = PluginStatus.Ok, Message = PluginText.Get("AmericanToBritishNothingToConvert", "American to British: nothing to convert.") };
         }
 
         return BuildOkResponse(blocks, changesByLine);
@@ -58,7 +58,7 @@ public static class BatchMode
 
     /// <summary>A "configure" request: nothing to return, the local word list is saved by its own window.</summary>
     public static PluginResponse BuildConfigureResponse() =>
-        new() { Status = PluginStatus.Ok, Message = "American to British uses the bundled and local word lists." };
+        new() { Status = PluginStatus.Ok, Message = PluginText.Get("AmericanToBritishUsesTheBundledAnd", "American to British uses the bundled and local word lists.") };
 
     /// <summary>The "ok" response with the given lines converted.</summary>
     internal static PluginResponse BuildOkResponse(List<SrtBlock> blocks, IReadOnlyDictionary<int, string> changesByLine)
@@ -74,8 +74,8 @@ public static class BatchMode
         return new PluginResponse
         {
             Status = PluginStatus.Ok,
-            Message = $"Converted {changesByLine.Count} line(s) to British English.",
-            UndoDescription = "American to British",
+            Message = PluginText.Format("ConvertedLineSToBritishEnglish", "Converted {0} line(s) to British English.", changesByLine.Count),
+            UndoDescription = PluginText.Get("AmericanToBritish", "American to British"),
             Subtitle = new PluginSubtitle
             {
                 Format = "SubRip",

@@ -1,0 +1,22 @@
+{
+  "SplitDialogs": "Altyazı dialoqunu spikerə görə bölün",
+  "Cancel": "Ləğv et",
+  "Apply": "Tətbiq et",
+  "OnlySplitWhereTheLineBeforeThe": "Yalnız tiredən əvvəlki xəttin cümləni bitirdiyi yerdə bölün",
+  "GapBetweenLinesMs": "Xətlər arasındakı boşluq (ms)",
+  "SelectAll": "Hamısını seç",
+  "SelectNone": "Bütün seçimləri ləğv et",
+  "BatchConvertSettings": "Toplu çevirmə parametrləri",
+  "SetTheOptionsAboveAndClickOK": "Yuxarıdakı seçimləri təyin edin və OK düyməsini basın. Toplu çevirmə daha sonra bu pəncərəni göstərmədən hər bir fayldakı hər bir dialoq sətirini bölür - bütün sətirlər yoxlanılmış halda Burada Tətbiq et düyməsini klikləməklə eynidir.",
+  "Before": "Əvvəl",
+  "After": "Sonra",
+  "SplitDialogsNoDialogLinesFound": "Dialoqları bölün: dialoq xətti tapılmadı.",
+  "SplitDialogLineSIntoLines": "{0} dialoq sətir(lər)ini {1} sətirlərinə bölün.",
+  "TheSelectedLineS": "{0} seçilmiş sətir(lər)",
+  "AllLines": "Bütün sətirlər",
+  "DialogLinesFoundInEachCheckedLine": "Dialoq xətləri {0}-də tapıldı. Hər bir yoxlanılan sətir tire olmadan hər bir spiker üçün bir altyazı olur və onun vaxtı mətn uzunluğu ilə bölüşdürülür.",
+  "SettingsForBatchConvert": "Toplu çevirmə parametrləri.",
+  "UsedForEveryFileInBatchConvert": "Toplu konvertasiyada hər bir fayl üçün istifadə olunur",
+  "NoDialogLinesFoundIn": "{0}-də heç bir dialoq xətti tapılmadı.",
+  "OfDialogLineSSelectedSubtitleLine": "{0} {1} dialoq sətir(lər)i seçildi - {2} altyazı sətir(lər)i əlavə olunacaq."
+}

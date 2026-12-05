@@ -54,7 +54,7 @@ public partial class MainWindow : Window
         }
         catch (Exception exception)
         {
-            App.Response = new PluginResponse { Status = PluginStatus.Error, Message = "Italic each line failed: " + exception.Message };
+            App.Response = new PluginResponse { Status = PluginStatus.Error, Message = PluginText.Get("ItalicEachLineFailed", "Italic each line failed: ") + exception.Message };
         }
 
         Close();

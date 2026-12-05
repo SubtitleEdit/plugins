@@ -1,11 +1,12 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="using:SubtitleEdit.Plugins.Shared"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="using:SubtitleEdit.Plugins.RemoveUnicodeCharacters"
         x:Class="SubtitleEdit.Plugins.RemoveUnicodeCharacters.MainWindow"
         mc:Ignorable="d"
-        Title="Remove Unicode characters"
+        Title="{loc:PluginString RemoveUnicodeCharacters}"
         Width="860" Height="620"
         MinWidth="640" MinHeight="400"
         WindowStartupLocation="CenterScreen">
@@ -19,13 +20,13 @@
                        VerticalAlignment="Center"
                        Opacity="0.75" />
             <Button Grid.Column="1"
-                    Content="Cancel"
+                    Content="{loc:PluginString Cancel}"
                     Click="OnCancel"
                     MinWidth="100"
                     Margin="0,0,8,0" />
             <Button Grid.Column="2"
                     x:Name="ApplyButton"
-                    Content="Apply"
+                    Content="{loc:PluginString Apply}"
                     Click="OnApply"
                     MinWidth="100"
                     Classes="accent"
@@ -36,9 +37,9 @@
                     DockPanel.Dock="Top"
                     Spacing="10"
                     Margin="0,0,0,4">
-            <Button Content="Select all" Click="OnSelectAll" />
-            <Button Content="Select none" Click="OnSelectNone" />
-            <Button Content="Google selected"
+            <Button Content="{loc:PluginString SelectAll}" Click="OnSelectAll" />
+            <Button Content="{loc:PluginString SelectNone}" Click="OnSelectNone" />
+            <Button Content="{loc:PluginString GoogleSelected}"
                     Click="OnGoogleSelected"
                     x:Name="GoogleButton"
                     IsEnabled="False" />
@@ -47,7 +48,7 @@
         <TextBlock DockPanel.Dock="Top"
                    FontSize="18"
                    FontWeight="SemiBold"
-                   Text="Remove Unicode characters" />
+                   Text="{loc:PluginString RemoveUnicodeCharacters}" />
 
         <TextBlock DockPanel.Dock="Top"
                    x:Name="SubtitleLabel"
@@ -65,18 +66,18 @@
                 Padding="12,10"
                 Margin="0,0,0,12">
             <StackPanel Spacing="8">
-                <TextBlock Text="Batch convert settings" FontWeight="SemiBold" />
+                <TextBlock Text="{loc:PluginString BatchConvertSettings}" FontWeight="SemiBold" />
                 <TextBlock TextWrapping="Wrap" Opacity="0.75"
-                           Text="Batch convert replaces only the checked characters below, in every line of each file, without showing this window. Other non-ANSI characters are kept unless you tick the option below. Leave a replacement blank to remove that character." />
+                           Text="{loc:PluginString BatchConvertReplacesOnlyTheCheckedCharacters}" />
                 <Grid ColumnDefinitions="*,Auto">
                     <TextBox Grid.Column="0"
                              x:Name="AddCharsBox"
-                             Watermark="Paste characters or type codes like U+200B"
+                             PlaceholderText="{loc:PluginString PasteCharactersOrTypeCodesLikeU}"
                              Margin="0,0,8,0" />
-                    <Button Grid.Column="1" Content="Add" Click="OnAddCharacters" MinWidth="80" />
+                    <Button Grid.Column="1" Content="{loc:PluginString Add}" Click="OnAddCharacters" MinWidth="80" />
                 </Grid>
                 <CheckBox x:Name="RemoveOthersCheckBox"
-                          Content="Also remove every other non-ANSI character (code point above 255)" />
+                          Content="{loc:PluginString AlsoRemoveEveryOtherNonANSICharacter}" />
             </StackPanel>
         </Border>
 
@@ -86,7 +87,7 @@
                    Margin="0,30,0,0"
                    HorizontalAlignment="Center"
                    Opacity="0.65"
-                   Text="No Unicode characters found in the selected lines."
+                   Text="{loc:PluginString NoUnicodeCharactersFoundInTheSelected}"
                    IsVisible="False" />
 
         <Border DockPanel.Dock="Top"
@@ -97,11 +98,11 @@
                 Padding="4,6"
                 IsVisible="False">
             <Grid ColumnDefinitions="32,92,46,60,200,*">
-                <TextBlock Grid.Column="1" Text="Code"     FontWeight="SemiBold" Opacity="0.7" />
-                <TextBlock Grid.Column="2" Text="Char"     FontWeight="SemiBold" Opacity="0.7" />
-                <TextBlock Grid.Column="3" x:Name="CountHeader" Text="Count"    FontWeight="SemiBold" Opacity="0.7" />
-                <TextBlock Grid.Column="4" Text="Replace with" FontWeight="SemiBold" Opacity="0.7" Margin="6,0,0,0" />
-                <TextBlock Grid.Column="5" x:Name="LinesHeader" Text="Lines"    FontWeight="SemiBold" Opacity="0.7" Margin="6,0,0,0" />
+                <TextBlock Grid.Column="1" Text="{loc:PluginString Code}"     FontWeight="SemiBold" Opacity="0.7" />
+                <TextBlock Grid.Column="2" Text="{loc:PluginString Char}"     FontWeight="SemiBold" Opacity="0.7" />
+                <TextBlock Grid.Column="3" x:Name="CountHeader" Text="{loc:PluginString Count}"    FontWeight="SemiBold" Opacity="0.7" />
+                <TextBlock Grid.Column="4" Text="{loc:PluginString ReplaceWith}" FontWeight="SemiBold" Opacity="0.7" Margin="6,0,0,0" />
+                <TextBlock Grid.Column="5" x:Name="LinesHeader" Text="{loc:PluginString Lines}"    FontWeight="SemiBold" Opacity="0.7" Margin="6,0,0,0" />
             </Grid>
         </Border>
 
@@ -136,7 +137,7 @@
                                      Text="{Binding Replacement, Mode=TwoWay}"
                                      Margin="6,0,8,0"
                                      VerticalAlignment="Center"
-                                     Watermark="(remove)" />
+                                     PlaceholderText="{loc:PluginString Remove}" />
                             <TextBlock Grid.Column="5"
                                        Text="{Binding LinesText}"
                                        IsVisible="{Binding HasOccurrences}"

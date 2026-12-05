@@ -1,0 +1,17 @@
+{
+  "BritishToAmerican": "Британски английски към американски английски",
+  "Cancel": "Отмяна",
+  "Apply": "Приложи",
+  "SelectAll": "Избери всички",
+  "SelectNone": "Не избери нищо",
+  "NoBritishToAmericanConversionsFoundIn": "В избраните редове не са намерени преобразувания от британско към американско.",
+  "BatchConvertSettings": "Настройки за пакетно конвертиране",
+  "BritishToAmericanHasNoSettingsClick": "British to American няма настройки. Натиснете OK. Пакетното преобразуване след това преобразува всеки британски правопис във всеки файл в американски английски, без да показва този прозорец, същото променя проверките за предварителен преглед по подразбиране. Файловете без нищо за конвертиране остават такива, каквито са.",
+  "SettingsForBatchConvert": "Настройки за пакетно конвертиране.",
+  "TheSelectedLineS": "избраните редове {0}",
+  "AllLines": "Всички редове",
+  "ConvertBritishToAmericanEnglishSpellingsIn": "Преобразувайте правописа от британски в американски английски в {0}.",
+  "ConvertedLineSToAmericanEnglish": "Преобразувани {0} ред(ове) в американски английски.",
+  "BritishToAmericanNothingToConvert": "Британски към американски: нищо за конвертиране.",
+  "BritishToAmericanHasNoSettings": "British to American няма настройки."
+}

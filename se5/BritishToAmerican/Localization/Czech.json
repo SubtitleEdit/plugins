@@ -1,0 +1,17 @@
+{
+  "BritishToAmerican": "Britská angličtina do americké angličtiny",
+  "Cancel": "Zrušit",
+  "Apply": "Použít",
+  "SelectAll": "Vybrat vše",
+  "SelectNone": "Nevybrat žádný",
+  "NoBritishToAmericanConversionsFoundIn": "Ve vybraných řádcích nebyly nalezeny žádné britsko-americké konverze.",
+  "BatchConvertSettings": "Nastavení dávkového převodu",
+  "BritishToAmericanHasNoSettingsClick": "Britská až americká nemá žádné nastavení. Klepněte na tlačítko OK. Dávkový převod pak převede každý britský pravopis v každém souboru na americkou angličtinu, aniž by se zobrazilo toto okno, totéž změní ve výchozím nastavení kontroly náhledu. Soubory, které nelze převést, zůstanou tak, jak jsou.",
+  "SettingsForBatchConvert": "Nastavení dávkového převodu.",
+  "TheSelectedLineS": "vybraný řádek(y) {0}",
+  "AllLines": "Všechny řádky",
+  "ConvertBritishToAmericanEnglishSpellingsIn": "Převeďte britské pravopisy na americkou angličtinu v {0}.",
+  "ConvertedLineSToAmericanEnglish": "Převedeny řádky {0} do americké angličtiny.",
+  "BritishToAmericanNothingToConvert": "Britové na Američany: není co převádět.",
+  "BritishToAmericanHasNoSettings": "Britská až americká nemá žádné nastavení."
+}

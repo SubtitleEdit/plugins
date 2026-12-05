@@ -107,13 +107,13 @@ public partial class WordListWindow : Window
         var br = _britishBox.Text?.Trim() ?? string.Empty;
         if (us.Length == 0 || br.Length == 0)
         {
-            ShowError("Enter both the American and the British word.");
+            ShowError(PluginText.Get("EnterBothTheAmericanAndTheBritish", "Enter both the American and the British word."));
             return;
         }
 
         if (string.Equals(us, br, StringComparison.Ordinal))
         {
-            ShowError("The American and British words are the same - use \"Ignored words\" to stop a conversion.");
+            ShowError(PluginText.Get("TheAmericanAndBritishWordsAreThe", "The American and British words are the same - use \"Ignored words\" to stop a conversion."));
             return;
         }
 
@@ -209,7 +209,7 @@ public partial class WordListWindow : Window
         }
         catch (Exception ex)
         {
-            ShowError("Could not save the word list: " + ex.Message);
+            ShowError(PluginText.Get("CouldNotSaveTheWordList", "Could not save the word list: ") + ex.Message);
             return;
         }
 

@@ -1,3 +1,4 @@
+using SubtitleEdit.Plugins.Shared;
 using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -95,8 +96,8 @@ public static class TagChecker
             }
 
             issues.Add(new ScriptIssue(
-                $"Font \"{name}\" not found",
-                $"{Lines(count)} use it. It is not installed on this computer and not attached to the script, so players will draw another font."));
+                PluginText.Format("FontNotFound", "Font \"{0}\" not found", name),
+                PluginText.Format("UseItItIsNotInstalledOn", "{0} use it. It is not installed on this computer and not attached to the script, so players will draw another font.", Lines(count))));
         }
 
         return issues;
@@ -132,7 +133,7 @@ public static class TagChecker
             switch (token)
             {
                 case BlockToken { Closed: true } block when block.Content.Trim().Length == 0:
-                    if (Report(enabled, issues, RuleId.EmptyBlock, "Empty override block {}", true))
+                    if (Report(enabled, issues, RuleId.EmptyBlock, PluginText.Get("EmptyOverrideBlock", "Empty override block {}"), true))
                     {
                         break;
                     }
@@ -142,7 +143,7 @@ public static class TagChecker
 
                 case BlockToken { Closed: true, IsComment: true } block when MissingBackslash.Match(block.Content) is { Success: true } match:
                     var fixedBlock = "{\\" + match.Groups[1].Value + "}";
-                    if (Report(enabled, issues, RuleId.MissingBackslash, $"{{{block.Content}}} is a comment, not a tag - should be {fixedBlock}", true))
+                    if (Report(enabled, issues, RuleId.MissingBackslash, PluginText.Format("IsACommentNotATagShould", "{{{0}}} is a comment, not a tag - should be {1}", block.Content, fixedBlock), true))
                     {
                         sb.Append(fixedBlock);
                         break;
@@ -175,13 +176,13 @@ public static class TagChecker
         var content = block.Content;
         if (content.Trim().Length == 0)
         {
-            return Report(enabled, issues, RuleId.UnclosedBlock, "A lone { with nothing after it", true) ? content : "{" + content;
+            return Report(enabled, issues, RuleId.UnclosedBlock, PluginText.Get("ALoneWithNothingAfterIt", "A lone { with nothing after it"), true) ? content : "{" + content;
         }
 
         var tagEnd = content.TrimStart().StartsWith('\\') ? GreedyTagEnd(content) : -1;
         if (tagEnd <= 0)
         {
-            Report(enabled, issues, RuleId.UnclosedBlock, $"Missing }} in {{{Shorten(content)} - players hide or show the rest of the line", false);
+            Report(enabled, issues, RuleId.UnclosedBlock, PluginText.Format("MissingInPlayersHideOrShowThe", "Missing }} in {{{0} - players hide or show the rest of the line", Shorten(content)), false);
             return "{" + content;
         }
 
@@ -264,7 +265,7 @@ public static class TagChecker
             var segment = text[segmentStart..i];
             if (segment.Length == 0 && afterBlock && segmentStart == 0)
             {
-                if (!Report(enabled, issues, RuleId.StrayBrace, "Extra } after an override block", true))
+                if (!Report(enabled, issues, RuleId.StrayBrace, PluginText.Get("ExtraAfterAnOverrideBlock", "Extra } after an override block"), true))
                 {
                     sb.Append('}');
                 }
@@ -311,7 +312,7 @@ public static class TagChecker
             if (tag.Name.Length > 0 && lower != tag.Name && AssaTags.MatchName(lower, 0) != null)
             {
                 var fixedRaw = "\\" + lower + tag.Argument;
-                if (Report(enabled, issues, RuleId.UnknownTag, $"{tag.Raw.Trim()} should be {fixedRaw.Trim()} - tag names are case-sensitive", true))
+                if (Report(enabled, issues, RuleId.UnknownTag, PluginText.Format("ShouldBeTagNamesAreCaseSensitive", "{0} should be {1} - tag names are case-sensitive", tag.Raw.Trim(), fixedRaw.Trim()), true))
                 {
                     tag.Raw = fixedRaw;
                 }
@@ -319,7 +320,7 @@ public static class TagChecker
                 return;
             }
 
-            if (Report(enabled, issues, RuleId.UnknownTag, $"Unknown tag {Shorten(tag.Raw.Trim())}", true))
+            if (Report(enabled, issues, RuleId.UnknownTag, PluginText.Format("UnknownTag2", "Unknown tag {0}", Shorten(tag.Raw.Trim())), true))
             {
                 tag.Removed = true;
             }
@@ -335,8 +336,8 @@ public static class TagChecker
                 if (value.Length == 0 ? !spec.AllowEmpty : !AssaTags.IsNumber(value))
                 {
                     Report(enabled, issues, RuleId.InvalidValue, value.Length == 0
-                        ? $"\\{tag.Name} needs a value"
-                        : $"\\{tag.Name} needs a number, not \"{Shorten(value)}\"", false);
+                        ? PluginText.Format("NeedsAValue", "\\{0} needs a value", tag.Name)
+                        : PluginText.Format("NeedsANumberNot", "\\{0} needs a number, not \"{1}\"", tag.Name, Shorten(value)), false);
                 }
 
                 break;
@@ -364,14 +365,14 @@ public static class TagChecker
                 if (HtmlColor.Match(value) is { Success: true } html)
                 {
                     var assa = $"&H{html.Groups[3].Value}{html.Groups[2].Value}{html.Groups[1].Value}&".ToUpperInvariant();
-                    if (Report(enabled, issues, RuleId.HtmlColor, $"\\{tag.Name}{value} is an HTML color - ASSA writes it {assa} (blue, green, red)", true))
+                    if (Report(enabled, issues, RuleId.HtmlColor, PluginText.Format("IsAnHTMLColorASSAWritesIt", "\\{0}{1} is an HTML color - ASSA writes it {2} (blue, green, red)", tag.Name, value, assa), true))
                     {
                         tag.Raw = "\\" + tag.Name + assa;
                     }
                 }
                 else if (!AssaTags.TryParseHex(value, out _))
                 {
-                    Report(enabled, issues, RuleId.InvalidValue, $"\\{tag.Name} needs a color like &H0000FF&, not \"{Shorten(value)}\"", false);
+                    Report(enabled, issues, RuleId.InvalidValue, PluginText.Format("NeedsAColorLikeH0000FFNot", "\\{0} needs a color like &H0000FF&, not \"{1}\"", tag.Name, Shorten(value)), false);
                 }
 
                 break;
@@ -379,7 +380,7 @@ public static class TagChecker
             case TagKind.Alpha:
                 if (value.Length > 0 && !AssaTags.TryParseHex(value, out _))
                 {
-                    Report(enabled, issues, RuleId.InvalidValue, $"\\{tag.Name} needs a value like &H80&, not \"{Shorten(value)}\"", false);
+                    Report(enabled, issues, RuleId.InvalidValue, PluginText.Format("NeedsAValueLikeH80Not", "\\{0} needs a value like &H80&, not \"{1}\"", tag.Name, Shorten(value)), false);
                 }
 
                 break;
@@ -390,12 +391,12 @@ public static class TagChecker
                     var match = script.FindStyle(value, ignoreCase: true);
                     if (match != null)
                     {
-                        if (Report(enabled, issues, RuleId.UndefinedStyle, $"\\r{value} - the style is called \"{match.Name}\" (names are case-sensitive)", true))
+                        if (Report(enabled, issues, RuleId.UndefinedStyle, PluginText.Format("RTheStyleIsCalledNamesAre", "\\r{0} - the style is called \"{1}\" (names are case-sensitive)", value, match.Name), true))
                         {
                             tag.Raw = "\\r" + match.Name;
                         }
                     }
-                    else if (Report(enabled, issues, RuleId.UndefinedStyle, $"\\r{value} - there is no style \"{value}\", players reset to the line's style", true))
+                    else if (Report(enabled, issues, RuleId.UndefinedStyle, PluginText.Format("RThereIsNoStylePlayersReset", "\\r{0} - there is no style \"{1}\", players reset to the line's style", value, value), true))
                     {
                         tag.Raw = "\\r";
                     }
@@ -406,7 +407,7 @@ public static class TagChecker
             case TagKind.Transform:
                 if (!tag.Argument.TrimStart().StartsWith('('))
                 {
-                    Report(enabled, issues, RuleId.InvalidValue, "\\t needs parentheses: \\t(start,end,\\tags)", false);
+                    Report(enabled, issues, RuleId.InvalidValue, PluginText.Get("TNeedsParenthesesTStartEndTags", "\\t needs parentheses: \\t(start,end,\\tags)"), false);
                 }
                 else if (!tag.ParenthesisClosed && Report(enabled, issues, RuleId.MissingParenthesis, $"Missing ) in {Shorten(tag.Raw)}", true))
                 {
@@ -433,14 +434,14 @@ public static class TagChecker
             var fixedRaw = $"\\{tag.Name}({string.Join(",", bare)})";
             if (NumbersOnly.IsMatch(argument) && counts.Contains(bare.Count))
             {
-                if (Report(enabled, issues, RuleId.MissingParenthesis, $"\\{tag.Name}{argument} should be {fixedRaw}", true))
+                if (Report(enabled, issues, RuleId.MissingParenthesis, PluginText.Format("ShouldBe", "\\{0}{1} should be {2}", tag.Name, argument, fixedRaw), true))
                 {
                     tag.Raw = fixedRaw;
                 }
             }
             else
             {
-                Report(enabled, issues, RuleId.InvalidValue, $"\\{tag.Name} needs {countText} values in parentheses", false);
+                Report(enabled, issues, RuleId.InvalidValue, PluginText.Format("NeedsValuesInParentheses", "\\{0} needs {1} values in parentheses", tag.Name, countText), false);
             }
 
             return;
@@ -476,7 +477,7 @@ public static class TagChecker
         }
         else if (canNormalize)
         {
-            if (Report(enabled, issues, RuleId.ArgumentSeparator, $"\\{tag.Name}({inner}) - values are separated by commas: \\{tag.Name}({normalizedInner})", true))
+            if (Report(enabled, issues, RuleId.ArgumentSeparator, PluginText.Format("ValuesAreSeparatedByCommas", "\\{0}({1}) - values are separated by commas: \\{2}({3})", tag.Name, inner, tag.Name, normalizedInner), true))
             {
                 tag.Raw = $"\\{tag.Name}({normalizedInner})" + TrailingAfterParenthesis(tag.Argument);
             }
@@ -525,7 +526,7 @@ public static class TagChecker
 
             if (firsts.TryGetValue(group, out var first))
             {
-                if (Report(enabled, issues, RuleId.FirstWins, $"Only the first {group} is used ({first.Raw.Trim()}) - {tag.Raw.Trim()} does nothing", true))
+                if (Report(enabled, issues, RuleId.FirstWins, PluginText.Format("OnlyTheFirstIsUsedDoesNothing", "Only the first {0} is used ({1}) - {2} does nothing", group, first.Raw.Trim(), tag.Raw.Trim()), true))
                 {
                     tag.Removed = true;
                 }
@@ -548,7 +549,7 @@ public static class TagChecker
                 var newOut = Math.Max(0, Math.Floor(durationMs) - newIn);
                 var fixedRaw = $"\\fad({AssaTags.FormatNumber(newIn)},{AssaTags.FormatNumber(newOut)})";
                 if (Report(enabled, issues, RuleId.FadeTooLong,
-                        $"{tag.Raw.Trim()} fades for {AssaTags.FormatNumber(fadeIn + fadeOut)} ms, but the line is only {AssaTags.FormatNumber(Math.Round(durationMs))} ms - {fixedRaw}", true))
+                        PluginText.Format("FadesForMsButTheLineIs", "{0} fades for {1} ms, but the line is only {2} ms - {3}", tag.Raw.Trim(), AssaTags.FormatNumber(fadeIn + fadeOut), AssaTags.FormatNumber(Math.Round(durationMs)), fixedRaw), true))
                 {
                     tag.Raw = fixedRaw;
                 }
@@ -556,7 +557,7 @@ public static class TagChecker
             else if (tag.Name == "pos" && values.Count == 2 && script.PlayResX is { } resX && script.PlayResY is { } resY &&
                      (values[0] < 0 || values[1] < 0 || values[0] > resX || values[1] > resY))
             {
-                Report(enabled, issues, RuleId.PositionOffScreen, $"{tag.Raw.Trim()} is outside the script resolution {resX}x{resY}", false);
+                Report(enabled, issues, RuleId.PositionOffScreen, PluginText.Format("IsOutsideTheScriptResolutionX", "{0} is outside the script resolution {1}x{2}", tag.Raw.Trim(), resX, resY), false);
             }
         }
     }
@@ -571,7 +572,7 @@ public static class TagChecker
         var match = script.FindStyle(style, ignoreCase: true);
         if (match != null)
         {
-            return Report(enabled, issues, RuleId.UndefinedStyle, $"Style \"{style}\" is called \"{match.Name}\" - style names are case-sensitive", true)
+            return Report(enabled, issues, RuleId.UndefinedStyle, PluginText.Format("StyleIsCalledStyleNamesAreCase", "Style \"{0}\" is called \"{1}\" - style names are case-sensitive", style, match.Name), true)
                 ? match.Name
                 : style;
         }
@@ -582,7 +583,7 @@ public static class TagChecker
             return style;
         }
 
-        return Report(enabled, issues, RuleId.UndefinedStyle, $"Style \"{style}\" does not exist - players draw the line with \"{fallback.Name}\"", true)
+        return Report(enabled, issues, RuleId.UndefinedStyle, PluginText.Format("StyleDoesNotExistPlayersDrawThe", "Style \"{0}\" does not exist - players draw the line with \"{1}\"", style, fallback.Name), true)
             ? fallback.Name
             : style;
     }
@@ -624,7 +625,7 @@ public static class TagChecker
 
         foreach (var group in removed.GroupBy(r => r.Rule))
         {
-            issues.Add(new Issue(group.Key, "Removes " + string.Join("  ", group.Select(r => r.Text)), true));
+            issues.Add(new Issue(group.Key, PluginText.Get("Removes", "Removes ") + string.Join("  ", group.Select(r => r.Text)), true));
         }
 
         if (enabled.Contains(RuleId.MergeBlocks))
@@ -898,7 +899,7 @@ public static class TagChecker
 
         if (merged.Count > 0)
         {
-            issues.Add(new Issue(RuleId.MergeBlocks, "Joins " + string.Join("  ", merged), true));
+            issues.Add(new Issue(RuleId.MergeBlocks, PluginText.Get("Joins", "Joins ") + string.Join("  ", merged), true));
         }
     }
 
@@ -949,5 +950,5 @@ public static class TagChecker
 
     private static string Shorten(string text) => text.Length > 40 ? text[..37] + "..." : text;
 
-    private static string Lines(int count) => count == 1 ? "1 line" : $"{count:N0} lines";
+    private static string Lines(int count) => count == 1 ? PluginText.Get("Line", "1 line") : $"{count:N0} lines";
 }

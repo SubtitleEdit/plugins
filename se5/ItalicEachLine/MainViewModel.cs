@@ -52,12 +52,12 @@ public sealed partial class MainViewModel : ObservableObject
         {
             if (_isConfigure)
             {
-                return "Settings for Batch convert";
+                return PluginText.Get("SettingsForBatchConvert", "Settings for Batch convert");
             }
 
-            var name = string.IsNullOrEmpty(_request.Subtitle.FileName) ? "Untitled" : Path.GetFileName(_request.Subtitle.FileName);
+            var name = string.IsNullOrEmpty(_request.Subtitle.FileName) ? PluginText.Get("Untitled", "Untitled") : Path.GetFileName(_request.Subtitle.FileName);
             var format = string.IsNullOrEmpty(_request.Subtitle.Format) ? string.Empty : $"  ·  {_request.Subtitle.Format}";
-            return $"{name}{format}  ·  {_paragraphs.Count:N0} lines";
+            return PluginText.Format("N0Lines", "{0}{1}  ·  {2:N0} lines", name, format, _paragraphs.Count);
         }
     }
 
@@ -96,7 +96,7 @@ public sealed partial class MainViewModel : ObservableObject
     public bool IsNotConfigure => !_isConfigure;
 
     public bool HasSelectedLines => SelectedIndices.Count > 0;
-    public string SelectedLinesText => SelectedIndices.Count == 1 ? "Selected line (1)" : $"Selected lines ({SelectedIndices.Count:N0})";
+    public string SelectedLinesText => SelectedIndices.Count == 1 ? PluginText.Get("SelectedLine", "Selected line (1)") : PluginText.Format("SelectedLinesN0", "Selected lines ({0:N0})", SelectedIndices.Count);
     public bool AllLines { get => !SelectedLinesOnly; set => SelectedLinesOnly = !value; }
     public int ChangeCount => Changes.Count;
     public bool HasChanges => Changes.Count > 0;
@@ -106,14 +106,14 @@ public sealed partial class MainViewModel : ObservableObject
     public string EachLineCountText => CountText(EachLineCount);
 
     public string CleanText => Mode == ItalicMode.EachLine
-        ? "Every italic line already has its own tags."
-        : "No italic lines to join into one tag.";
+        ? PluginText.Get("EveryItalicLineAlreadyHasItsOwn", "Every italic line already has its own tags.")
+        : PluginText.Get("NoItalicLinesToJoinIntoOne", "No italic lines to join into one tag.");
 
     public string StatusText => _isConfigure
-        ? "Used for every file in Batch convert"
+        ? PluginText.Get("UsedForEveryFileInBatchConvert", "Used for every file in Batch convert")
         : Changes.Count == 0
-        ? $"{LinesInScope:N0} lines checked"
-        : $"{SelectedCount:N0} of {Changes.Count:N0} lines selected";
+        ? PluginText.Format("N0LinesChecked", "{0:N0} lines checked", LinesInScope)
+        : PluginText.Format("N0OfN0LinesSelected", "{0:N0} of {1:N0} lines selected", SelectedCount, Changes.Count);
 
     private int LinesInScope => SelectedLinesOnly && HasSelectedLines ? SelectedIndices.Count : _paragraphs.Count;
 
@@ -211,7 +211,7 @@ public sealed partial class MainViewModel : ObservableObject
     {
         if (Changes.Count == 0)
         {
-            return new PluginResponse { Status = PluginStatus.Ok, Message = "Italic each line: nothing to change." };
+            return new PluginResponse { Status = PluginStatus.Ok, Message = PluginText.Get("ItalicEachLineNothingToChange", "Italic each line: nothing to change.") };
         }
 
         var response = BuildResponse();
@@ -272,12 +272,12 @@ public sealed partial class MainViewModel : ObservableObject
             };
         }
 
-        var what = Mode == ItalicMode.EachLine ? "italic on each line" : "one italic tag";
+        var what = Mode == ItalicMode.EachLine ? PluginText.Get("ItalicOnEachLine2", "italic on each line") : PluginText.Get("OneItalicTag", "one italic tag");
         return new PluginResponse
         {
             Status = PluginStatus.Ok,
-            Message = selected.Count == 1 ? $"Italic each line: 1 line changed to {what}." : $"Italic each line: {selected.Count:N0} lines changed to {what}.",
-            UndoDescription = "Italic each line",
+            Message = selected.Count == 1 ? PluginText.Format("ItalicEachLineLineChangedTo", "Italic each line: 1 line changed to {0}.", what) : PluginText.Format("ItalicEachLineN0LinesChangedTo", "Italic each line: {0:N0} lines changed to {1}.", selected.Count, what),
+            UndoDescription = PluginText.Get("ItalicEachLine", "Italic each line"),
             Subtitle = subtitle,
             Settings = BuildSettings(),
             SettingsVersion = SettingsVersion,
@@ -333,9 +333,9 @@ public sealed partial class MainViewModel : ObservableObject
 
     private static string CountText(int count) => count switch
     {
-        0 => "Nothing to change",
-        1 => "1 line",
-        _ => $"{count:N0} lines",
+        0 => PluginText.Get("NothingToChange", "Nothing to change"),
+        1 => PluginText.Get("OneLine", "1 line"),
+        _ => PluginText.Format("N0Lines2", "{0:N0} lines", count),
     };
 
     private string FormatTimeRange(PluginParagraph p) =>

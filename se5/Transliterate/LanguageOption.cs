@@ -1,3 +1,4 @@
+using SubtitleEdit.Plugins.Shared;
 using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using SubtitleEdit.Plugins.Transliterate.Engine;
@@ -25,15 +26,15 @@ public sealed partial class LanguageOption : ObservableObject
     }
 
     public Transliterator Language { get; }
-    public string Name => Language.Name;
+    public string Name => PluginText.Get(Language.Name);
     public string NativeName => Language.NativeName;
     public string Badge => Language.Badge;
     public IBrush Brush { get; }
     public IBrush Tint { get; }
 
     public string ScriptText => Language.CanReverse
-        ? $"{Language.Script} ↔ Latin"
-        : $"{Language.Script} → Latin";
+        ? $"{PluginText.Get(Language.Script)} ↔ {PluginText.Get("Latin")}"
+        : $"{PluginText.Get(Language.Script)} → {PluginText.Get("Latin")}";
 }
 
 /// <summary>A romanization system button.</summary>
@@ -44,8 +45,8 @@ public sealed partial class SystemOption : ObservableObject
     public SystemOption(int index, TransliterationSystem system)
     {
         Index = index;
-        Name = system.Name;
-        Description = system.Description;
+        Name = PluginText.Get(system.Name);
+        Description = PluginText.Get(system.Description);
     }
 
     public int Index { get; }

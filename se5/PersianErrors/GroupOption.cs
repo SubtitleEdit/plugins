@@ -1,3 +1,4 @@
+using SubtitleEdit.Plugins.Shared;
 using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 
@@ -27,13 +28,14 @@ public sealed partial class GroupOption : ObservableObject
     public RuleGroup Group { get; }
     public GroupInfo Info { get; }
     public string Name => Group.Name;
+    public string DisplayName => PluginText.Get(Name);
     public string PersianName => Info.PersianName;
     public bool HasPersianName => Info.PersianName.Length > 0;
     public string Description => Info.Description;
     public string Icon => Info.Icon;
     public IBrush Brush { get; }
     public IBrush Tint { get; }
-    public string RuleCountText => Group.Rules.Count == 1 ? "1 rule" : $"{Group.Rules.Count:N0} rules";
+    public string RuleCountText => Group.Rules.Count == 1 ? PluginText.Get("OneRule", "1 rule") : PluginText.Format("RuleCount", "{0:N0} rules", Group.Rules.Count);
     public IReadOnlyList<DiffSegment> ExampleBefore { get; } = Array.Empty<DiffSegment>();
     public IReadOnlyList<DiffSegment> ExampleAfter { get; } = Array.Empty<DiffSegment>();
     public bool HasExample => ExampleAfter.Count > 0;
@@ -55,7 +57,7 @@ public sealed partial class FilterChip : ObservableObject
 
     public GroupOption? Group { get; }
     public int Count { get; }
-    public string Label => Group?.Name ?? "All";
+    public string Label => Group?.DisplayName ?? PluginText.Get("All", "All");
     public string Icon => Group?.Icon ?? "mdi-format-list-checks";
     public IBrush? Brush => Group?.Brush;
     public bool IsGroup => Group != null;

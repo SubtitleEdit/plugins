@@ -1,0 +1,14 @@
+{
+  "TypewriterEffect": "الآلة الكاتبة",
+  "Cancel": "إلغاء",
+  "OK": "موافق",
+  "BatchConvertSettings": "إعدادات التحويل الدُّفعي",
+  "SetTheEndDelayAndClickOK": "اضبط تأخير النهاية وانقر فوق \"موافق\". يقوم تحويل الدفعة بعد ذلك بتطبيق تأثير الآلة الكاتبة على كل سطر في كل ملف دون إظهار هذه النافذة.",
+  "EndDelaySeconds": "تأخير النهاية (ثواني)",
+  "AfterTheLastCharacterAppearsTheFull": "بعد ظهور الحرف الأخير، يظل السطر الكامل على الشاشة لمدة طويلة قبل وقت الانتهاء الأصلي.",
+  "EachOfTheSelectedLineSWill": "سيتم تقسيم كل سطر (أسطر) {0} المحدد إلى عدة أسطر قصيرة تكشف النص تدريجيًا.",
+  "EveryLineWillBeSplitIntoSeveral": "سيتم تقسيم كل سطر إلى عدة أسطر قصيرة تكشف النص تدريجيًا.",
+  "NoLinesChanged": "لم تتغير الخطوط.",
+  "TypewriterAppliedToLineS": "الآلة الكاتبة مطبقة على سطر (أسطر) {0}.",
+  "TypewriterEffectNoLinesChanged": "تأثير الآلة الكاتبة: لم تتغير الخطوط."
+}

@@ -1,3 +1,4 @@
+using SubtitleEdit.Plugins.Shared;
 using Avalonia;
 using System;
 using System.IO;
@@ -46,6 +47,8 @@ public static class Program
             Console.Error.WriteLine("Invalid request.");
             return 1;
         }
+
+        PluginText.Initialize(typeof(Program).Assembly, request.UiLanguage);
 
         // Batch convert: no UI, every line, saved settings (see TypewriterResponses).
         if (TypewriterResponses.IsBatch(request))

@@ -1,0 +1,22 @@
+{
+  "SplitDialogs": "تقسيم حوار الترجمة حسب المتحدث",
+  "Cancel": "إلغاء",
+  "Apply": "تطبيق",
+  "OnlySplitWhereTheLineBeforeThe": "قم بالتقسيم فقط حيث ينتهي السطر قبل الشرطة في الجملة",
+  "GapBetweenLinesMs": "الفجوة بين السطور (مللي ثانية)",
+  "SelectAll": "تحديد الكل",
+  "SelectNone": "إلغاء التحديد",
+  "BatchConvertSettings": "إعدادات التحويل الدُّفعي",
+  "SetTheOptionsAboveAndClickOK": "قم بتعيين الخيارات أعلاه ثم انقر فوق \"موافق\". يقوم تحويل الدفعة بعد ذلك بتقسيم كل سطر حوار في كل ملف دون إظهار هذه النافذة - تمامًا مثل النقر فوق \"تطبيق هنا\" مع تحديد كافة الأسطر.",
+  "Before": "قبل",
+  "After": "بعد",
+  "SplitDialogsNoDialogLinesFound": "مربعات الحوار المقسمة: لم يتم العثور على خطوط حوار.",
+  "SplitDialogLineSIntoLines": "قم بتقسيم سطر (خطوط) الحوار {0} إلى خطوط {1}.",
+  "TheSelectedLineS": "الخط (الخطوط) {0} المحدد",
+  "AllLines": "جميع الأسطر",
+  "DialogLinesFoundInEachCheckedLine": "تم العثور على خطوط الحوار في {0}. يصبح كل سطر محدد عنوانًا فرعيًا واحدًا لكل متحدث، بدون شرطة، ويتم تقسيم وقته حسب طول النص.",
+  "SettingsForBatchConvert": "إعدادات التحويل الدُّفعي.",
+  "UsedForEveryFileInBatchConvert": "يستخدم لكل ملف في تحويل الدفعة",
+  "NoDialogLinesFoundIn": "لم يتم العثور على خطوط حوار في {0}.",
+  "OfDialogLineSSelectedSubtitleLine": "{0} من {1} سطر (أسطر) الحوار المحدد - {2} ستتم إضافة سطر (أسطر) الترجمة."
+}

@@ -1,0 +1,17 @@
+{
+  "BritishToAmerican": "英式英語到美式英語",
+  "Cancel": "取消",
+  "Apply": "應用",
+  "SelectAll": "選取全部",
+  "SelectNone": "取消選取全部",
+  "NoBritishToAmericanConversionsFoundIn": "在所選行中找不到英式到美式的轉換。",
+  "BatchConvertSettings": "批次轉換設定",
+  "BritishToAmericanHasNoSettingsClick": "英國到美國沒有設定。按一下“確定”。然後，批次轉換會將每個文件中的每個英式拼字轉換為美式英語，而不顯示此窗口，預設也會變更預覽檢查。沒有任何可轉換內容的文件將保持原樣。",
+  "SettingsForBatchConvert": "批次轉換設定。",
+  "TheSelectedLineS": "{0} 選定的行",
+  "AllLines": "所有行",
+  "ConvertBritishToAmericanEnglishSpellingsIn": "在 {0} 中將英式英語拼字轉換為美式英語拼字。",
+  "ConvertedLineSToAmericanEnglish": "將 {0} 行轉換為美式英語。",
+  "BritishToAmericanNothingToConvert": "英國人到美國人：沒有什麼好轉換的。",
+  "BritishToAmericanHasNoSettings": "英國到美國沒有設定。"
+}

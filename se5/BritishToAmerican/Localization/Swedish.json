@@ -1,0 +1,17 @@
+{
+  "BritishToAmerican": "Brittisk engelska till amerikansk engelska",
+  "Cancel": "Avbryt",
+  "Apply": "Tillämpa",
+  "SelectAll": "Markera alla",
+  "SelectNone": "Avmarkera alla",
+  "NoBritishToAmericanConversionsFoundIn": "Inga brittisk-till-amerikanska konverteringar hittades i de valda raderna.",
+  "BatchConvertSettings": "Batchkonverteringsinställningar",
+  "BritishToAmericanHasNoSettingsClick": "Brittisk till amerikansk har inga inställningar. Klicka på OK. Batch convert konverterar sedan varje brittisk stavning i varje fil till amerikansk engelska utan att visa detta fönster, samma ändrar förhandsgranskningen som standard. Filer som inte har något att konvertera lämnas som de är.",
+  "SettingsForBatchConvert": "Batchkonverteringsinställningar.",
+  "TheSelectedLineS": "den {0} valda raden(erna)",
+  "AllLines": "Alla rader",
+  "ConvertBritishToAmericanEnglishSpellingsIn": "Konvertera brittiska till amerikansk engelska stavningar i {0}.",
+  "ConvertedLineSToAmericanEnglish": "Konverterade {0} rad(er) till amerikansk engelska.",
+  "BritishToAmericanNothingToConvert": "Brittiskt till amerikanskt: inget att konvertera.",
+  "BritishToAmericanHasNoSettings": "Brittisk till amerikansk har inga inställningar."
+}

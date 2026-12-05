@@ -114,10 +114,10 @@ public sealed partial class MainViewModel : ObservableObject
         {
             if (_isConfigure)
             {
-                return "Settings for Batch convert";
+                return PluginText.Get("SettingsForBatchConvert", "Settings for Batch convert");
             }
 
-            var name = string.IsNullOrEmpty(_request.Subtitle.FileName) ? "Untitled" : Path.GetFileName(_request.Subtitle.FileName);
+            var name = string.IsNullOrEmpty(_request.Subtitle.FileName) ? PluginText.Get("Untitled", "Untitled") : Path.GetFileName(_request.Subtitle.FileName);
             var format = string.IsNullOrEmpty(_request.Subtitle.Format) ? string.Empty : $"  ·  {_request.Subtitle.Format}";
             return $"{name}{format}  ·  {_paragraphs.Count} subtitles";
         }
@@ -125,15 +125,15 @@ public sealed partial class MainViewModel : ObservableObject
 
     public bool ShowFormatWarning => !_isEbu && !_isConfigure;
     public string FormatWarning => _legacyRequest
-        ? "This Subtitle Edit version only sends SubRip to plugins, so teletext rows and the EBU header are not checked. Update Subtitle Edit for the full check."
-        : $"The subtitle is {(_request.Subtitle.Format is { Length: > 0 } f ? f : "not EBU STL")}. Header and teletext row checks need EBU STL - save as EBU STL for delivery.";
+        ? PluginText.Get("ThisSubtitleEditVersionOnlySendsSubRip", "This Subtitle Edit version only sends SubRip to plugins, so teletext rows and the EBU header are not checked. Update Subtitle Edit for the full check.")
+        : PluginText.Format("TheSubtitleIsHeaderAndTeletextRow", "The subtitle is {0}. Header and teletext row checks need EBU STL - save as EBU STL for delivery.", (_request.Subtitle.Format is { Length: > 0 } f ? f : PluginText.Get("NotEbuStl", "not EBU STL")));
 
     public bool HasFindings => FixCount + AlarmCount > 0 && !_isConfigure;
     public bool IsClean => !HasFindings && !_isConfigure;
     public bool ShowAll { get => Filter == FindingFilter.All; set { if (value) Filter = FindingFilter.All; } }
     public bool ShowFixes { get => Filter == FindingFilter.Fixes; set { if (value) Filter = FindingFilter.Fixes; } }
     public bool ShowAlarms { get => Filter == FindingFilter.Alarms; set { if (value) Filter = FindingFilter.Alarms; } }
-    public string PresetLabel => IsPreset ? "ARTE preset" : "Custom";
+    public string PresetLabel => IsPreset ? PluginText.Get("ARTEPreset", "ARTE preset") : PluginText.Get("Custom", "Custom");
     public bool HasSelection => SelectedCount > 0;
 
     partial void OnSelectedProfileChanged(ArteProfile value) => Analyze();
@@ -268,10 +268,10 @@ public sealed partial class MainViewModel : ObservableObject
     private void UpdateSelectedCount()
     {
         SelectedCount = _fixes.Count(f => f.CanBeFixed && f.Apply);
-        var frameRateNote = Math.Abs(SelectedFrameRate - 25.0) > 0.001 ? $" + {SelectedFrameRate:0.###} → 25 fps conversion" : string.Empty;
+        var frameRateNote = Math.Abs(SelectedFrameRate - 25.0) > 0.001 ? PluginText.Format("FpsConversion", " + {0:0.###} → 25 fps conversion", SelectedFrameRate) : string.Empty;
         StatusText = HasFindings
-            ? $"{SelectedCount} of {FixCount} correction(s) selected{frameRateNote}"
-            : $"No issues found{frameRateNote}";
+            ? PluginText.Format("SelectionCount", "{0} of {1} correction(s) selected{2}", SelectedCount, FixCount, frameRateNote)
+            : PluginText.Format("NoIssuesFound", "No issues found{0}", frameRateNote);
     }
 
     [RelayCommand]
@@ -382,14 +382,15 @@ public sealed partial class MainViewModel : ObservableObject
     public string BuildReport()
     {
         var sb = new StringBuilder();
-        sb.AppendLine($"ARTE check - {SelectedProfile}");
+        sb.AppendLine(PluginText.Format("ARTECheck2", "ARTE check - {0}", SelectedProfile));
         sb.AppendLine(SubtitleInfo);
-        sb.AppendLine($"{FixCount} correction(s), {AlarmCount} alarm(s)");
+        sb.AppendLine(PluginText.Format("ReportCount", "{0} correction(s), {1} alarm(s)", FixCount, AlarmCount));
         foreach (var group in _fixes.GroupBy(f => f.Group))
         {
             sb.AppendLine();
-            sb.AppendLine($"{group.Key} ({group.Count()})");
-            sb.AppendLine(new string('-', group.Key.Length + 5));
+            var heading = PluginText.Format("ReportGroup", "{0} ({1})", PluginText.Get(group.Key), group.Count());
+            sb.AppendLine(heading);
+            sb.AppendLine(new string('-', heading.Length));
             foreach (var fix in group)
             {
                 var location = fix.IndexDisplay;
@@ -398,7 +399,7 @@ public sealed partial class MainViewModel : ObservableObject
                     location += $"  {fix.TimeRange}";
                 }
 
-                sb.AppendLine($"{(fix.CanBeFixed ? "FIX  " : "ALARM")}  {location}");
+                sb.AppendLine($"{(fix.CanBeFixed ? PluginText.Get("ReportFix", "FIX  ") : PluginText.Get("ReportAlarm", "ALARM"))}  {location}");
                 sb.AppendLine($"       {fix.Reason}");
             }
         }
@@ -454,8 +455,8 @@ public sealed partial class MainViewModel : ObservableObject
         return new PluginResponse
         {
             Status = PluginStatus.Ok,
-            Message = $"ARTE check: {AppliedCount} correction(s) applied.",
-            UndoDescription = "ARTE check",
+            Message = PluginText.Format("ARTECheckCorrectionSApplied", "ARTE check: {0} correction(s) applied.", AppliedCount),
+            UndoDescription = PluginText.Get("ARTECheck", "ARTE check"),
             Subtitle = subtitle,
             Settings = BuildSettings(),
             SettingsVersion = SettingsVersion,
@@ -478,13 +479,13 @@ public sealed partial class MainViewModel : ObservableObject
             return new PluginResponse
             {
                 Status = PluginStatus.Ok,
-                Message = AlarmCount > 0 ? $"ARTE check: no corrections, {AlarmCount} alarm(s)." : "ARTE check: no issues found.",
+                Message = AlarmCount > 0 ? PluginText.Format("ARTECheckNoCorrectionsAlarmS", "ARTE check: no corrections, {0} alarm(s).", AlarmCount) : PluginText.Get("ARTECheckNoIssuesFound", "ARTE check: no issues found."),
             };
         }
 
         var response = BuildOkResponse();
         response.Message = AlarmCount > 0
-            ? $"ARTE check: {AppliedCount} correction(s) applied, {AlarmCount} alarm(s) need a manual edit."
+            ? PluginText.Format("ARTECheckCorrectionSAppliedAlarmS", "ARTE check: {0} correction(s) applied, {1} alarm(s) need a manual edit.", AppliedCount, AlarmCount)
             : response.Message;
         return response;
     }

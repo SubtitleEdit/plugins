@@ -1,0 +1,22 @@
+{
+  "SplitDialogs": "Pisahkan dialog subtitle berdasarkan pembicara",
+  "Cancel": "Batal",
+  "Apply": "Terapkan",
+  "OnlySplitWhereTheLineBeforeThe": "Hanya pisahkan ketika garis sebelum tanda hubung mengakhiri kalimat",
+  "GapBetweenLinesMs": "Jarak antar garis (ms)",
+  "SelectAll": "Pilih semua",
+  "SelectNone": "Batalkan pilihan",
+  "BatchConvertSettings": "Pengaturan konversi batch",
+  "SetTheOptionsAboveAndClickOK": "Atur opsi di atas dan klik OK. Konversi batch kemudian membagi setiap baris dialog di setiap file tanpa menampilkan jendela ini - sama seperti mengklik Terapkan di sini dengan semua baris dicentang.",
+  "Before": "Sebelum",
+  "After": "Sesudah",
+  "SplitDialogsNoDialogLinesFound": "Dialog terpisah: tidak ditemukan baris dialog.",
+  "SplitDialogLineSIntoLines": "Pisahkan baris dialog {0} menjadi baris {1}.",
+  "TheSelectedLineS": "{0} baris yang dipilih",
+  "AllLines": "Semua baris",
+  "DialogLinesFoundInEachCheckedLine": "Baris dialog ditemukan di {0}. Setiap baris yang dicentang menjadi satu subjudul per pembicara, tanpa tanda hubung, dan waktunya dibagi berdasarkan panjang teks.",
+  "SettingsForBatchConvert": "Pengaturan konversi batch.",
+  "UsedForEveryFileInBatchConvert": "Digunakan untuk setiap file dalam konversi Batch",
+  "NoDialogLinesFoundIn": "Tidak ada baris dialog yang ditemukan di {0}.",
+  "OfDialogLineSSelectedSubtitleLine": "{0} dari {1} baris dialog dipilih - {2} baris subtitle akan ditambahkan."
+}

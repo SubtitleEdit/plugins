@@ -1,0 +1,14 @@
+{
+  "TypewriterEffect": "Machine à écrire",
+  "Cancel": "Annuler",
+  "OK": "OK",
+  "BatchConvertSettings": "Paramètres de conversion par lots",
+  "SetTheEndDelayAndClickOK": "Définissez le délai de fin et cliquez sur OK. La conversion par lots applique ensuite l'effet machine à écrire à chaque ligne de chaque fichier sans afficher cette fenêtre.",
+  "EndDelaySeconds": "Délai de fin (secondes)",
+  "AfterTheLastCharacterAppearsTheFull": "Après l'apparition du dernier caractère, la ligne complète reste à l'écran longtemps avant l'heure de fin d'origine.",
+  "EachOfTheSelectedLineSWill": "Chacune des lignes {0} sélectionnées sera découpée en plusieurs lignes courtes qui dévoileront progressivement le texte.",
+  "EveryLineWillBeSplitIntoSeveral": "Chaque ligne sera divisée en plusieurs lignes courtes qui dévoileront progressivement le texte.",
+  "NoLinesChanged": "Aucune ligne n'a été modifiée.",
+  "TypewriterAppliedToLineS": "Machine à écrire appliquée aux lignes {0}.",
+  "TypewriterEffectNoLinesChanged": "Effet machine à écrire : aucune ligne modifiée."
+}

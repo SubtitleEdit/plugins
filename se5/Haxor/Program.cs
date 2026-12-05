@@ -1,3 +1,4 @@
+using SubtitleEdit.Plugins.Shared;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
@@ -44,9 +45,11 @@ if (request is null || string.IsNullOrEmpty(request.ResponseFilePath))
     return 1;
 }
 
+PluginText.Initialize(typeof(SubtitleEdit.Plugins.Haxor.PluginRequest).Assembly, request.UiLanguage);
+
 if (request.RequestType == "configure")
 {
-    var configureResponse = new PluginResponse { Status = "ok", Message = "Haxor has no settings." };
+    var configureResponse = new PluginResponse { Status = "ok", Message = PluginText.Get("HaxorHasNoSettings", "Haxor has no settings.") };
     File.WriteAllText(request.ResponseFilePath, JsonSerializer.Serialize(configureResponse, jsonOptions));
     return 0;
 }
@@ -93,8 +96,8 @@ for (var i = 0; i < lines.Length; i++)
 var response = new PluginResponse
 {
     Status = "ok",
-    Message = count == 0 ? "No lines changed." : $"Translated {count} line(s) to haxor.",
-    UndoDescription = "Haxor 1.0.0",
+    Message = count == 0 ? PluginText.Get("NoLinesChanged", "No lines changed.") : PluginText.Format("TranslatedLineSToHaxor", "Translated {0} line(s) to haxor.", count),
+    UndoDescription = PluginText.Get("Haxor", "Haxor 1.0.0"),
     Subtitle = new PluginSubtitle
     {
         Format = "SubRip",

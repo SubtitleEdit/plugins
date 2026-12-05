@@ -1,0 +1,22 @@
+{
+  "SplitDialogs": "Dela undertextdialoger efter talare",
+  "Cancel": "Avbryt",
+  "Apply": "Tillämpa",
+  "OnlySplitWhereTheLineBeforeThe": "Dela bara där raden före bindestrecket slutar en mening",
+  "GapBetweenLinesMs": "Glapp mellan rader (ms)",
+  "SelectAll": "Markera alla",
+  "SelectNone": "Avmarkera alla",
+  "BatchConvertSettings": "Batchkonverteringsinställningar",
+  "SetTheOptionsAboveAndClickOK": "Ställ in alternativen ovan och klicka på OK. Batchkonverter delar sedan upp varje dialograd i varje fil utan att visa det här fönstret - på samma sätt som att klicka på Verkställ här med alla rader markerade.",
+  "Before": "Före",
+  "After": "Efter",
+  "SplitDialogsNoDialogLinesFound": "Dela dialogrutor: inga dialograder hittades.",
+  "SplitDialogLineSIntoLines": "Dela upp {0} dialograd(er) i {1} rader.",
+  "TheSelectedLineS": "den {0} valda raden(erna)",
+  "AllLines": "Alla rader",
+  "DialogLinesFoundInEachCheckedLine": "Dialograder finns i {0}. Varje markerad rad blir en undertext per talare, utan bindestreck, och dess tid delas ut efter textlängd.",
+  "SettingsForBatchConvert": "Batchkonverteringsinställningar.",
+  "UsedForEveryFileInBatchConvert": "Används för varje fil i Batch-konvertering",
+  "NoDialogLinesFoundIn": "Inga dialograder hittades i {0}.",
+  "OfDialogLineSSelectedSubtitleLine": "{0} av {1} dialograd(er) markerade - {2} undertextrad(er) kommer att läggas till."
+}

@@ -1,0 +1,17 @@
+{
+  "BritishToAmerican": "Bahasa Inggris British ke Bahasa Inggris Amerika",
+  "Cancel": "Batal",
+  "Apply": "Terapkan",
+  "SelectAll": "Pilih semua",
+  "SelectNone": "Batalkan pilihan",
+  "NoBritishToAmericanConversionsFoundIn": "Tidak ditemukan konversi Inggris-Amerika pada baris yang dipilih.",
+  "BatchConvertSettings": "Pengaturan konversi batch",
+  "BritishToAmericanHasNoSettingsClick": "Inggris ke Amerika tidak memiliki pengaturan. Klik Oke. Konversi batch kemudian mengonversi setiap ejaan bahasa Inggris di setiap file ke bahasa Inggris Amerika tanpa menampilkan jendela ini, hal yang sama mengubah pemeriksaan pratinjau secara default. File yang tidak perlu dikonversi dibiarkan apa adanya.",
+  "SettingsForBatchConvert": "Pengaturan konversi batch.",
+  "TheSelectedLineS": "{0} baris yang dipilih",
+  "AllLines": "Semua baris",
+  "ConvertBritishToAmericanEnglishSpellingsIn": "Ubah ejaan Bahasa Inggris British ke Bahasa Inggris Amerika di {0}.",
+  "ConvertedLineSToAmericanEnglish": "Mengonversi baris {0} ke bahasa Inggris Amerika.",
+  "BritishToAmericanNothingToConvert": "Inggris ke Amerika: tidak ada yang perlu diubah.",
+  "BritishToAmericanHasNoSettings": "Inggris ke Amerika tidak memiliki pengaturan."
+}

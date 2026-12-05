@@ -58,7 +58,7 @@ public partial class MainWindow : Window
         }
         catch (Exception exception)
         {
-            Debug.WriteLine("Could not open homepage: " + exception.Message);
+            Debug.WriteLine(PluginText.Get("CouldNotOpenHomepage", "Could not open homepage: ") + exception.Message);
         }
     }
 
@@ -76,7 +76,7 @@ public partial class MainWindow : Window
         }
         catch (Exception exception)
         {
-            App.Response = new PluginResponse { Status = PluginStatus.Error, Message = "Persian Subtitle Fixes failed: " + exception.Message };
+            App.Response = new PluginResponse { Status = PluginStatus.Error, Message = PluginText.Get("PersianSubtitleFixesFailed", "Persian Subtitle Fixes failed: ") + exception.Message };
         }
 
         Close();

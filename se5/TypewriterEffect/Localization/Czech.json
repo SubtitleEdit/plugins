@@ -1,0 +1,14 @@
+{
+  "TypewriterEffect": "Psací stroj",
+  "Cancel": "Zrušit",
+  "OK": "OK",
+  "BatchConvertSettings": "Nastavení dávkového převodu",
+  "SetTheEndDelayAndClickOK": "Nastavte zpoždění ukončení a klepněte na OK. Dávkový převod pak aplikuje efekt psacího stroje na každý řádek v každém souboru bez zobrazení tohoto okna.",
+  "EndDelaySeconds": "Zpoždění konce (sekundy)",
+  "AfterTheLastCharacterAppearsTheFull": "Poté, co se objeví poslední znak, celý řádek zůstane na obrazovce dlouho před původním časem ukončení.",
+  "EachOfTheSelectedLineSWill": "Každý z vybraných řádků {0} bude rozdělen do několika krátkých řádků, které postupně odkrývají text.",
+  "EveryLineWillBeSplitIntoSeveral": "Každý řádek bude rozdělen do několika krátkých řádků, které postupně odkrývají text.",
+  "NoLinesChanged": "Žádné řádky se nezměnily.",
+  "TypewriterAppliedToLineS": "Psací stroj aplikován na řádek(y) {0}.",
+  "TypewriterEffectNoLinesChanged": "Efekt psacího stroje: nezměnily se žádné řádky."
+}

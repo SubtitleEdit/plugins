@@ -86,7 +86,7 @@ public partial class MainWindow : Window
         }
         catch (Exception exception)
         {
-            App.Response = new PluginResponse { Status = PluginStatus.Error, Message = "ASSA tag check failed: " + exception.Message };
+            App.Response = new PluginResponse { Status = PluginStatus.Error, Message = PluginText.Get("ASSATagCheckFailed", "ASSA tag check failed: ") + exception.Message };
         }
 
         Close();

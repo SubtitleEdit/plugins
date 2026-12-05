@@ -1,0 +1,14 @@
+{
+  "TypewriterEffect": "מכונת כתיבה",
+  "Cancel": "ביטול",
+  "OK": "אישור",
+  "BatchConvertSettings": "הגדרות המרת אצווה",
+  "SetTheEndDelayAndClickOK": "הגדר את השהיית הסיום ולחץ על אישור. המרת אצווה מחילה את אפקט מכונת הכתיבה על כל שורה בכל קובץ מבלי להציג חלון זה.",
+  "EndDelaySeconds": "עיכוב סיום (שניות)",
+  "AfterTheLastCharacterAppearsTheFull": "לאחר הופעת הדמות האחרונה, השורה המלאה נשארת על המסך זמן רב לפני שעת הסיום המקורית.",
+  "EachOfTheSelectedLineSWill": "כל אחת מהשורות שנבחרו {0} תפוצל למספר שורות קצרות החושפות את הטקסט בהדרגה.",
+  "EveryLineWillBeSplitIntoSeveral": "כל שורה תפוצל למספר שורות קצרות החושפות את הטקסט בהדרגה.",
+  "NoLinesChanged": "לא השתנו שורות.",
+  "TypewriterAppliedToLineS": "מכונת כתיבה הוחלה על שורות {0}.",
+  "TypewriterEffectNoLinesChanged": "אפקט מכונת כתיבה: לא השתנו שורות."
+}

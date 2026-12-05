@@ -1,0 +1,17 @@
+{
+  "BritishToAmerican": "אנגלית בריטית לאנגלית אמריקאית",
+  "Cancel": "ביטול",
+  "Apply": "החל",
+  "SelectAll": "בחר הכל",
+  "SelectNone": "בטל בחירה",
+  "NoBritishToAmericanConversionsFoundIn": "לא נמצאו המרות בריטיות לאמריקאים בשורות שנבחרו.",
+  "BatchConvertSettings": "הגדרות המרת אצווה",
+  "BritishToAmericanHasNoSettingsClick": "מאנגלית לאמריקאית אין הגדרות. לחץ על אישור. המרת אצווה ממירה כל איות בריטי בכל קובץ לאנגלית אמריקאית מבלי להציג את החלון הזה, אותו הדבר משנה את בדיקת התצוגה המקדימה כברירת מחדל. קבצים שאין להם מה להמיר נשארים כפי שהם.",
+  "SettingsForBatchConvert": "הגדרות המרת אצווה.",
+  "TheSelectedLineS": "השורות שנבחרו {0}",
+  "AllLines": "כל השורות",
+  "ConvertBritishToAmericanEnglishSpellingsIn": "המר איות בריטית לאנגלית אמריקאית ב-{0}.",
+  "ConvertedLineSToAmericanEnglish": "המרה {0} שורות לאנגלית אמריקאית.",
+  "BritishToAmericanNothingToConvert": "בריטי לאמריקני: אין מה להמיר.",
+  "BritishToAmericanHasNoSettings": "מאנגלית לאמריקאית אין הגדרות."
+}
