@@ -1,5 +1,5 @@
 {
-  "plugins": [
+"plugins": [
     {
       "name": "Brazilian to European Portuguese",
       "description": "Converts Brazilian Portuguese (pt-BR) to European Portuguese (pt-PT), with complement-aware vocabulary, personal infinitives, guarded clause agreement and idioms, optional conversational style, dialogue controls and grammar review. Shows a checkable preview of changes and their rule stages.",
@@ -7,6 +7,12 @@
       "author": "Subtitle Edit",
       "url": "https://github.com/SubtitleEdit/plugins/tree/main/se5/BrazilianToEuropeanPortuguese",
       "date": "2026-11-20",
+      "translations": {
+        "Japanese": {
+          "name": "ブラジル・ポルトガル語を欧州ポルトガル語に変換",
+          "description": "ブラジル・ポルトガル語（pt-BR）をヨーロッパ・ポルトガル語（pt-PT）に変換します。補語に応じた語彙の使い分け、人称付き不定詞、従属節の動詞の一致や慣用表現への配慮に対応し、会話調のスタイルも選択できます。会話文の調整や文法チェックも行います。変更内容と適用ルールの段階を確認できるプレビューを表示します。"
+        }
+      },
       "minSeVersion": "5.0.0",
       "downloads": {
         "win-x64": "https://github.com/SubtitleEdit/plugins/releases/download/se5-brazilian-to-european-portuguese-v1.9/BrazilianToEuropeanPortuguese-win-x64.zip",
@@ -115,8 +121,8 @@
           "description": "Spaziatura della punteggiatura francese: uno spazio senza interruzione prima di ; : ! ? (solo: per il Canada) e all'interno di « », \"text\" in « testo » e ... in …. Lascia stare orari, indirizzi web e tag. Mostra un'anteprima prima/dopo controllabile, in francese quando la modifica dei sottotitoli viene eseguita in francese."
         },
         "Japanese": {
-          "name": "フランス語の組版",
-          "description": "フランス語の句読点まわりの空白を整えます。; : ! ? の前（カナダ式では : の前のみ）と « » の内側に改行しない空白を入れ、引用符を « » に、3 点リーダーを … に変換します。時刻、URL、タグはそのままです。変更前後を比較し、適用する変更を選べます。"
+          "name": "フランス語組版の調整",
+          "description": "フランス語の句読点や引用符の前後のスペースを整えます。; : ! ? の前（カナダ式では : の前のみ）と « » の内側に改行しないスペースを挿入し、引用符を « » に、三点リーダーを … に変換します。時刻、URL、タグは変更しません。変更前後を比較して、適用する変更を選択できます。"
         },
         "Korean": {
           "name": "프랑스어 타이포그래피",
@@ -279,7 +285,7 @@
         },
         "Japanese": {
           "name": "聴覚障害者向け字幕の大文字・小文字変換",
-          "description": "丸括弧や角括弧内の効果音・感情表現と、コロンの前の話者名を変換します。大文字、小文字、単語や文の先頭を大文字にする形式、大文字と小文字の反転を選べます。変更前後を比較し、適用する変更を選べます。"
+          "description": "丸括弧や角括弧内の効果音・感情表現、およびコロンの前にある話者名の大文字・小文字を変換します。すべて大文字、すべて小文字、単語の先頭のみ大文字、文の先頭のみ大文字、大文字と小文字の反転から選べます。変更前後を比較して、適用する変更を選択できます。"
         },
         "Korean": {
           "name": "청각 장애인을 위한 대문자 캡션",
@@ -441,8 +447,8 @@
           "description": "Unisce i sottotitoli con due o più righe brevi in ​​un'unica riga quando il risultato rientra in una lunghezza massima (tag non conteggiati). Può saltare dialoghi, stati d'animo e narratori. Mostra un'anteprima prima/dopo controllabile."
         },
         "Japanese": {
-          "name": "行の改行解除",
-          "description": "タグを除いた文字数が上限以内に収まる場合、複数の短い行を 1 行にまとめます。会話、感情表現、ナレーター名を対象外にできます。変更前後を比較し、適用する変更を選べます。"
+          "name": "短い字幕行を結合",
+          "description": "タグを除いた文字数が指定した上限以内に収まる場合、複数の短い行を 1 行にまとめます。会話、感情表現、ナレーター名は対象外にできます。変更前後を比較して、適用する変更を選択できます。"
         },
         "Korean": {
           "name": "자막의 줄 바꿈 제거",
@@ -604,8 +610,8 @@
           "description": "Rimuove lo spazio dopo un trattino di dialogo all'inizio di una riga: \"- Hi!\" diventa \"-Hi!\". Funziona dopo che tag come <i> e ASSA sovrascrivono i tag e lascia solo \"- 5\". Mostra un'anteprima prima/dopo controllabile."
         },
         "Japanese": {
-          "name": "会話のハイフン後の空白を削除",
-          "description": "行頭の会話用ハイフンの後にある空白を削除します。たとえば「- Hi!」を「-Hi!」にします。<i> や ASSA の上書きタグの直後にも対応し、「- 5」などはそのままです。変更前後を比較し、適用する変更を選べます。"
+          "name": "会話行のハイフン後の空白を削除",
+          "description": "行頭にある会話用ハイフンの後の空白を削除します。たとえば「- Hi!」を「-Hi!」にします。<i> や ASSA の上書きタグの直後にある空白にも対応します。「- 5」など、数字の前の空白は削除しません。変更前後を比較して、適用する変更を選択できます。"
         },
         "Korean": {
           "name": "대화 대시 뒤의 공백 제거",
@@ -768,7 +774,7 @@
         },
         "Japanese": {
           "name": "聴覚障害者向け字幕の色分け",
-          "description": "話者名、丸括弧や角括弧内の感情表現、♪ が付いた音楽の行に <font> タグで色を付けます。項目ごとに色を選んだり、すべての文字色を解除したりできます。プレビューで色を確認し、適用する変更を選べます。"
+          "description": "話者名、丸括弧や角括弧内の感情表現、♪ の付いた音楽行に <font> タグで色を付けます。項目ごとに色を選択でき、すべての文字色指定を解除することもできます。プレビューで色を確認し、適用する変更を選択できます。"
         },
         "Korean": {
           "name": "청각 장애인을 위한 색상 코드 캡션",
@@ -930,8 +936,8 @@
           "description": "Trova e corregge i tag di override ASSA non funzionanti (parentesi graffe non chiuse, parentesi mancanti, colori HTML, tag sconosciuti o digitati in modo errato), avvisa in caso di stili non definiti, \\pos/\\an duplicati, dissolvenze troppo lunghe e caratteri mancanti e riordina i tag che non fanno nulla, come </i><i>, {\\i0}{\\i1} o un colore impostato due volte. Controllabile prima/dopo l'anteprima."
         },
         "Japanese": {
-          "name": "ASSA タグのチェック",
-          "description": "閉じ括弧の欠落やタグ名の誤りなど、ASSA の上書きタグの問題を検出して修正します。未定義のスタイル、重複する位置・配置指定、長すぎるフェード、未インストールのフォントを警告し、効果のないタグを整理します。変更前後を比較し、適用する変更を選べます。"
+          "name": "ASSAタグのチェック",
+          "description": "閉じ括弧の欠落やタグ名の誤りなど、ASSAの上書きタグに関する問題を検出して修正します。未定義のスタイル、重複する位置・配置指定、長すぎるフェード、未インストールのフォントについて警告し、効果のないタグを整理します。変更前後を比較して、適用する変更を選択できます。"
         },
         "Korean": {
           "name": "ASSA 자막 태그 확인",
@@ -1094,7 +1100,7 @@
         },
         "Japanese": {
           "name": "文字化けを修正",
-          "description": "UTF-8 の字幕を誤った文字コードで読み込んだために起きた文字化けを修正します。文字化けの後で小文字に変換されたテキストにも対応します。変更前後を比較し、適用する変更を選べます。"
+          "description": "UTF-8の字幕を誤った文字コードで読み込んだことによる文字化けを修正します。文字化けした後に小文字へ変換されたテキストにも対応します。変更前後を比較して、適用する変更を選択できます。"
         },
         "Korean": {
           "name": "텍스트 인코딩 오류 수정",
@@ -1257,7 +1263,7 @@
         },
         "Japanese": {
           "name": "不適切な単語を伏せる",
-          "description": "不適切な単語を記号（#@!?$%&）、指定した伏せ字、またはランダムに選んだ別の単語に置き換えます。対象の単語を赤で強調することもできます。"
+          "description": "不適切な単語を記号（#@!?$%&）、指定した文字列、またはランダムに選んだ別の単語に置き換えます。対象の単語を赤色で強調表示することもできます。"
         },
         "Korean": {
           "name": "불쾌한 단어를 검열하세요.",
@@ -1419,8 +1425,8 @@
           "description": "Converte l'ortografia dell'inglese britannico in inglese americano nel sottotitolo. Mostra un'anteprima controllabile di ogni modifica proposta."
         },
         "Japanese": {
-          "name": "イギリス英語からアメリカ英語へ",
-          "description": "字幕内のイギリス英語の綴りをアメリカ英語に変換します。プレビューで適用する変更を選べます。"
+          "name": "イギリス英語→アメリカ英語",
+          "description": "字幕内のイギリス英語の綴りをアメリカ英語の綴りに変換します。プレビューで変更内容を確認し、適用する変更を選択できます。"
         },
         "Korean": {
           "name": "영국 영어에서 미국 영어로",
@@ -1582,8 +1588,8 @@
           "description": "Converte l'ortografia dell'inglese americano in inglese britannico nel sottotitolo. Mostra un'anteprima controllabile di ogni modifica proposta. Supporta un elenco di parole locali per le tue parole, quelle integrate ignorate e frasi da conservare (ad esempio \"por favor\")."
         },
         "Japanese": {
-          "name": "アメリカ英語からイギリス英語へ",
-          "description": "字幕内のアメリカ英語の綴りをイギリス英語に変換します。プレビューで適用する変更を選べます。独自の単語を登録したり、既定の変換を無効にしたり、変換しない語句を指定したりできます。"
+          "name": "アメリカ英語→イギリス英語",
+          "description": "字幕内のアメリカ英語の綴りをイギリス英語の綴りに変換します。プレビューで変更内容を確認し、適用する変更を選択できます。独自の単語を登録したり、既定の変換を無効にしたり、変換しない語句を指定したりできます。"
         },
         "Korean": {
           "name": "미국 영어에서 영국 영어로",
@@ -1745,8 +1751,8 @@
           "description": "Divide ciascuna riga del sottotitolo in brevi parti temporizzate che rivelano progressivamente il testo, carattere per carattere."
         },
         "Japanese": {
-          "name": "タイプライター",
-          "description": "字幕を短い表示区間に分割し、テキストが 1 文字ずつ表示されるようにします。"
+          "name": "タイプライター効果",
+          "description": "字幕を短い表示時間に分割し、文字が 1 文字ずつ表示されるようにします。"
         },
         "Korean": {
           "name": "타자기",
@@ -1908,8 +1914,8 @@
           "description": "Traduce il testo delle righe selezionate (o di tutte le righe) in haxor."
         },
         "Japanese": {
-          "name": "Haxor 文字に変換",
-          "description": "選択した字幕、またはすべての字幕を Haxor（数字や記号を使った表記）に変換します。"
+          "name": "Haxor（ハッカー風文字）に変換",
+          "description": "選択した字幕、またはすべての字幕を Haxor（数字や記号を使ったハッカー風の表記）に変換します。"
         },
         "Korean": {
           "name": "Haxor",
@@ -2071,8 +2077,8 @@
           "description": "Rileva i caratteri non ANSI nei sottotitoli e consente di rimuoverli o sostituirli ciascuno. Mostra un'anteprima controllabile con il conteggio e i numeri di riga per carattere."
         },
         "Japanese": {
-          "name": "Unicode 文字を削除",
-          "description": "ANSI の範囲外の文字を検出し、文字ごとに削除または置換できます。プレビューには各文字の出現回数と行番号が表示されます。"
+          "name": "Unicode文字を削除",
+          "description": "ANSIの範囲外にある文字を検出し、文字ごとに削除または置換できます。プレビューには、各文字の出現回数と行番号が表示されます。"
         },
         "Korean": {
           "name": "유니코드 문자 제거",
@@ -2235,7 +2241,7 @@
         },
         "Japanese": {
           "name": "会話を話者ごとに分割",
-          "description": "ハイフンで区切られた会話を話者ごとの字幕に分割します。ハイフンを削除し、文字数に応じて表示時間を配分します。プレビューで適用する分割を選べます。"
+          "description": "ハイフンで区切られた複数の発言を、話者ごとの字幕に分割します。ハイフンを削除し、文字数に応じて表示時間を配分します。プレビューで分割内容を確認し、適用するものを選択できます。"
         },
         "Korean": {
           "name": "화자별로 자막 대화 분할",
@@ -2397,8 +2403,8 @@
           "description": "Controlla e corregge i sottotitoli del televideo EBU STL per la consegna ARTE: intestazione, sottotitolo di controllo vuoto, fotogrammi a 25 fps, durate, spazi vuoti, righe, colori e caratteri per riga. Le correzioni sono previste e selezionabili; i problemi che richiedono una modifica manuale sono elencati come allarmi."
         },
         "Japanese": {
-          "name": "ARTE 向け字幕のチェック",
-          "description": "ARTE 納品用の EBU STL テレテキスト字幕をチェックして修正します。ヘッダー、空白の制御字幕、25 fps のフレーム、表示時間、字幕間隔、行、色、1 行あたりの文字数を確認します。修正内容をプレビューで選択でき、手動で修正が必要な箇所は警告として一覧に表示されます。"
+          "name": "ARTE向け字幕のチェック",
+          "description": "ARTEの納品基準に沿って、EBU STL形式のテレテキスト字幕をチェック・修正します。ヘッダー、空白の制御字幕、25 fpsのフレーム、表示時間、字幕間隔、行数、色、1行あたりの文字数を確認します。修正内容はプレビューで選択でき、手動修正が必要な箇所は警告として一覧表示されます。"
         },
         "Korean": {
           "name": "ARTE 자막 확인",
@@ -2561,7 +2567,7 @@
         },
         "Japanese": {
           "name": "ペルシア語字幕の修正",
-          "description": "12 分類、1,500 件以上のルールでペルシア語字幕のよくある誤りを修正します。アラビア文字からペルシア文字への変換、空白、ゼロ幅非接合子、句読点、会話用ハイフン、略語、OCR の誤りなどに対応します。差分を確認し、適用する変更を選べます。ルール作成は Mohammad Sasan（msasanmh）です。"
+          "description": "12の分類、1,500件以上のルールに基づき、ペルシア語字幕によくある誤りを修正します。アラビア文字からペルシア文字への変換、空白、ゼロ幅非接合子、句読点、会話用ハイフン、略語、OCRの誤認識などに対応します。変更箇所を確認し、適用する変更を選択できます。ルール作成者：Mohammad Sasan（msasanmh）。"
         },
         "Korean": {
           "name": "페르시아어 자막 수정",
@@ -2724,7 +2730,7 @@
         },
         "Japanese": {
           "name": "斜体タグを行ごとに設定",
-          "description": "斜体タグを字幕全体に 1 組付ける形式と、行ごとに付ける形式を切り替えます。タグまたは斜体で表示したプレビューで適用する変更を選べます。"
+          "description": "斜体タグを字幕全体に1組だけ付ける形式と、各行に個別に付ける形式を切り替えます。タグの状態、または斜体表示のプレビューを確認して、適用する変更を選択できます。"
         },
         "Korean": {
           "name": "각 자막 줄의 기울임꼴 태그",
@@ -2887,7 +2893,7 @@
         },
         "Japanese": {
           "name": "字幕の文字体系を変換",
-          "description": "セルビア語、モンテネグロ語、マケドニア語、ウズベク語のキリル文字とラテン文字を相互に変換します。ロシア語、ウクライナ語、ベラルーシ語、ブルガリア語、カザフ語、ギリシャ語、韓国語はラテン文字に変換できます。言語を検出し、タグ、URL、指定した単語を保持します。プレビューで適用する変更を選べます。"
+          "description": "セルビア語、モンテネグロ語、マケドニア語、ウズベク語のキリル文字とラテン文字を相互に変換します。ロシア語、ウクライナ語、ベラルーシ語、ブルガリア語、カザフ語、ギリシャ語、韓国語はラテン文字に変換できます。言語を自動検出し、タグ、URL、指定した単語は変換せずに保持します。プレビューで変更内容を確認し、適用する変更を選択できます。"
         },
         "Korean": {
           "name": "자막 음역",
