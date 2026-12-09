@@ -2956,6 +2956,169 @@
           "description": "Chuyển đổi văn bản phụ đề giữa các tập lệnh: tiếng Serbia, tiếng Montenegro, tiếng Macedonia và tiếng Uzbek Cyrillic ↔ tiếng Latin và tiếng Nga, tiếng Ukraina, tiếng Belarus, tiếng Bungari, tiếng Kazakhstan, tiếng Hy Lạp và tiếng Hàn sang tiếng Latin. Phát hiện ngôn ngữ, giữ thẻ, URL và các từ đã chọn, đồng thời hiển thị bản xem trước có thể kiểm tra."
         }
       }
+    },
+    {
+      "name": "Korean Spell Check",
+      "description": "Check Korean (한국어) subtitles for spacing and spelling (띄어쓰기, 맞춤법). Review and edit suggestions before applying them to selected lines or the entire subtitle. Works offline with the bundled Kiwi model.",
+      "version": "1.0.0",
+      "author": "12시27분 (@12si27)",
+      "url": "https://github.com/SubtitleEdit/plugins/tree/main/se5/KoreanSpellCheck",
+      "date": "2026-12-09",
+      "minSeVersion": "5.4.0",
+      "downloads": {
+        "win-x64": "https://github.com/SubtitleEdit/plugins/releases/download/se5-korean-spell-check-v1.0/KoreanSpellCheck-win-x64.zip",
+        "win-arm64": "https://github.com/SubtitleEdit/plugins/releases/download/se5-korean-spell-check-v1.0/KoreanSpellCheck-win-arm64.zip",
+        "linux-x64": "https://github.com/SubtitleEdit/plugins/releases/download/se5-korean-spell-check-v1.0/KoreanSpellCheck-linux-x64.zip",
+        "linux-arm64": "https://github.com/SubtitleEdit/plugins/releases/download/se5-korean-spell-check-v1.0/KoreanSpellCheck-linux-arm64.zip",
+        "osx-x64": "https://github.com/SubtitleEdit/plugins/releases/download/se5-korean-spell-check-v1.0/KoreanSpellCheck-osx-x64.zip",
+        "osx-arm64": "https://github.com/SubtitleEdit/plugins/releases/download/se5-korean-spell-check-v1.0/KoreanSpellCheck-osx-arm64.zip"
+      },
+      "translations": {
+        "Arabic": {
+          "name": "التدقيق الإملائي الكوري",
+          "description": "يفحص الترجمات الكورية بحثًا عن أخطاء المسافات والإملاء. راجع الاقتراحات وعدّلها قبل تطبيقها على الأسطر المحددة أو على الترجمة كاملة. يعمل دون اتصال بالإنترنت باستخدام نموذج Kiwi المرفق."
+        },
+        "Azerbaijani": {
+          "name": "Koreya dili orfoqrafiya yoxlaması",
+          "description": "Koreya dilində altyazıları boşluq və orfoqrafiya səhvlərinə görə yoxlayır. Təklifləri seçilmiş sətirlərə və ya bütün altyazıya tətbiq etməzdən əvvəl nəzərdən keçirin və redaktə edin. Daxil edilmiş Kiwi modeli ilə oflayn işləyir."
+        },
+        "Bulgarian": {
+          "name": "Корейска проверка на правописа",
+          "description": "Проверява корейски субтитри за интервали и правопис. Прегледайте и редактирайте предложенията, преди да ги приложите към избраните редове или към целия субтитър. Работи офлайн с включения модел Kiwi."
+        },
+        "Catalan": {
+          "name": "Corrector ortogràfic coreà",
+          "description": "Comprova els subtítols en coreà per a espais i ortografia. Reviseu i editeu els suggeriments abans d'aplicar-los a les línies seleccionades o a tot el subtítol. Funciona sense connexió amb el model Kiwi inclòs."
+        },
+        "Central Kurdish": {
+          "name": "پشکنینی ڕێنووسی کۆری",
+          "description": "ژێرنووسە کۆرییەکان بۆ بۆشایی و ڕێنووس دەپشکنێت. پێشنیارەکان پێداچوونەوە و دەستکاری بکە پێش ئەوەی بیانسەپێنیت بەسەر هێڵە دیاریکراوەکان یان هەموو ژێرنووسەکەدا. بەبێ ئینتەرنێت کار دەکات بە مۆدێلی Kiwi ی لەگەڵدا."
+        },
+        "ChineseSimplified": {
+          "name": "韩语拼写检查",
+          "description": "检查韩语字幕的空格和拼写。在将建议应用到所选行或整个字幕之前，可以查看并编辑这些建议。使用内置的 Kiwi 模型离线运行。"
+        },
+        "ChineseTraditional": {
+          "name": "韓語拼字檢查",
+          "description": "檢查韓語字幕的空格與拼字。在將建議套用到所選行或整個字幕之前，可以檢視並編輯這些建議。使用內建的 Kiwi 模型離線執行。"
+        },
+        "Croatian": {
+          "name": "Korejska provjera pravopisa",
+          "description": "Provjerava korejske titlove na razmake i pravopis. Pregledajte i uredite prijedloge prije primjene na odabrane retke ili cijeli titl. Radi izvanmrežno s priloženim modelom Kiwi."
+        },
+        "Czech": {
+          "name": "Korejská kontrola pravopisu",
+          "description": "Kontroluje korejské titulky z hlediska mezer a pravopisu. Návrhy si před použitím na vybrané řádky nebo celé titulky můžete prohlédnout a upravit. Funguje offline s přiloženým modelem Kiwi."
+        },
+        "Danish": {
+          "name": "Koreansk stavekontrol",
+          "description": "Kontrollerer koreanske undertekster for mellemrum og stavning. Gennemse og redigér forslag, før de anvendes på de valgte linjer eller hele underteksten. Virker offline med den medfølgende Kiwi-model."
+        },
+        "Dutch": {
+          "name": "Koreaanse spellingcontrole",
+          "description": "Controleert Koreaanse ondertitels op spaties en spelling. Bekijk en bewerk suggesties voordat je ze toepast op de geselecteerde regels of de hele ondertitel. Werkt offline met het meegeleverde Kiwi-model."
+        },
+        "English": {
+          "name": "Korean Spell Check",
+          "description": "Check Korean subtitles for spacing and spelling. Review and edit suggestions before applying them to selected lines or the entire subtitle. Works offline with the bundled Kiwi model."
+        },
+        "Finnish": {
+          "name": "Korean oikoluku",
+          "description": "Tarkistaa korealaisten tekstitysten välilyönnit ja oikeinkirjoituksen. Tarkastele ja muokkaa ehdotuksia ennen niiden käyttämistä valituille riveille tai koko tekstitykseen. Toimii ilman verkkoyhteyttä mukana tulevalla Kiwi-mallilla."
+        },
+        "French": {
+          "name": "Correcteur orthographique coréen",
+          "description": "Vérifie les espaces et l'orthographe des sous-titres coréens. Examinez et modifiez les suggestions avant de les appliquer aux lignes sélectionnées ou à tout le sous-titre. Fonctionne hors ligne avec le modèle Kiwi inclus."
+        },
+        "German": {
+          "name": "Koreanische Rechtschreibprüfung",
+          "description": "Prüft koreanische Untertitel auf Leerzeichen und Rechtschreibung. Vorschläge lassen sich prüfen und bearbeiten, bevor sie auf die ausgewählten Zeilen oder den ganzen Untertitel angewendet werden. Funktioniert offline mit dem mitgelieferten Kiwi-Modell."
+        },
+        "Greek": {
+          "name": "Ορθογραφικός έλεγχος κορεατικών",
+          "description": "Ελέγχει τους κορεατικούς υπότιτλους για κενά και ορθογραφία. Ελέγξτε και επεξεργαστείτε τις προτάσεις πριν τις εφαρμόσετε στις επιλεγμένες γραμμές ή σε ολόκληρο τον υπότιτλο. Λειτουργεί εκτός σύνδεσης με το ενσωματωμένο μοντέλο Kiwi."
+        },
+        "Hebrew": {
+          "name": "בדיקת איות קוריאנית",
+          "description": "בודק כתוביות בקוריאנית לרווחים ולאיות. סקור וערוך הצעות לפני החלתן על השורות שנבחרו או על כל הכתובית. פועל במצב לא מקוון עם מודל Kiwi המצורף."
+        },
+        "Hungarian": {
+          "name": "Koreai helyesírás-ellenőrzés",
+          "description": "Ellenőrzi a koreai feliratok szóközeit és helyesírását. A javaslatokat áttekintheti és szerkesztheti, mielőtt a kijelölt sorokra vagy a teljes feliratra alkalmazza őket. A mellékelt Kiwi modellel offline működik."
+        },
+        "Indonesian": {
+          "name": "Pemeriksa ejaan Korea",
+          "description": "Memeriksa spasi dan ejaan pada subtitle bahasa Korea. Tinjau dan edit saran sebelum menerapkannya ke baris yang dipilih atau seluruh subtitle. Bekerja secara offline dengan model Kiwi yang disertakan."
+        },
+        "Italian": {
+          "name": "Controllo ortografico coreano",
+          "description": "Controlla spaziatura e ortografia dei sottotitoli coreani. Rivedi e modifica i suggerimenti prima di applicarli alle righe selezionate o all'intero sottotitolo. Funziona offline con il modello Kiwi incluso."
+        },
+        "Japanese": {
+          "name": "韓国語スペルチェック",
+          "description": "韓国語字幕の分かち書きとつづりをチェックします。選択した行または字幕全体に適用する前に、提案を確認して編集できます。同梱の Kiwi モデルでオフライン動作します。"
+        },
+        "Korean": {
+          "name": "한국어 맞춤법 검사기",
+          "description": "한국어 자막의 띄어쓰기와 맞춤법을 검사합니다. 제안을 검토하고 수정한 뒤 선택한 줄이나 전체 자막에 적용할 수 있습니다. 내장된 Kiwi 모델로 오프라인에서 작동합니다."
+        },
+        "Macedonian": {
+          "name": "Корејска проверка на правопис",
+          "description": "Ги проверува корејските титлови за празни места и правопис. Прегледајте ги и уредете ги предлозите пред да ги примените на избраните редови или на целиот титл. Работи офлајн со вклучениот модел Kiwi."
+        },
+        "Norwegian": {
+          "name": "Koreansk stavekontroll",
+          "description": "Kontrollerer koreanske undertekster for mellomrom og staving. Gå gjennom og rediger forslag før de brukes på valgte linjer eller hele underteksten. Fungerer uten nett med den medfølgende Kiwi-modellen."
+        },
+        "Persian": {
+          "name": "غلط‌یاب کره‌ای",
+          "description": "زیرنویس‌های کره‌ای را از نظر فاصله‌گذاری و املا بررسی می‌کند. پیشنهادها را پیش از اعمال روی خطوط انتخاب‌شده یا کل زیرنویس مرور و ویرایش کنید. به‌صورت آفلاین با مدل Kiwi همراه کار می‌کند."
+        },
+        "Polish": {
+          "name": "Koreańska kontrola pisowni",
+          "description": "Sprawdza odstępy i pisownię w koreańskich napisach. Przejrzyj i edytuj sugestie przed zastosowaniem ich do zaznaczonych wierszy lub całych napisów. Działa offline z dołączonym modelem Kiwi."
+        },
+        "Portuguese (Brazil)": {
+          "name": "Verificação ortográfica coreana",
+          "description": "Verifica espaçamento e ortografia em legendas em coreano. Revise e edite as sugestões antes de aplicá-las às linhas selecionadas ou à legenda inteira. Funciona offline com o modelo Kiwi incluído."
+        },
+        "Portuguese": {
+          "name": "Verificação ortográfica coreana",
+          "description": "Verifica o espaçamento e a ortografia em legendas em coreano. Reveja e edite as sugestões antes de as aplicar às linhas selecionadas ou a toda a legenda. Funciona offline com o modelo Kiwi incluído."
+        },
+        "Romanian": {
+          "name": "Verificare ortografică coreeană",
+          "description": "Verifică spațierea și ortografia subtitrărilor în coreeană. Revizuiți și editați sugestiile înainte de a le aplica liniilor selectate sau întregii subtitrări. Funcționează offline cu modelul Kiwi inclus."
+        },
+        "Russian": {
+          "name": "Проверка орфографии корейского",
+          "description": "Проверяет корейские субтитры на пробелы и орфографию. Просмотрите и отредактируйте предложения перед применением к выбранным строкам или ко всем субтитрам. Работает офлайн со встроенной моделью Kiwi."
+        },
+        "Spanish": {
+          "name": "Corrector ortográfico coreano",
+          "description": "Revisa los espacios y la ortografía de los subtítulos en coreano. Revise y edite las sugerencias antes de aplicarlas a las líneas seleccionadas o a todo el subtítulo. Funciona sin conexión con el modelo Kiwi incluido."
+        },
+        "Swedish": {
+          "name": "Koreansk stavningskontroll",
+          "description": "Kontrollerar koreanska undertexter för mellanslag och stavning. Granska och redigera förslag innan de tillämpas på markerade rader eller hela undertexten. Fungerar offline med den medföljande Kiwi-modellen."
+        },
+        "Thai": {
+          "name": "ตรวจตัวสะกดภาษาเกาหลี",
+          "description": "ตรวจสอบการเว้นวรรคและการสะกดในคำบรรยายภาษาเกาหลี ตรวจทานและแก้ไขคำแนะนำก่อนนำไปใช้กับบรรทัดที่เลือกหรือคำบรรยายทั้งหมด ทำงานแบบออฟไลน์ด้วยโมเดล Kiwi ที่รวมมาให้"
+        },
+        "Turkish": {
+          "name": "Korece yazım denetimi",
+          "description": "Korece altyazıları boşluk ve yazım açısından denetler. Önerileri seçili satırlara veya tüm altyazıya uygulamadan önce gözden geçirip düzenleyin. Birlikte gelen Kiwi modeliyle çevrimdışı çalışır."
+        },
+        "Ukrainian": {
+          "name": "Перевірка правопису корейської",
+          "description": "Перевіряє корейські субтитри на пробіли та правопис. Перегляньте та відредагуйте пропозиції, перш ніж застосувати їх до вибраних рядків або всіх субтитрів. Працює офлайн із вбудованою моделлю Kiwi."
+        },
+        "Vietnamese": {
+          "name": "Kiểm tra chính tả tiếng Hàn",
+          "description": "Kiểm tra khoảng cách và chính tả trong phụ đề tiếng Hàn. Xem lại và chỉnh sửa các đề xuất trước khi áp dụng cho các dòng đã chọn hoặc toàn bộ phụ đề. Hoạt động ngoại tuyến với mô hình Kiwi đi kèm."
+        }
+      }
     }
   ]
 }
