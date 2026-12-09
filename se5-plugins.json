@@ -2956,6 +2956,21 @@
           "description": "Chuyển đổi văn bản phụ đề giữa các tập lệnh: tiếng Serbia, tiếng Montenegro, tiếng Macedonia và tiếng Uzbek Cyrillic ↔ tiếng Latin và tiếng Nga, tiếng Ukraina, tiếng Belarus, tiếng Bungari, tiếng Kazakhstan, tiếng Hy Lạp và tiếng Hàn sang tiếng Latin. Phát hiện ngôn ngữ, giữ thẻ, URL và các từ đã chọn, đồng thời hiển thị bản xem trước có thể kiểm tra."
         }
       }
+    },
+    {
+      "name": "AI Translate (OpenSubtitles)",
+      "description": "Translate subtitles using the AI OpenSubtitles translation API. Supports auto-detection, multiple engines, and language selection.",
+      "version": "0.2.2",
+      "author": "AI OpenSubtitles",
+      "url": "https://github.com/iceman1010/se5-ai-translator",
+      "date": "2026-06-10",
+      "minSeVersion": "5.0.0",
+      "downloads": {
+        "win-x64":     "https://github.com/iceman1010/se5-ai-translator/releases/download/v0.2.2/se-ai-translator-windows-x86_64.zip",
+        "linux-x64":   "https://github.com/iceman1010/se5-ai-translator/releases/download/v0.2.2/se-ai-translator-linux-x86_64.tar.gz",
+        "osx-x64":     "https://github.com/iceman1010/se5-ai-translator/releases/download/v0.2.2/se-ai-translator-macos-x86_64.tar.gz",
+        "osx-arm64":   "https://github.com/iceman1010/se5-ai-translator/releases/download/v0.2.2/se-ai-translator-macos-aarch64.tar.gz"
+      }
     }
   ]
 }
