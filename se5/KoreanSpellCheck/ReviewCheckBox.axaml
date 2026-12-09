@@ -1,0 +1,53 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Style Selector="CheckBox.review-check">
+        <Setter Property="MinWidth" Value="34" />
+        <Setter Property="MinHeight" Value="34" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="Transparent">
+                    <Grid ColumnDefinitions="34,Auto">
+                        <Grid Width="26" Height="26" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Border x:Name="FocusRing" Margin="0" CornerRadius="7" BorderThickness="1"
+                                    BorderBrush="{DynamicResource ReviewCheckBorder}" IsVisible="False" />
+                            <Border x:Name="Box" Width="20" Height="20" CornerRadius="5"
+                                    BorderThickness="1" BorderBrush="{DynamicResource ReviewCheckBorder}"
+                                    Background="{DynamicResource ReviewSurface}"
+                                    HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Grid>
+                                    <Path x:Name="CheckMark" IsVisible="False" Data="M 1,5 L 5,9 L 12,1"
+                                          Stroke="{DynamicResource ReviewCheckMark}" StrokeThickness="1.7"
+                                          StrokeLineCap="Round" StrokeJoin="Round"
+                                          HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    <Border x:Name="MixedMark" IsVisible="False" Width="10" Height="2" CornerRadius="1"
+                                            Background="{DynamicResource ReviewCheckMark}"
+                                            HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Grid>
+                            </Border>
+                        </Grid>
+                        <ContentPresenter Grid.Column="1" Content="{TemplateBinding Content}"
+                                          VerticalAlignment="Center" RecognizesAccessKey="True" />
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="CheckBox.review-check:checked /template/ Border#Box, CheckBox.review-check:indeterminate /template/ Border#Box">
+        <Setter Property="Background" Value="{DynamicResource ReviewCheckFill}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ReviewCheckFill}" />
+    </Style>
+    <Style Selector="CheckBox.review-check:pointerover /template/ Border#Box">
+        <Setter Property="BorderBrush" Value="{DynamicResource ReviewCheckHoverBorder}" />
+    </Style>
+    <Style Selector="CheckBox.review-check:checked /template/ Path#CheckMark">
+        <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="CheckBox.review-check:indeterminate /template/ Border#MixedMark">
+        <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="CheckBox.review-check:focus-visible /template/ Border#FocusRing">
+        <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="CheckBox.review-check:disabled /template/ Border#Box">
+        <Setter Property="Opacity" Value="0.45" />
+    </Style>
+</Styles>

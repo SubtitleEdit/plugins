@@ -1,0 +1,437 @@
+name: Build KoreanSpellCheck (SE5)
+
+# Kiwi (the native Korean analyzer) and its base model come from the official
+# bab2min/Kiwi release, pinned by SHA-256 in se5/KoreanSpellCheck/kiwi.py.
+# Kiwi publishes no Windows ARM64 build, so manual runs build that one library
+# from the release revision on a Windows ARM64 runner.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'se5/KoreanSpellCheck/**'
+      - 'se5/KoreanSpellCheck.Tests/**'
+      - 'se5/Plugin-Shared/**'
+      - '.github/workflows/korean-spell-check.yml'
+  pull_request:
+    paths:
+      - 'se5/KoreanSpellCheck/**'
+      - 'se5/KoreanSpellCheck.Tests/**'
+      - 'se5/Plugin-Shared/**'
+      - '.github/workflows/korean-spell-check.yml'
+  workflow_dispatch:
+    inputs:
+      release:
+        description: 'Publish a GitHub release. Bumps the minor in plugin.json and commits it back.'
+        type: boolean
+        default: false
+      version:
+        description: 'Optional explicit version (e.g. 1.2.0). Overrides the auto-minor-bump.'
+        required: false
+        type: string
+
+# Serialize releases; ordinary CI runs stay independent.
+concurrency:
+  group: korean-spell-check-${{ github.event_name == 'workflow_dispatch' && inputs.release && 'release' || github.run_id }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  # bab2min/Kiwi v0.25.0, the revision of the official release.
+  KIWI_SOURCE_REF: 6ffacb7c59da6fabf3cc7a6e6ee3652126fc6004
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      version: ${{ steps.set.outputs.version }}
+      tag:     ${{ steps.set.outputs.tag }}
+      ref:     ${{ steps.set.outputs.ref }}
+      release: ${{ steps.set.outputs.release }}
+      kiwi_version: ${{ steps.kiwi.outputs.version }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Read Kiwi version
+        id: kiwi
+        run: |
+          set -euo pipefail
+          version=$(sed -nE 's/^[[:space:]]*internal const string Version = "([^"]+)";$/\1/p' \
+            se5/KoreanSpellCheck/Kiwi.cs)
+          test -n "$version"
+          grep -Fxq "VERSION = \"$version\"" se5/KoreanSpellCheck/kiwi.py
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Resolve version (and bump on release)
+        id: set
+        env:
+          RELEASE_REQUESTED: ${{ github.event_name == 'workflow_dispatch' && inputs.release }}
+          REQUESTED_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          manifest=se5/KoreanSpellCheck/plugin.json
+          current=$(jq -r .version "$manifest")
+          release_flag="false"
+          ref="${{ github.sha }}"
+          version="$current"
+          tag=""
+
+          if [ "$RELEASE_REQUESTED" = "true" ]; then
+            release_flag="true"
+            if [ -n "$REQUESTED_VERSION" ]; then
+              version="$REQUESTED_VERSION"
+            else
+              IFS=. read -r major minor patch <<< "$current"
+              version="$major.$((minor + 1)).0"
+            fi
+            if [[ ! "$version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+              echo "::error::Version must be major.minor.patch (e.g. 1.2.0)."
+              exit 1
+            fi
+
+            # Same tag style as the other SE5 plugins; an explicit patch
+            # release keeps its patch number so the tag stays unique.
+            tag="se5-korean-spell-check-v${version%.0}"
+            if [ -n "$(git ls-remote --tags origin "refs/tags/$tag")" ]; then
+              echo "::error::Release tag $tag already exists."
+              exit 1
+            fi
+
+            # Publishing the manifest's current version (the first release, or a
+            # retry after a failed build) needs no version commit.
+            if [ "$version" != "$current" ]; then
+              tmp=$(mktemp)
+              jq --arg v "$version" '.version = $v' "$manifest" > "$tmp"
+              mv "$tmp" "$manifest"
+
+              git config user.name  "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git add "$manifest"
+              git commit -m "Bump KoreanSpellCheck to $version [skip ci]"
+
+              # Retry-with-rebase: if a concurrent release dispatched for a different
+              # plugin won the push first, pull --rebase and try again.
+              attempts=0
+              while ! git push 2>/tmp/push.err; do
+                attempts=$((attempts + 1))
+                if [ "$attempts" -ge 5 ]; then
+                  echo "Failed to push after $attempts attempts:" >&2
+                  cat /tmp/push.err >&2
+                  exit 1
+                fi
+                echo "Push rejected (attempt $attempts), pulling --rebase and retrying..."
+                git pull --rebase --no-edit
+              done
+              ref=$(git rev-parse HEAD)
+            fi
+          fi
+
+          echo "version=$version"  >> "$GITHUB_OUTPUT"
+          echo "tag=$tag"          >> "$GITHUB_OUTPUT"
+          echo "ref=$ref"          >> "$GITHUB_OUTPUT"
+          echo "release=$release_flag" >> "$GITHUB_OUTPUT"
+
+
+  test:
+    needs: prepare
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.prepare.outputs.ref }}
+          persist-credentials: false
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Prepare Kiwi for integration tests
+        run: |
+          set -euo pipefail
+          kiwi="$RUNNER_TEMP/kiwi"
+          python3 se5/KoreanSpellCheck/kiwi.py prepare linux-x64 "$kiwi"
+          {
+            echo "KOREAN_SPELL_CHECK_KIWI_LIBRARY=$kiwi/libkiwi.so"
+            echo "KOREAN_SPELL_CHECK_KIWI_MODEL=$kiwi/models/cong/base"
+          } >> "$GITHUB_ENV"
+
+      - name: Test
+        run: dotnet test se5/KoreanSpellCheck.Tests/KoreanSpellCheck.Tests.csproj -c Release
+
+  kiwi-win-arm64:
+    name: Build Kiwi (win-arm64)
+    needs: prepare
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: windows-11-arm
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.prepare.outputs.ref }}
+          persist-credentials: false
+
+      - name: Checkout Kiwi source
+        uses: actions/checkout@v5
+        with:
+          repository: bab2min/Kiwi
+          ref: ${{ env.KIWI_SOURCE_REF }}
+          path: kiwi-source
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Build Kiwi
+        run: python se5/KoreanSpellCheck/kiwi.py build-win-arm64 kiwi-source "$RUNNER_TEMP/kiwi-build"
+
+      - name: Run Kiwi integration tests
+        run: |
+          set -euo pipefail
+          kiwi="$RUNNER_TEMP/kiwi"
+          python se5/KoreanSpellCheck/kiwi.py prepare win-arm64 "$kiwi" --library "$RUNNER_TEMP/kiwi-build/kiwi.dll"
+          KOREAN_SPELL_CHECK_KIWI_LIBRARY="$kiwi/kiwi.dll" \
+          KOREAN_SPELL_CHECK_KIWI_MODEL="$kiwi/models/cong/base" \
+            dotnet test se5/KoreanSpellCheck.Tests/KoreanSpellCheck.Tests.csproj -c Release \
+              --filter "FullyQualifiedName~KiwiIntegrationTests"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v6
+        with:
+          name: kiwi-win-arm64
+          path: ${{ runner.temp }}/kiwi-build/kiwi.dll
+          if-no-files-found: error
+
+  build:
+    needs: [prepare, test, kiwi-win-arm64]
+    # A release needs the Windows ARM64 Kiwi build; other runs skip it.
+    if: >-
+      !cancelled() &&
+      needs.prepare.result == 'success' &&
+      needs.test.result == 'success' &&
+      (needs.kiwi-win-arm64.result == 'success' ||
+       (needs.kiwi-win-arm64.result == 'skipped' && needs.prepare.outputs.release != 'true'))
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - rid: win-x64
+            os: windows
+            exe: KoreanSpellCheck.exe
+          - rid: win-arm64
+            os: windows
+            exe: KoreanSpellCheck.exe
+          - rid: linux-x64
+            os: linux
+            exe: KoreanSpellCheck
+          - rid: linux-arm64
+            os: linux
+            exe: KoreanSpellCheck
+          - rid: osx-x64
+            os: macos
+            exe: KoreanSpellCheck
+          - rid: osx-arm64
+            os: macos
+            exe: KoreanSpellCheck
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.prepare.outputs.ref }}
+          persist-credentials: false
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Publish self-contained (${{ matrix.rid }})
+        working-directory: se5/KoreanSpellCheck
+        run: |
+          dotnet publish KoreanSpellCheck.csproj \
+            -c Release \
+            -r ${{ matrix.rid }} \
+            --self-contained true \
+            -p:DebugType=None \
+            -p:DebugSymbols=false \
+            -o "$RUNNER_TEMP/staging/KoreanSpellCheck"
+
+      - name: Rewrite plugin.json for ${{ matrix.os }}
+        working-directory: se5/KoreanSpellCheck
+        run: |
+          jq '
+            del(.runtime, .entry) |
+            .executables = { "${{ matrix.os }}": "${{ matrix.exe }}" }
+          ' plugin.json > "$RUNNER_TEMP/staging/KoreanSpellCheck/plugin.json"
+
+      # macOS builds are cross-published on Linux like the other plugins. Apple
+      # Silicon only runs signed code, so check that the SDK ad-hoc signed the
+      # app host for the right architecture.
+      - name: Check macOS executable signature
+        if: matrix.os == 'macos'
+        env:
+          BUILD_RID: ${{ matrix.rid }}
+        run: |
+          python3 - "$RUNNER_TEMP/staging/KoreanSpellCheck/KoreanSpellCheck" "$BUILD_RID" <<'EOF'
+          import struct, sys
+          path, rid = sys.argv[1], sys.argv[2]
+          data = open(path, "rb").read()
+          magic, cpu, _, _, count = struct.unpack_from("<IiiII", data)
+          expected = {"osx-x64": 0x01000007, "osx-arm64": 0x0100000C}[rid]
+          if magic != 0xFEEDFACF or cpu != expected:
+              sys.exit(f"Unexpected Mach-O header: magic {magic:#x}, cpu {cpu:#x}")
+          offset, commands = 32, []
+          for _ in range(count):
+              command, size = struct.unpack_from("<II", data, offset)
+              commands.append(command)
+              offset += size
+          if 0x1D not in commands:  # LC_CODE_SIGNATURE
+              sys.exit("The macOS executable is not signed.")
+          print(f"The {rid} executable is signed.")
+          EOF
+
+      - name: Download Windows ARM64 Kiwi
+        if: matrix.rid == 'win-arm64' && needs.kiwi-win-arm64.result == 'success'
+        uses: actions/download-artifact@v7
+        with:
+          name: kiwi-win-arm64
+          path: ${{ runner.temp }}/kiwi-win-arm64
+
+      - name: Bundle Kiwi
+        id: kiwi
+        env:
+          BUILD_RID: ${{ matrix.rid }}
+          RELEASE_REF: ${{ needs.prepare.outputs.ref }}
+          KIWI_VERSION: ${{ needs.prepare.outputs.kiwi_version }}
+        run: |
+          set -euo pipefail
+          plugin_dir="$RUNNER_TEMP/staging/KoreanSpellCheck"
+          destination="$plugin_dir/kiwi-$KIWI_VERSION"
+          kiwi_source="Official Kiwi $KIWI_VERSION release (library and base model):
+          https://github.com/bab2min/Kiwi/releases/tag/v$KIWI_VERSION"
+          if [ "$BUILD_RID" = win-arm64 ]; then
+            library="$RUNNER_TEMP/kiwi-win-arm64/kiwi.dll"
+            if [ ! -f "$library" ]; then
+              echo "::notice::Windows ARM64 Kiwi is built in manual runs only; this package is not uploaded."
+              echo "bundled=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            python3 se5/KoreanSpellCheck/kiwi.py prepare win-arm64 "$destination" --library "$library"
+            kiwi_source="$kiwi_source
+
+          Kiwi publishes no Windows ARM64 build. kiwi.dll was built from
+          bab2min/Kiwi@$KIWI_SOURCE_REF, the same release revision, by
+          $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID
+          kiwi.py records the build options and the streamvbyte change."
+          else
+            python3 se5/KoreanSpellCheck/kiwi.py prepare "$BUILD_RID" "$destination"
+          fi
+
+          case "$BUILD_RID" in
+            win-*)   library=kiwi.dll ;;
+            osx-*)   library=libkiwi.dylib ;;
+            linux-*) library=libkiwi.so ;;
+          esac
+          test -s "$destination/$library"
+          test -s "$destination/models/cong/base/cong.mdl"
+
+          cp LICENSE.txt "$plugin_dir/LICENSE.txt"
+          cat > "$plugin_dir/SOURCE.txt" <<EOF
+          Plugin source and build scripts for this package:
+          $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$RELEASE_REF/se5/KoreanSpellCheck
+
+          $kiwi_source
+
+          Kiwi's third-party source revisions are listed in kiwi-licenses/SOURCES.md.
+          EOF
+          echo "bundled=true" >> "$GITHUB_OUTPUT"
+
+      - name: Validate manifest and package zip
+        if: steps.kiwi.outputs.bundled == 'true'
+        env:
+          BUILD_RID: ${{ matrix.rid }}
+          BUILD_OS: ${{ matrix.os }}
+          BUILD_EXE: ${{ matrix.exe }}
+          VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/staging"
+          test -f "KoreanSpellCheck/$BUILD_EXE"
+          test -f KoreanSpellCheck/kiwi-licenses/LICENSE
+          test -f KoreanSpellCheck/kiwi-licenses/NOTICE
+          jq -e --arg os "$BUILD_OS" --arg exe "$BUILD_EXE" --arg v "$VERSION" \
+            '.executables == {($os): $exe} and .version == $v and (has("runtime") or has("entry") | not)' \
+            KoreanSpellCheck/plugin.json
+          zip -qr "$GITHUB_WORKSPACE/KoreanSpellCheck-$BUILD_RID.zip" KoreanSpellCheck
+
+      - name: Upload artifact
+        if: steps.kiwi.outputs.bundled == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: KoreanSpellCheck-${{ matrix.rid }}
+          path: KoreanSpellCheck-${{ matrix.rid }}.zip
+          if-no-files-found: error
+          compression-level: 0
+
+  release:
+    name: Publish GitHub Release
+    needs: [prepare, build]
+    if: >-
+      !cancelled() &&
+      needs.prepare.outputs.release == 'true' &&
+      needs.build.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download all zips
+        uses: actions/download-artifact@v7
+        with:
+          path: dist
+          pattern: KoreanSpellCheck-*
+          merge-multiple: true
+
+      - name: Create release and upload zips
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.prepare.outputs.tag }}
+          RELEASE_VERSION: ${{ needs.prepare.outputs.version }}
+          RELEASE_REF: ${{ needs.prepare.outputs.ref }}
+        run: |
+          set -euo pipefail
+          files=()
+          for rid in win-x64 win-arm64 linux-x64 linux-arm64 osx-x64 osx-arm64; do
+            file="dist/KoreanSpellCheck-$rid.zip"
+            test -s "$file"
+            files+=("$file")
+          done
+          gh release create "$RELEASE_TAG" "${files[@]}" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$RELEASE_REF" \
+            --title "KoreanSpellCheck v$RELEASE_VERSION" \
+            --notes "Self-contained KoreanSpellCheck plugin builds for win/linux/osx (x64 + arm64), including the Kiwi engine and base model."

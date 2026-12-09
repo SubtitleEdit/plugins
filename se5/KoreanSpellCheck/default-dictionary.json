@@ -1,0 +1,800 @@
+[
+  {
+    "Action": "Replace",
+    "Target": "몇일",
+    "Replacement": "며칠",
+    "Kind": "Spelling",
+    "Reason": "‘며칠’이 올바른 표기입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "되요",
+    "Replacement": "돼요",
+    "Kind": "Spelling",
+    "Reason": "‘되어요’가 줄어든 ‘돼요’가 올바른 표기입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "됬",
+    "Replacement": "됐",
+    "Kind": "Spelling",
+    "Reason": "‘되었-’을 줄여 쓸 때는 ‘됐-’으로 적습니다.",
+    "MatchInsideWord": true
+  },
+  {
+    "Action": "Replace",
+    "Target": "아니였",
+    "Replacement": "아니었",
+    "Kind": "Spelling",
+    "Reason": "‘아니다’의 과거형은 ‘아니었-’으로 적습니다.",
+    "MatchInsideWord": true
+  },
+  {
+    "Action": "Replace",
+    "Target": "아니예요",
+    "Replacement": "아니에요",
+    "Kind": "Spelling",
+    "Reason": "‘아니다’의 해요체는 ‘아니에요’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "어의없다",
+    "Replacement": "어이없다",
+    "Kind": "Spelling",
+    "Reason": "뜻밖의 일에 기가 막힌다는 뜻의 말은 ‘어이없다’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "어의없어",
+    "Replacement": "어이없어",
+    "Kind": "Spelling",
+    "Reason": "뜻밖의 일에 기가 막힌다는 뜻의 말은 ‘어이없다’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "어의없네",
+    "Replacement": "어이없네",
+    "Kind": "Spelling",
+    "Reason": "뜻밖의 일에 기가 막힌다는 뜻의 말은 ‘어이없다’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "희안하다",
+    "Replacement": "희한하다",
+    "Kind": "Spelling",
+    "Reason": "매우 드물거나 신기하다는 뜻의 말은 ‘희한하다’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "희안해",
+    "Replacement": "희한해",
+    "Kind": "Spelling",
+    "Reason": "매우 드물거나 신기하다는 뜻의 말은 ‘희한하다’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "희안했다",
+    "Replacement": "희한했다",
+    "Kind": "Spelling",
+    "Reason": "매우 드물거나 신기하다는 뜻의 말은 ‘희한하다’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "희안했어",
+    "Replacement": "희한했어",
+    "Kind": "Spelling",
+    "Reason": "매우 드물거나 신기하다는 뜻의 말은 ‘희한하다’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "치뤄",
+    "Replacement": "치러",
+    "Kind": "Spelling",
+    "Reason": "‘치르다’의 활용형은 ‘치러’, ‘치렀다’처럼 적습니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "치뤘다",
+    "Replacement": "치렀다",
+    "Kind": "Spelling",
+    "Reason": "‘치르다’의 활용형은 ‘치러’, ‘치렀다’처럼 적습니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "치뤘어",
+    "Replacement": "치렀어",
+    "Kind": "Spelling",
+    "Reason": "‘치르다’의 활용형은 ‘치러’, ‘치렀다’처럼 적습니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "담궈",
+    "Replacement": "담가",
+    "Kind": "Spelling",
+    "Reason": "‘담그다’의 활용형은 ‘담가’, ‘담갔다’처럼 적습니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "담궜다",
+    "Replacement": "담갔다",
+    "Kind": "Spelling",
+    "Reason": "‘담그다’의 활용형은 ‘담가’, ‘담갔다’처럼 적습니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "담궜어",
+    "Replacement": "담갔어",
+    "Kind": "Spelling",
+    "Reason": "‘담그다’의 활용형은 ‘담가’, ‘담갔다’처럼 적습니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "잠궈",
+    "Replacement": "잠가",
+    "Kind": "Spelling",
+    "Reason": "‘잠그다’의 활용형은 ‘잠가’, ‘잠갔다’처럼 적습니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "잠궜다",
+    "Replacement": "잠갔다",
+    "Kind": "Spelling",
+    "Reason": "‘잠그다’의 활용형은 ‘잠가’, ‘잠갔다’처럼 적습니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "잠궜어",
+    "Replacement": "잠갔어",
+    "Kind": "Spelling",
+    "Reason": "‘잠그다’의 활용형은 ‘잠가’, ‘잠갔다’처럼 적습니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "뵈요",
+    "Replacement": "봬요",
+    "Kind": "Spelling",
+    "Reason": "‘뵈어요’가 줄어든 형태는 ‘봬요’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "서슴치",
+    "Replacement": "서슴지",
+    "Kind": "Spelling",
+    "Reason": "‘서슴다’에 ‘-지’가 붙으면 ‘서슴지’로 적습니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "서슴치않고",
+    "Replacement": "서슴지 않고",
+    "Kind": "Spelling",
+    "Reason": "‘서슴다’에 ‘-지’가 붙으면 ‘서슴지’로 적고, 뒤의 ‘않고’는 띄어 씁니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "통털어",
+    "Replacement": "통틀어",
+    "Kind": "Spelling",
+    "Reason": "있는 대로 모두 합친다는 뜻의 ‘통틀다’를 활용하면 ‘통틀어’가 됩니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "왠일",
+    "Replacement": "웬일",
+    "Kind": "Spelling",
+    "Reason": "어찌 된 일인지 물을 때 쓰는 말은 ‘웬일’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "왠만하다",
+    "Replacement": "웬만하다",
+    "Kind": "Spelling",
+    "Reason": "‘웬만하다’의 활용형은 ‘웬만-’으로 적습니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "왠만하면",
+    "Replacement": "웬만하면",
+    "Kind": "Spelling",
+    "Reason": "‘웬만하다’의 활용형은 ‘웬만-’으로 적습니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "왠만한",
+    "Replacement": "웬만한",
+    "Kind": "Spelling",
+    "Reason": "‘웬만하다’의 활용형은 ‘웬만-’으로 적습니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "왠만해",
+    "Replacement": "웬만해",
+    "Kind": "Spelling",
+    "Reason": "‘웬만하다’의 활용형은 ‘웬만-’으로 적습니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "웬지",
+    "Replacement": "왠지",
+    "Kind": "Spelling",
+    "Reason": "‘왜인지’가 줄어든 형태는 ‘왠지’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "오랫만",
+    "Replacement": "오랜만",
+    "Kind": "Spelling",
+    "Reason": "‘오래간만’이 줄어든 형태는 ‘오랜만’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "설겆이",
+    "Replacement": "설거지",
+    "Kind": "Spelling",
+    "Reason": "올바른 표기는 ‘설거지’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "눈꼽",
+    "Replacement": "눈곱",
+    "Kind": "Spelling",
+    "Reason": "올바른 표기는 ‘눈곱’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "눈쌀",
+    "Replacement": "눈살",
+    "Kind": "Spelling",
+    "Reason": "올바른 표기는 ‘눈살’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "곱배기",
+    "Replacement": "곱빼기",
+    "Kind": "Spelling",
+    "Reason": "올바른 표기는 ‘곱빼기’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "갯수",
+    "Replacement": "개수",
+    "Kind": "Spelling",
+    "Reason": "올바른 표기는 ‘개수’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "댓가",
+    "Replacement": "대가",
+    "Kind": "Spelling",
+    "Reason": "올바른 표기는 ‘대가’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "짜집기",
+    "Replacement": "짜깁기",
+    "Kind": "Spelling",
+    "Reason": "올바른 표기는 ‘짜깁기’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "역활",
+    "Replacement": "역할",
+    "Kind": "Spelling",
+    "Reason": "올바른 표기는 ‘역할’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "절대절명",
+    "Replacement": "절체절명",
+    "Kind": "Spelling",
+    "Reason": "올바른 표기는 ‘절체절명’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "뒷통수",
+    "Replacement": "뒤통수",
+    "Kind": "Spelling",
+    "Reason": "올바른 표기는 ‘뒤통수’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "재털이",
+    "Replacement": "재떨이",
+    "Kind": "Spelling",
+    "Reason": "올바른 표기는 ‘재떨이’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "구렛나루",
+    "Replacement": "구레나룻",
+    "Kind": "Spelling",
+    "Reason": "올바른 표기는 ‘구레나룻’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "엉겹결",
+    "Replacement": "엉겁결",
+    "Kind": "Spelling",
+    "Reason": "올바른 표기는 ‘엉겁결’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "어짜피",
+    "Replacement": "어차피",
+    "Kind": "Spelling",
+    "Reason": "올바른 표기는 ‘어차피’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "어쨋든",
+    "Replacement": "어쨌든",
+    "Kind": "Spelling",
+    "Reason": "올바른 표기는 ‘어쨌든’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "아뭏튼",
+    "Replacement": "아무튼",
+    "Kind": "Spelling",
+    "Reason": "올바른 표기는 ‘아무튼’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "하마트면",
+    "Replacement": "하마터면",
+    "Kind": "Spelling",
+    "Reason": "올바른 표기는 ‘하마터면’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "요컨데",
+    "Replacement": "요컨대",
+    "Kind": "Spelling",
+    "Reason": "올바른 표기는 ‘요컨대’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "어떻케",
+    "Replacement": "어떻게",
+    "Kind": "Spelling",
+    "Reason": "올바른 표기는 ‘어떻게’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "어떡게",
+    "Replacement": "어떻게",
+    "Kind": "Spelling",
+    "Reason": "올바른 표기는 ‘어떻게’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "도대채",
+    "Replacement": "도대체",
+    "Kind": "Spelling",
+    "Reason": "올바른 표기는 ‘도대체’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "엇그제",
+    "Replacement": "엊그제",
+    "Kind": "Spelling",
+    "Reason": "올바른 표기는 ‘엊그제’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "곰곰히",
+    "Replacement": "곰곰이",
+    "Kind": "Spelling",
+    "Reason": "이 부사는 끝을 ‘-이’로 적어 ‘곰곰이’로 씁니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "깨끗히",
+    "Replacement": "깨끗이",
+    "Kind": "Spelling",
+    "Reason": "이 부사는 끝을 ‘-이’로 적어 ‘깨끗이’로 씁니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "틈틈히",
+    "Replacement": "틈틈이",
+    "Kind": "Spelling",
+    "Reason": "이 부사는 끝을 ‘-이’로 적어 ‘틈틈이’로 씁니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "일일히",
+    "Replacement": "일일이",
+    "Kind": "Spelling",
+    "Reason": "이 부사는 끝을 ‘-이’로 적어 ‘일일이’로 씁니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "깊숙히",
+    "Replacement": "깊숙이",
+    "Kind": "Spelling",
+    "Reason": "이 부사는 끝을 ‘-이’로 적어 ‘깊숙이’로 씁니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "깍듯히",
+    "Replacement": "깍듯이",
+    "Kind": "Spelling",
+    "Reason": "이 부사는 끝을 ‘-이’로 적어 ‘깍듯이’로 씁니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "번번히",
+    "Replacement": "번번이",
+    "Kind": "Spelling",
+    "Reason": "이 부사는 끝을 ‘-이’로 적어 ‘번번이’로 씁니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "겹겹히",
+    "Replacement": "겹겹이",
+    "Kind": "Spelling",
+    "Reason": "이 부사는 끝을 ‘-이’로 적어 ‘겹겹이’로 씁니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "느긋히",
+    "Replacement": "느긋이",
+    "Kind": "Spelling",
+    "Reason": "이 부사는 끝을 ‘-이’로 적어 ‘느긋이’로 씁니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "일찌기",
+    "Replacement": "일찍이",
+    "Kind": "Spelling",
+    "Reason": "부사 ‘일찍’에 ‘-이’가 붙은 말이므로 ‘일찍이’로 적습니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "됀",
+    "Replacement": "된",
+    "Kind": "Spelling",
+    "Reason": "‘되다’의 어간 ‘되-’에 ‘-ㄴ’이 붙으면 ‘된’으로 적습니다.",
+    "MatchInsideWord": true
+  },
+  {
+    "Action": "Replace",
+    "Target": "됄",
+    "Replacement": "될",
+    "Kind": "Spelling",
+    "Reason": "‘되다’의 어간 ‘되-’에 ‘-ㄹ’이 붙을 때는 ‘될’으로 적습니다.",
+    "MatchInsideWord": true
+  },
+  {
+    "Action": "Replace",
+    "Target": "됌",
+    "Replacement": "됨",
+    "Kind": "Spelling",
+    "Reason": "‘되다’의 어간 ‘되-’에 ‘-ㅁ’이 붙을 때는 ‘됨’으로 적습니다.",
+    "MatchInsideWord": true
+  },
+  {
+    "Action": "Replace",
+    "Target": "됍",
+    "Replacement": "됩",
+    "Kind": "Spelling",
+    "Reason": "‘되다’에 ‘-ㅂ니다’가 붙으면 ‘됩니다’로 적습니다.",
+    "MatchInsideWord": true
+  },
+  {
+    "Action": "Replace",
+    "Target": "됏",
+    "Replacement": "됐",
+    "Kind": "Spelling",
+    "Reason": "‘되었-’을 줄여 쓸 때는 ‘됐-’으로 적습니다.",
+    "MatchInsideWord": true
+  },
+  {
+    "Action": "Replace",
+    "Target": "돼어",
+    "Replacement": "되어",
+    "Kind": "Spelling",
+    "Reason": "‘돼’에 이미 ‘-어’가 들어 있으므로 본말은 ‘되어’로 적습니다.",
+    "MatchInsideWord": true
+  },
+  {
+    "Action": "Replace",
+    "Target": "돼었",
+    "Replacement": "되었",
+    "Kind": "Spelling",
+    "Reason": "‘되-’에 과거를 나타내는 ‘-었-’이 붙으면 ‘되었-’으로 적습니다.",
+    "MatchInsideWord": true
+  },
+  {
+    "Action": "Replace",
+    "Target": "되서",
+    "Replacement": "돼서",
+    "Kind": "Spelling",
+    "Reason": "‘되어서’가 줄어든 형태는 ‘돼서’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "돼고",
+    "Replacement": "되고",
+    "Kind": "Spelling",
+    "Reason": "‘되다’에 ‘-고’이 붙으면 ‘되고’으로 적습니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "돼는",
+    "Replacement": "되는",
+    "Kind": "Spelling",
+    "Reason": "‘되다’에 ‘-는’이 붙으면 ‘되는’으로 적습니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "돼면",
+    "Replacement": "되면",
+    "Kind": "Spelling",
+    "Reason": "‘되다’에 ‘-면’이 붙으면 ‘되면’으로 적습니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "오랜동안",
+    "Replacement": "오랫동안",
+    "Kind": "Spelling",
+    "Reason": "긴 시간 동안을 뜻하는 한 단어는 ‘오랫동안’으로 적습니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "폭팔",
+    "Replacement": "폭발",
+    "Kind": "Spelling",
+    "Reason": "올바른 표기는 ‘폭발’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "넉두리",
+    "Replacement": "넋두리",
+    "Kind": "Spelling",
+    "Reason": "올바른 표기는 ‘넋두리’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "낭떨어지",
+    "Replacement": "낭떠러지",
+    "Kind": "Spelling",
+    "Reason": "올바른 표기는 ‘낭떠러지’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "뒤치닥거리",
+    "Replacement": "뒤치다꺼리",
+    "Kind": "Spelling",
+    "Reason": "올바른 표기는 ‘뒤치다꺼리’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "헛점",
+    "Replacement": "허점",
+    "Kind": "Spelling",
+    "Reason": "올바른 표기는 ‘허점’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "뒷꿈치",
+    "Replacement": "뒤꿈치",
+    "Kind": "Spelling",
+    "Reason": "올바른 표기는 ‘뒤꿈치’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "뒷풀이",
+    "Replacement": "뒤풀이",
+    "Kind": "Spelling",
+    "Reason": "올바른 표기는 ‘뒤풀이’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "들녁",
+    "Replacement": "들녘",
+    "Kind": "Spelling",
+    "Reason": "올바른 표기는 ‘들녘’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "머릿말",
+    "Replacement": "머리말",
+    "Kind": "Spelling",
+    "Reason": "올바른 표기는 ‘머리말’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "단촐하다",
+    "Replacement": "단출하다",
+    "Kind": "Spelling",
+    "Reason": "올바른 표기는 ‘단출하다’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "넙적다리",
+    "Replacement": "넓적다리",
+    "Kind": "Spelling",
+    "Reason": "올바른 표기는 ‘넓적다리’입니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "할께",
+    "Replacement": "할게",
+    "Kind": "Spelling",
+    "Reason": "약속이나 의지를 나타내는 말은 ‘-ㄹ게’로 적습니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "갈께",
+    "Replacement": "갈게",
+    "Kind": "Spelling",
+    "Reason": "약속이나 의지를 나타내는 말은 ‘-ㄹ게’로 적습니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "올께",
+    "Replacement": "올게",
+    "Kind": "Spelling",
+    "Reason": "약속이나 의지를 나타내는 말은 ‘-ㄹ게’로 적습니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "볼께",
+    "Replacement": "볼게",
+    "Kind": "Spelling",
+    "Reason": "약속이나 의지를 나타내는 말은 ‘-ㄹ게’로 적습니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "줄께",
+    "Replacement": "줄게",
+    "Kind": "Spelling",
+    "Reason": "약속이나 의지를 나타내는 말은 ‘-ㄹ게’로 적습니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "먹을께",
+    "Replacement": "먹을게",
+    "Kind": "Spelling",
+    "Reason": "약속이나 의지를 나타내는 말은 ‘-을게’로 적습니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "있을께",
+    "Replacement": "있을게",
+    "Kind": "Spelling",
+    "Reason": "약속이나 의지를 나타내는 말은 ‘-을게’로 적습니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "할께요",
+    "Replacement": "할게요",
+    "Kind": "Spelling",
+    "Reason": "약속이나 의지를 나타내는 말은 ‘-ㄹ게요’로 적습니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "갈께요",
+    "Replacement": "갈게요",
+    "Kind": "Spelling",
+    "Reason": "약속이나 의지를 나타내는 말은 ‘-ㄹ게요’로 적습니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "줄께요",
+    "Replacement": "줄게요",
+    "Kind": "Spelling",
+    "Reason": "약속이나 의지를 나타내는 말은 ‘-ㄹ게요’로 적습니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "헀",
+    "Replacement": "했",
+    "Kind": "Spelling",
+    "Reason": "자판 입력 오류로 보이는 ‘헀’을 ‘했’으로 고칩니다.",
+    "MatchInsideWord": true
+  },
+  {
+    "Action": "Replace",
+    "Target": "넀",
+    "Replacement": "냈",
+    "Kind": "Spelling",
+    "Reason": "자판 입력 오류로 보이는 ‘넀’을 ‘냈’으로 고칩니다.",
+    "MatchInsideWord": true
+  },
+  {
+    "Action": "Replace",
+    "Target": "꺴",
+    "Replacement": "깼",
+    "Kind": "Spelling",
+    "Reason": "자판 입력 오류로 보이는 ‘꺴’을 ‘깼’으로 고칩니다.",
+    "MatchInsideWord": true
+  },
+  {
+    "Action": "Replace",
+    "Target": "뺴",
+    "Replacement": "빼",
+    "Kind": "Spelling",
+    "Reason": "자판 입력 오류로 보이는 ‘뺴’을 ‘빼’으로 고칩니다.",
+    "MatchInsideWord": true
+  },
+  {
+    "Action": "Replace",
+    "Target": "쩄",
+    "Replacement": "쨌",
+    "Kind": "Spelling",
+    "Reason": "자판 입력 오류로 보이는 ‘쩄’을 ‘쨌’으로 고칩니다.",
+    "MatchInsideWord": true
+  },
+  {
+    "Action": "Replace",
+    "Target": "뵜",
+    "Replacement": "뵀",
+    "Kind": "Spelling",
+    "Reason": "자판 입력 오류로 보이는 ‘뵜’을 ‘뵀’으로 고칩니다.",
+    "MatchInsideWord": true
+  },
+  {
+    "Action": "Replace",
+    "Target": "다시한번",
+    "Replacement": "다시 한번",
+    "Kind": "Spacing",
+    "Reason": "‘다시 한번’의 ‘한번’은 붙여 쓰고 ‘다시’와는 띄어 씁니다."
+  },
+  {
+    "Action": "Exclude",
+    "Target": "다시 한번"
+  },
+  {
+    "Action": "Replace",
+    "Target": "더이상",
+    "Replacement": "더 이상",
+    "Kind": "Spacing",
+    "Reason": "‘더’와 ‘이상’은 별개의 단어이므로 띄어 씁니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "전부다",
+    "Replacement": "전부 다",
+    "Kind": "Spacing",
+    "Reason": "‘전부’와 ‘다’는 별개의 단어이므로 띄어 씁니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "걱장마",
+    "Replacement": "걱정 마",
+    "Kind": "Spelling",
+    "Reason": "‘걱장’은 ‘걱정’으로 고치고 ‘마’와는 띄어 씁니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "걱정마",
+    "Replacement": "걱정 마",
+    "Kind": "Spacing",
+    "Reason": "‘걱정’과 ‘마’는 별개의 단어이므로 띄어 씁니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "내꺼야",
+    "Replacement": "내 거야",
+    "Kind": "Spelling",
+    "Reason": "소유를 나타내는 ‘내 거야’로 적습니다."
+  },
+  {
+    "Action": "Replace",
+    "Target": "을런지",
+    "Replacement": "을는지",
+    "Kind": "Spelling",
+    "Reason": "‘-을는지’가 올바른 어미입니다.",
+    "MatchInsideWord": true
+  },
+  {
+    "Action": "Replace",
+    "Target": "을른지",
+    "Replacement": "을는지",
+    "Kind": "Spelling",
+    "Reason": "‘-을는지’가 올바른 어미입니다.",
+    "MatchInsideWord": true
+  }
+]

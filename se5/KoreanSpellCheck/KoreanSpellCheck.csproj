@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>SubtitleEdit.Plugins.KoreanSpellCheck</RootNamespace>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Plugin-Shared/Plugin-Shared.csproj" />
+    <PackageReference Include="System.Text.Json" Version="10.0.0" />
+    <PackageReference Include="Optris.Icons.Avalonia" Version="12.2.1" />
+    <PackageReference Include="Optris.Icons.Avalonia.MaterialDesign" Version="12.2.1" />
+    <None Update="plugin.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <None Update="kiwi-licenses/**/*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <EmbeddedResource Include="default-dictionary.json" LogicalName="KoreanSpellCheck.default-dictionary.json" />
+    <InternalsVisibleTo Include="KoreanSpellCheck.Tests" />
+  </ItemGroup>
+
+  <!-- A self-contained publish has no "dotnet" host: point plugin.json at the native executable,
+       as the release workflow does, so Subtitle Edit works where .NET is not installed (e.g. Flatpak). -->
+  <Target Name="WriteSelfContainedPluginManifest" AfterTargets="Publish"
+          Condition="'$(SelfContained)' == 'true' and '$(RuntimeIdentifier)' != ''">
+    <PropertyGroup>
+      <_PluginOs Condition="$(RuntimeIdentifier.StartsWith('win'))">windows</_PluginOs>
+      <_PluginOs Condition="$(RuntimeIdentifier.StartsWith('linux'))">linux</_PluginOs>
+      <_PluginOs Condition="$(RuntimeIdentifier.StartsWith('osx'))">macos</_PluginOs>
+      <_PluginExe>$(AssemblyName)</_PluginExe>
+      <_PluginExe Condition="'$(_PluginOs)' == 'windows'">$(AssemblyName).exe</_PluginExe>
+      <_PluginManifest>$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/plugin.json'))</_PluginManifest>
+      <_PluginManifest>$([System.Text.RegularExpressions.Regex]::Replace($(_PluginManifest), '"runtime":\s*"dotnet",\s*"entry":\s*"[^"]*"', '"executables": { "$(_PluginOs)": "$(_PluginExe)" }'))</_PluginManifest>
+    </PropertyGroup>
+    <Error Condition="'$(_PluginOs)' == '' or !$(_PluginManifest.Contains('&quot;executables&quot;'))"
+           Text="Could not write a self-contained plugin.json for $(RuntimeIdentifier)." />
+    <WriteLinesToFile File="$(PublishDir)plugin.json" Lines="$([MSBuild]::Escape($(_PluginManifest)))" Overwrite="true" />
+  </Target>
+</Project>

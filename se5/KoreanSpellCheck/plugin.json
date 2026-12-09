@@ -1,0 +1,12 @@
+{
+  "apiVersion": 1,
+  "name": "Korean Spell Check",
+  "description": "Check Korean (한국어) subtitles for spacing and spelling (띄어쓰기, 맞춤법). Review and edit suggestions before applying them to selected lines or the entire subtitle. Works offline with the bundled Kiwi model.",
+  "version": "1.0.0",
+  "author": "12시27분 (@12si27)",
+  "url": "https://github.com/SubtitleEdit/plugins/tree/main/se5/KoreanSpellCheck",
+  "menu": "SpellCheck",
+  "minSeVersion": "5.4.0",
+  "runtime": "dotnet",
+  "entry": "KoreanSpellCheck.dll"
+}
