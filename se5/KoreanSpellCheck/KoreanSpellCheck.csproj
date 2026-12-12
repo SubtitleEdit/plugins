@@ -9,7 +9,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../Plugin-Shared/Plugin-Shared.csproj" />
-    <PackageReference Include="System.Text.Json" Version="10.0.0" />
+    <PackageReference Include="System.Text.Json" Version="10.0.16" />
     <PackageReference Include="Optris.Icons.Avalonia" Version="12.2.1" />
     <PackageReference Include="Optris.Icons.Avalonia.MaterialDesign" Version="12.2.1" />
     <None Update="plugin.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
